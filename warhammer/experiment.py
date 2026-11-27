@@ -169,11 +169,14 @@ def report(rows, metadata, out: Path):
                             "metric_counts": counts, **averages})
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / "summary.json", summary)
-    fields = [("FactQA Accuracy", "factqa"), ("Retrieval MRR (doc)", "retrievalqa"),
-              ("Hallucination Rate", "hallucinationqa"), ("MultiHop F1", "multihopqa"), ("Numeric EM", "numericqa")]
-    wide = [{"assistant": name, **{label: next((r.get(SUMMARY_FIELDS[kind]) for r in summary
+    fields = [("FactQA Accuracy", "factqa", "accuracy"), ("Retrieval MRR (doc)", "retrievalqa", "doc_mrr"),
+              ("Hallucination Rate", "hallucinationqa", "hallucination_rate"),
+              ("MultiHop F1", "multihopqa", "point_f1"), ("MultiHop Exact Match", "multihopqa", "em"),
+              ("MultiHop Joint Evidence Recall", "multihopqa", "joint_evidence_recall"),
+              ("Numeric EM", "numericqa", "numeric_em")]
+    wide = [{"assistant": name, **{label: next((r.get(metric) for r in summary
                                               if r["assistant"] == name and r["dataset"] == kind), None)
-                                   for label, kind in fields}}
+                                   for label, kind, metric in fields}}
             for name in metadata["assistant_ids"]]
     pd.DataFrame(wide).to_csv(out / "comparison.csv", index=False, na_rep="N/A")
     pd.DataFrame(summary).drop(columns="metric_counts").to_csv(out / "metrics.csv", index=False, na_rep="N/A")

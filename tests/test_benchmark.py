@@ -89,11 +89,13 @@ def test_groq_answer_uses_strict_nonempty_schema(tmp_path, monkeypatch):
     llm = LLM(Cache(tmp_path / "cache.sqlite3"), aliases={"groq": spec})
     message = SimpleNamespace(content='{"answer":"Нет сведений","abstained":true,"citations":[]}')
     parsed = SimpleNamespace(usage=None, choices=[SimpleNamespace(finish_reason="stop", message=message)])
-    create = AsyncMock(return_value=SimpleNamespace(headers={}, parse=lambda: parsed))
+    raw = SimpleNamespace(headers={}, parse=lambda: parsed)
+    create = AsyncMock(return_value=raw)
     completions = SimpleNamespace(with_raw_response=SimpleNamespace(create=create))
     monkeypatch.setattr(llm, "client", lambda alias: SimpleNamespace(chat=SimpleNamespace(completions=completions)))
 
-    result = asyncio.run(llm.complete("groq", "Ответь", {"question": "Вопрос"}, Usage(), Answer))
+    result = asyncio.run(llm.complete("groq", "Ответь", {"question": "Вопрос"}, Usage(), Answer,
+                                      citation_count=2))
     assert result.answer == "Нет сведений"
     format_arg = create.call_args.kwargs["response_format"]
     assert format_arg["type"] == "json_schema" and format_arg["json_schema"]["strict"] is True
@@ -101,16 +103,29 @@ def test_groq_answer_uses_strict_nonempty_schema(tmp_path, monkeypatch):
     assert schema["additionalProperties"] is False
     assert set(schema["required"]) == {"answer", "abstained", "citations"}
     assert schema["properties"]["answer"]["minLength"] == 1
+    assert schema["properties"]["citations"]["items"]["enum"] == [1, 2]
+    assert schema["properties"]["citations"]["maxItems"] == 2
 
-    create.side_effect = BadRequestError(
+    generation_error = BadRequestError(
         "Structured generation failed",
         response=HTTPResponse(400, request=Request("POST", spec.endpoint)),
         body={"code": "tool_use_failed"},
     )
+    create.side_effect = generation_error
     llm.retries = 0
     llm.last_request.clear()
     with pytest.raises(InvalidLLMOutput, match="tool_use_failed"):
         asyncio.run(llm.complete("groq", "Ответь", {"question": "Вопрос"}, Usage(), Answer, force=True))
+    create.side_effect = [generation_error, raw]
+    llm.retries = 1
+    llm.last_request.clear()
+    monkeypatch.setattr("warhammer.llm.asyncio.sleep", AsyncMock())
+    asyncio.run(llm.complete("groq", "Ответь", {"question": "Вопрос"}, Usage(), Answer,
+                             force=True, citation_count=2))
+    attempted, fallback = [call.kwargs for call in create.call_args_list[-2:]]
+    assert attempted["response_format"]["type"] == "json_schema"
+    assert fallback["response_format"]["type"] == "json_object"
+    assert ": 1, 2." in fallback["messages"][0]["content"]
 
 
 class MockRetrieval:
@@ -228,7 +243,8 @@ def test_runner_resumes_and_reports(tmp_path):
     baseline = next(row for row in result if row["assistant"] == "baseline-groq" and row["dataset"] == "factqa")
     assert naive["accuracy"] == naive["doc_recall@1"] == 1
     assert "doc_recall@1" not in baseline
-    assert (tmp_path / "results/comparison.csv").exists()
+    comparison = (tmp_path / "results/comparison.csv").read_text()
+    assert "MultiHop Exact Match,MultiHop Joint Evidence Recall" in comparison
 
 
 def test_streamlit_starts_without_cloud(monkeypatch, tmp_path):

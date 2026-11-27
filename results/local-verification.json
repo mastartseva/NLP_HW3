@@ -42,5 +42,11 @@
   "multihop_dev": {
     "questions": 3,
     "report": "results/multihop-dev-eval.json"
-  }
+  },
+  "multihop_test": {
+    "questions": 2,
+    "frozen_commit": "16fea22",
+    "report": "results/multihop-test-eval.json"
+  },
+  "architecture_checks": "results/architecture-checks.json"
 }

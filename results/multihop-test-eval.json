@@ -1,0 +1,296 @@
+{
+  "run_id": "a7907cfabcdc341b9af6f38a",
+  "split": "test",
+  "frozen_commit": "16fea22",
+  "model": "openai/gpt-oss-20b",
+  "dataset_sha256": "02d7f0fe78eba8704f085d85dd00e20ea7cbdfb95fcd799318af60df4e09ae9b",
+  "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "judge": "none",
+  "summaries": [
+    {
+      "assistant": "naive",
+      "attempted": 2,
+      "accepted": 2,
+      "exact_matches": 1,
+      "both_evidence_in_context": 1
+    },
+    {
+      "assistant": "hybrid",
+      "attempted": 2,
+      "accepted": 1,
+      "exact_matches": 0,
+      "both_evidence_in_context": 0
+    },
+    {
+      "assistant": "multihop",
+      "attempted": 2,
+      "accepted": 1,
+      "exact_matches": 0,
+      "both_evidence_in_context": 0
+    }
+  ],
+  "observations": [
+    {
+      "assistant_id": "hybrid",
+      "dataset": "multihopqa",
+      "example": "multihopqa-124d3ed5d41b470c",
+      "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+      "gold_answer": "Земля",
+      "status": "complete",
+      "answer": "Терра",
+      "queries": [
+        "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?"
+      ],
+      "cited_titles": [
+        "Астрономикон",
+        "Астрономикон",
+        "Астрономикон"
+      ],
+      "context_titles": [
+        "Астрономикон",
+        "Астрономикон",
+        "Астрономикон"
+      ],
+      "score": {
+        "em": 0,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0
+      }
+    },
+    {
+      "assistant_id": "hybrid",
+      "dataset": "multihopqa",
+      "example": "multihopqa-83a5a0604193008e",
+      "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+      "gold_answer": "Imperial Fists",
+      "status": "partial",
+      "error": {
+        "message": "Ответ содержит некорректные номера цитат",
+        "stage": "answer"
+      }
+    },
+    {
+      "assistant_id": "multihop",
+      "dataset": "multihopqa",
+      "example": "multihopqa-124d3ed5d41b470c",
+      "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+      "gold_answer": "Земля",
+      "status": "complete",
+      "answer": "Гималаи",
+      "queries": [
+        "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "Гималаях Как назывался в древности мир"
+      ],
+      "cited_titles": [
+        "Астрономикон"
+      ],
+      "context_titles": [
+        "Астрономикон",
+        "Карминовые Клинки",
+        "Мир-гробница",
+        "Варп"
+      ],
+      "score": {
+        "em": 0,
+        "evidence_recall": 0.0,
+        "joint_evidence_recall": 0
+      }
+    },
+    {
+      "assistant_id": "multihop",
+      "dataset": "multihopqa",
+      "example": "multihopqa-83a5a0604193008e",
+      "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+      "gold_answer": "Imperial Fists",
+      "status": "partial",
+      "error": {
+        "message": "Ответ содержит некорректные номера цитат",
+        "stage": "answer"
+      }
+    },
+    {
+      "assistant_id": "naive",
+      "dataset": "multihopqa",
+      "example": "multihopqa-124d3ed5d41b470c",
+      "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+      "gold_answer": "Земля",
+      "status": "complete",
+      "answer": "Терра",
+      "queries": [
+        "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?"
+      ],
+      "cited_titles": [
+        "Адептус Астрономика",
+        "Астрономикон",
+        "Астрономикон"
+      ],
+      "context_titles": [
+        "Адептус Астрономика",
+        "Астрономикон",
+        "Астрономикон"
+      ],
+      "score": {
+        "em": 0,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0
+      }
+    },
+    {
+      "assistant_id": "naive",
+      "dataset": "multihopqa",
+      "example": "multihopqa-83a5a0604193008e",
+      "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+      "gold_answer": "Imperial Fists",
+      "status": "complete",
+      "answer": "Imperial Fists",
+      "queries": [
+        "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?"
+      ],
+      "cited_titles": [
+        "Имперские Кулаки"
+      ],
+      "context_titles": [
+        "Рогал Дорн",
+        "Имперские Кулаки",
+        "Лунные Волки",
+        "Завоеватель"
+      ],
+      "score": {
+        "em": 1,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1
+      }
+    }
+  ],
+  "separate_citation_reproduction": [
+    {
+      "assistant": "hybrid",
+      "answer": "Imperial Fists",
+      "citations": [
+        7,
+        8
+      ],
+      "allowed_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "abstained": false
+    },
+    {
+      "assistant": "multihop",
+      "answer": "Imperial Fists",
+      "citations": [
+        7,
+        8
+      ],
+      "allowed_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "abstained": false
+    }
+  ],
+  "dev_single_step_failure_audit": [
+    {
+      "assistant": "hybrid",
+      "question_id": "multihopqa-186edbf155ea6cc1",
+      "name": "Асахейм",
+      "evidence": [
+        {
+          "rank_in_candidates": 1,
+          "passed_to_model": true
+        },
+        {
+          "rank_in_candidates": null,
+          "passed_to_model": false
+        }
+      ],
+      "candidate_count": 30
+    },
+    {
+      "assistant": "hybrid",
+      "question_id": "multihopqa-25d67eb7a2ffe09f",
+      "name": "Скала",
+      "evidence": [
+        {
+          "rank_in_candidates": 1,
+          "passed_to_model": true
+        },
+        {
+          "rank_in_candidates": null,
+          "passed_to_model": false
+        }
+      ],
+      "candidate_count": 30
+    },
+    {
+      "assistant": "hybrid",
+      "question_id": "multihopqa-301768c2fc47391a",
+      "name": "Прометей",
+      "evidence": [
+        {
+          "rank_in_candidates": 2,
+          "passed_to_model": true
+        },
+        {
+          "rank_in_candidates": null,
+          "passed_to_model": false
+        }
+      ],
+      "candidate_count": 30
+    },
+    {
+      "assistant": "naive",
+      "question_id": "multihopqa-186edbf155ea6cc1",
+      "name": "Асахейм",
+      "evidence": [
+        {
+          "rank_in_candidates": 11,
+          "passed_to_model": false
+        },
+        {
+          "rank_in_candidates": null,
+          "passed_to_model": false
+        }
+      ],
+      "candidate_count": 30
+    },
+    {
+      "assistant": "naive",
+      "question_id": "multihopqa-25d67eb7a2ffe09f",
+      "name": "Скала",
+      "evidence": [
+        {
+          "rank_in_candidates": 1,
+          "passed_to_model": true
+        },
+        {
+          "rank_in_candidates": null,
+          "passed_to_model": false
+        }
+      ],
+      "candidate_count": 30
+    },
+    {
+      "assistant": "naive",
+      "question_id": "multihopqa-301768c2fc47391a",
+      "name": "Прометей",
+      "evidence": [
+        {
+          "rank_in_candidates": 1,
+          "passed_to_model": true
+        },
+        {
+          "rank_in_candidates": null,
+          "passed_to_model": false
+        }
+      ],
+      "candidate_count": 30
+    }
+  ],
+  "interpretation": "Two held-out questions. Responses rejected by citation validation have no score. Reproduction did not modify frozen rows."
+}

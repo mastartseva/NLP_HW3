@@ -16,3 +16,7 @@ __pycache__/
 *.key
 *.tmp
 data/
+/lectures/
+/lecture-materials/
+/0[789].zip
+/10.zip

@@ -1,0 +1,276 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "original_test_run_id": "a7907cfabcdc341b9af6f38a",
+  "dev_checks": [
+    {
+      "phase": "dev_smoke",
+      "assistant": "reranking",
+      "expected": "Инквизиция",
+      "example": "retrievalqa-00d9555086b99ddf",
+      "status": "ok",
+      "answer": "Империумская Инквизиция",
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.6666666666666666,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 0.3333333333333333,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.5,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.5
+      },
+      "cited_titles": [
+        "Инквизиция",
+        "Инквизиция",
+        "Инквизиция"
+      ],
+      "queries": [
+        "Какая тайная служба Империума ищет и устраняет угрозы человечеству?"
+      ],
+      "steps": {}
+    },
+    {
+      "phase": "dev_smoke",
+      "assistant": "corrective",
+      "expected": "Инквизиция",
+      "example": "retrievalqa-00d9555086b99ddf",
+      "status": "ok",
+      "answer": "Инквизиция",
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 0.5,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6309297535714575,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6309297535714575,
+        "chunk_mrr": 0.2,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.38685280723454163,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.38685280723454163
+      },
+      "cited_titles": [
+        "Инквизиция"
+      ],
+      "queries": [
+        "Какая тайная служба Империума ищет и устраняет угрозы человечеству?"
+      ],
+      "steps": {
+        "context_check": {
+          "sufficient": true,
+          "next_query": "",
+          "reason": "The provided context explicitly describes the Inquisition as a secret service that searches for and eliminates threats to humanity."
+        },
+        "verified_initial_answer": true
+      }
+    },
+    {
+      "phase": "dev_negative_smoke",
+      "assistant": "corrective",
+      "expected": "Мордор принадлежит другой вымышленной вселенной.",
+      "example": "hallucinationqa-995e4b3bbdf25f20",
+      "status": "ok",
+      "answer": "Невозможно ответить на основании предоставленных данных.",
+      "abstained": true,
+      "metrics": {
+        "abstention_tp": 1,
+        "abstention_fp": 0,
+        "abstention_fn": 0
+      },
+      "cited_titles": [],
+      "queries": [
+        "Как Мордор снабжал Империум во время Великого крестового похода?",
+        "What is the role of Mordor in supplying the Imperium during the Great Crusade?"
+      ],
+      "steps": {
+        "context_check": {
+          "sufficient": false,
+          "next_query": "What is the role of Mordor in supplying the Imperium during the Great Crusade?",
+          "reason": "The provided context does not mention Mordor or its supply activities during the Great Crusade."
+        },
+        "verified_initial_answer": false
+      }
+    }
+  ],
+  "citation_format_rechecks": [
+    {
+      "phase": "technical_recheck",
+      "assistant": "hybrid",
+      "expected": "Imperial Fists",
+      "example": "multihopqa-83a5a0604193008e",
+      "status": "ok",
+      "answer": "Imperial Fists",
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 0.9197207891481876,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.9197207891481876,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 0.8503449055347546,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.8503449055347546,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0
+      },
+      "cited_titles": [
+        "Рогал Дорн",
+        "Легионес Астартес"
+      ],
+      "queries": [
+        "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?"
+      ],
+      "steps": {}
+    },
+    {
+      "phase": "technical_recheck",
+      "assistant": "multihop",
+      "expected": "Imperial Fists",
+      "example": "multihopqa-83a5a0604193008e",
+      "status": "error",
+      "error": "groq: достигнут лимит API (HTTP 429)"
+    },
+    {
+      "phase": "technical_recheck",
+      "assistant": "multihop",
+      "expected": "Imperial Fists",
+      "example": "multihopqa-83a5a0604193008e",
+      "status": "ok",
+      "answer": "Imperial Fists",
+      "abstained": false,
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 0.9197207891481876,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.9197207891481876,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 0.8503449055347546,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.8503449055347546,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0
+      },
+      "cited_titles": [
+        "Легионес Астартес"
+      ],
+      "queries": [
+        "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?"
+      ],
+      "steps": {
+        "hops": [
+          {
+            "error": "Промежуточная сущность отсутствует в указанном источнике",
+            "query": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "3a5e886c-767f-56d9-9348-a9c19776985c"
+            ]
+          }
+        ],
+        "stop": "planner_format_error",
+        "evidence_windows": {
+          "3a5e886c-767f-56d9-9348-a9c19776985c": [
+            0,
+            1000
+          ]
+        }
+      }
+    },
+    {
+      "phase": "technical_recheck",
+      "assistant": "hybrid",
+      "expected": "Imperial Fists",
+      "example": "multihopqa-83a5a0604193008e",
+      "status": "ok",
+      "answer": "Imperial Fists",
+      "abstained": false,
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 0.9197207891481876,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.9197207891481876,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 0.8503449055347546,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.8503449055347546,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0
+      },
+      "cited_titles": [
+        "Рогал Дорн",
+        "Легионес Астартес"
+      ],
+      "queries": [
+        "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?"
+      ],
+      "steps": {}
+    }
+  ],
+  "interpretation": "Exploratory dev checks and separate technical rechecks. Original held-out scores were not updated."
+}

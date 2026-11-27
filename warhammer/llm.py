@@ -145,10 +145,15 @@ class LLM:
         return spec.model
 
     async def complete(self, alias, system, payload, usage: Usage, schema: type[BaseModel] | None = None,
-                       temperature=0., max_tokens=1024, top_p=1., validate=None, force=False):
+                       temperature=0., max_tokens=1024, top_p=1., validate=None, force=False,
+                       citation_count: int | None = None):
         spec = self.aliases[alias]
         strict_answer = (schema is Answer and alias in {"groq", "groq120"}
                          and spec.model in {"openai/gpt-oss-20b", "openai/gpt-oss-120b"})
+        allowed_ids = list(range(1, citation_count + 1)) if citation_count else []
+        if schema is Answer and allowed_ids:
+            ids = ", ".join(map(str, allowed_ids))
+            system += f"\nВ citations разрешены только эти номера источников: {ids}. Не повторяй номера."
         if schema and not strict_answer:
             system += "\nВерни один JSON-объект по схеме.\n" + canonical(schema.model_json_schema())
         request = {
@@ -168,6 +173,10 @@ class LLM:
             definition = Answer.model_json_schema()
             definition["required"] = list(definition["properties"])
             definition["additionalProperties"] = False
+            if allowed_ids:
+                citations = definition["properties"]["citations"]
+                citations["items"]["enum"] = allowed_ids
+                citations["maxItems"] = len(allowed_ids)
             request["response_format"] = {
                 "type": "json_schema",
                 "json_schema": {"name": "Answer", "strict": True, "schema": definition},
@@ -194,6 +203,7 @@ class LLM:
                     return value
             client = self.client(alias)
             last_error = None
+            wire_request = request
             for attempt in range(1 + self.retries):
                 retry_after = 2.0
                 delay = 2.05 if alias in {"groq", "groq120"} else 0
@@ -205,7 +215,7 @@ class LLM:
                 usage.calls += 1
                 started = time.perf_counter()
                 try:
-                    raw = await client.chat.completions.with_raw_response.create(**request)
+                    raw = await client.chat.completions.with_raw_response.create(**wire_request)
                     self.rate_headers[alias] = {k: v for k, v in raw.headers.items()
                                                 if k.lower().startswith("x-ratelimit-")}
                     reply = raw.parse()
@@ -234,6 +244,8 @@ class LLM:
                           and alias in {"groq", "groq120"}
                           and exc.code in {"tool_use_failed", "json_validate_failed"}):
                         last_error = InvalidLLMOutput(f"{alias}: не удалось сформировать JSON ({exc.code})")
+                        if strict_answer and allowed_ids:
+                            wire_request = {**request, "response_format": {"type": "json_object"}}
                     else:
                         raise LLMError(f"{alias}: HTTP {exc.status_code}") from None
                 except APIConnectionError:
