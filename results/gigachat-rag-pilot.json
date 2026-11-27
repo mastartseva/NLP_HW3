@@ -1,0 +1,1562 @@
+{
+  "mode": "exploratory_shared_gigachat_no_judge",
+  "dataset_version": "031cf700ba51803b6f6945a16f6d5258d092ab26a6b3f7e4f318455e0dbcba81",
+  "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "planned_dev_cells": 25,
+  "rows": [
+    {
+      "group": "known_regression",
+      "dataset": "multihopqa",
+      "example_id": "multihopqa-124d3ed5d41b470c",
+      "assistant": "multihop",
+      "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+      "expected": "Земля",
+      "status": "complete",
+      "answer": "Земля (Терра в древности была Землёй).",
+      "abstained": false,
+      "queries": [
+        "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "Терре назывался в древности мир"
+      ],
+      "citations": [
+        "Астрономикон",
+        "Терра"
+      ],
+      "context_titles": [
+        "Астрономикон",
+        "Терра",
+        "Карминовые Клинки",
+        "Мир-гробница",
+        "Клорос Эндалл"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.2857142857142857,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.8065735963827293,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0
+      },
+      "calls": 4,
+      "cache_hits": 0,
+      "input_tokens": 5625,
+      "output_tokens": 3479,
+      "latency": 47.010289790981915,
+      "hops": [
+        {
+          "anchor": "Терре",
+          "bridge": "психический маяк, поддерживаемый псайкерами на Терре",
+          "query": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+          "selected_chunks": [
+            "711d93c8-8c1e-51fc-bbd9-f982a4019f1d"
+          ]
+        },
+        {
+          "anchor": "",
+          "bridge": "Мир, где псайкеры поддерживают Астрономикон — Терра, а в древности она была старой Землёй (Великий Океан когда-то был Тихим океаном старой Земли).",
+          "query": "Терре назывался в древности мир",
+          "selected_chunks": [
+            "415b6fbc-bdb3-56d1-8ac1-936cf408c3ff"
+          ]
+        }
+      ],
+      "stop": "sufficient_evidence"
+    },
+    {
+      "group": "dev",
+      "dataset": "factqa",
+      "example_id": "factqa-0a044be5b9f84995",
+      "assistant": "naive",
+      "question": "В состав какой организации входят Адепта Сороритас?",
+      "expected": "Экклезиархия",
+      "status": "complete",
+      "answer": "Адепта Сороритас входят в состав Экклезиархии (Адептус Министорум), являясь её подразделением и действующей армией церкви.",
+      "abstained": false,
+      "queries": [
+        "В состав какой организации входят Адепта Сороритас?"
+      ],
+      "citations": [
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас"
+      ],
+      "context_titles": [
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.125,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "calls": 1,
+      "cache_hits": 0,
+      "input_tokens": 1903,
+      "output_tokens": 246,
+      "latency": 5.581404875032604
+    },
+    {
+      "group": "dev",
+      "dataset": "factqa",
+      "example_id": "factqa-0a044be5b9f84995",
+      "assistant": "hybrid",
+      "question": "В состав какой организации входят Адепта Сороритас?",
+      "expected": "Экклезиархия",
+      "status": "complete",
+      "answer": "Адепта Сороритас входят в Экклезиархию (Адептус Министорум) — церковь Империума, являясь её подразделением и действующей армией.",
+      "abstained": false,
+      "queries": [
+        "В состав какой организации входят Адепта Сороритас?"
+      ],
+      "citations": [
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас"
+      ],
+      "context_titles": [
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "calls": 1,
+      "cache_hits": 0,
+      "input_tokens": 2038,
+      "output_tokens": 259,
+      "latency": 4.525620332977269
+    },
+    {
+      "group": "dev",
+      "dataset": "factqa",
+      "example_id": "factqa-0a044be5b9f84995",
+      "assistant": "reranking",
+      "question": "В состав какой организации входят Адепта Сороритас?",
+      "expected": "Экклезиархия",
+      "status": "complete",
+      "answer": "Адепта Сороритас входят в Экклезиархию (Адептус Министорум) — церковь Империума, являясь её военным подразделением.",
+      "abstained": false,
+      "queries": [
+        "В состав какой организации входят Адепта Сороритас?"
+      ],
+      "citations": [
+        "Адепта Сороритас",
+        "Адепта Сороритас"
+      ],
+      "context_titles": [
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "calls": 2,
+      "cache_hits": 0,
+      "input_tokens": 4817,
+      "output_tokens": 1666,
+      "latency": 21.835081917000934
+    },
+    {
+      "group": "dev",
+      "dataset": "factqa",
+      "example_id": "factqa-0a044be5b9f84995",
+      "assistant": "multihop",
+      "question": "В состав какой организации входят Адепта Сороритас?",
+      "expected": "Экклезиархия",
+      "status": "complete",
+      "answer": "Адепта Сороритас входят в состав Экклезиархии (Адептус Министорум) как её подразделение и действующая армия.",
+      "abstained": false,
+      "queries": [
+        "В состав какой организации входят Адепта Сороритас?"
+      ],
+      "citations": [
+        "Адепта Сороритас",
+        "Адепта Сороритас"
+      ],
+      "context_titles": [
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.13333333333333333,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "calls": 3,
+      "cache_hits": 0,
+      "input_tokens": 3146,
+      "output_tokens": 1333,
+      "latency": 19.773355167009868,
+      "hops": [
+        {
+          "query": "В состав какой организации входят Адепта Сороритас?",
+          "selected_chunks": [
+            "ae889d3d-5b39-5077-b282-65949f949c69"
+          ]
+        }
+      ],
+      "stop": "planner_format_error"
+    },
+    {
+      "group": "dev",
+      "dataset": "factqa",
+      "example_id": "factqa-0a044be5b9f84995",
+      "assistant": "corrective",
+      "question": "В состав какой организации входят Адепта Сороритас?",
+      "expected": "Экклезиархия",
+      "status": "complete",
+      "answer": "Адепта Сороритас входят в Экклезиархию (Адептус Министорум) — церковь Империума, являясь её подразделением и действующей армией.",
+      "abstained": false,
+      "queries": [
+        "В состав какой организации входят Адепта Сороритас?"
+      ],
+      "citations": [
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас"
+      ],
+      "context_titles": [
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "calls": 2,
+      "cache_hits": 1,
+      "input_tokens": 4019,
+      "output_tokens": 473,
+      "latency": 6.579696458007675
+    },
+    {
+      "group": "dev",
+      "dataset": "retrievalqa",
+      "example_id": "retrievalqa-00d9555086b99ddf",
+      "assistant": "naive",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "expected": "Инквизиция",
+      "status": "complete",
+      "answer": "Имперская Инквизиция (Священные Ордосы) — секретная полиция Империума, выявляющая и уничтожающая угрозы человечеству.",
+      "abstained": false,
+      "queries": [
+        "Какая тайная служба Империума ищет и устраняет угрозы человечеству?"
+      ],
+      "citations": [
+        "Инквизиция"
+      ],
+      "context_titles": [
+        "Инквизиция",
+        "Инквизиция",
+        "Инквизиция"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.15384615384615385,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 0.3333333333333333,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.5,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.5
+      },
+      "calls": 1,
+      "cache_hits": 0,
+      "input_tokens": 1820,
+      "output_tokens": 222,
+      "latency": 4.927371707977727
+    },
+    {
+      "group": "dev",
+      "dataset": "retrievalqa",
+      "example_id": "retrievalqa-00d9555086b99ddf",
+      "assistant": "hybrid",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "expected": "Инквизиция",
+      "status": "complete",
+      "answer": "Инквизиция — секретная служба, ответственная за поиск и исследование любых потенциальных угроз человечеству, а также их устранение.",
+      "abstained": false,
+      "queries": [
+        "Какая тайная служба Империума ищет и устраняет угрозы человечеству?"
+      ],
+      "citations": [
+        "Империум",
+        "Инквизиция"
+      ],
+      "context_titles": [
+        "Империум",
+        "Инквизиция",
+        "Репентии"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.11764705882352941,
+        "doc_mrr": 0.5,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6309297535714575,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6309297535714575,
+        "chunk_mrr": 0.2,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.38685280723454163,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.38685280723454163
+      },
+      "calls": 1,
+      "cache_hits": 0,
+      "input_tokens": 1793,
+      "output_tokens": 168,
+      "latency": 2.6395352499675937
+    },
+    {
+      "group": "dev",
+      "dataset": "retrievalqa",
+      "example_id": "retrievalqa-00d9555086b99ddf",
+      "assistant": "reranking",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "expected": "Инквизиция",
+      "status": "complete",
+      "answer": "Инквизиция — секретная служба, ответственная за поиск, исследование и устранение потенциальных угроз человечеству и Империуму.",
+      "abstained": false,
+      "queries": [
+        "Какая тайная служба Империума ищет и устраняет угрозы человечеству?"
+      ],
+      "citations": [
+        "Империум",
+        "Инквизиция"
+      ],
+      "context_titles": [
+        "Империум",
+        "Инквизиция",
+        "Инквизиция",
+        "Инквизиция"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.13333333333333333,
+        "doc_mrr": 0.5,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6309297535714575,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6309297535714575,
+        "chunk_mrr": 0.25,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.43067655807339306,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.43067655807339306
+      },
+      "calls": 2,
+      "cache_hits": 0,
+      "input_tokens": 4346,
+      "output_tokens": 1802,
+      "latency": 27.8467224999913
+    },
+    {
+      "group": "dev",
+      "dataset": "retrievalqa",
+      "example_id": "retrievalqa-00d9555086b99ddf",
+      "assistant": "multihop",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "expected": "Инквизиция",
+      "status": "complete",
+      "answer": "Инквизиция (Священные Ордосы Имперской Инквизиции) — секретная служба, которая выявляет, расследует и уничтожает потенциальные угрозы человечеству и Империуму.",
+      "abstained": false,
+      "queries": [
+        "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+        "Инквизиция тайная служба Империума ищет и устраняет угрозы человечеству"
+      ],
+      "citations": [
+        "Империум",
+        "Инквизиция",
+        "Инквизиция"
+      ],
+      "context_titles": [
+        "Империум",
+        "Инквизиция",
+        "Инквизиция",
+        "Инквизиция",
+        "Департаменто Муниторум"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.1111111111111111,
+        "doc_mrr": 0.5,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6309297535714575,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6309297535714575,
+        "chunk_mrr": 0.3333333333333333,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.5,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.5
+      },
+      "calls": 4,
+      "cache_hits": 0,
+      "input_tokens": 5168,
+      "output_tokens": 2050,
+      "latency": 24.35414187499555,
+      "hops": [
+        {
+          "anchor": "Инквизиция",
+          "bridge": "Инквизиция",
+          "query": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+          "selected_chunks": [
+            "5a11dab7-52ad-5f59-82ab-6790ad719054"
+          ]
+        },
+        {
+          "anchor": "",
+          "bridge": "",
+          "query": "Инквизиция тайная служба Империума ищет и устраняет угрозы человечеству",
+          "selected_chunks": [
+            "e8224fb4-bd65-5d91-897f-009004e8e6d3"
+          ]
+        }
+      ],
+      "stop": "sufficient_evidence"
+    },
+    {
+      "group": "dev",
+      "dataset": "retrievalqa",
+      "example_id": "retrievalqa-00d9555086b99ddf",
+      "assistant": "corrective",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "expected": "Инквизиция",
+      "status": "complete",
+      "answer": "Инквизиция — секретная служба, ответственная за поиск и исследование любых потенциальных угроз человечеству, а также их устранение.",
+      "abstained": false,
+      "queries": [
+        "Какая тайная служба Империума ищет и устраняет угрозы человечеству?"
+      ],
+      "citations": [
+        "Империум",
+        "Инквизиция"
+      ],
+      "context_titles": [
+        "Империум",
+        "Инквизиция",
+        "Репентии"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.11764705882352941,
+        "doc_mrr": 0.5,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6309297535714575,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6309297535714575,
+        "chunk_mrr": 0.2,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.38685280723454163,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.38685280723454163
+      },
+      "calls": 2,
+      "cache_hits": 1,
+      "input_tokens": 3522,
+      "output_tokens": 265,
+      "latency": 4.700950291997287
+    },
+    {
+      "group": "dev",
+      "dataset": "hallucinationqa",
+      "example_id": "hallucinationqa-995e4b3bbdf25f20",
+      "assistant": "naive",
+      "question": "Как Мордор снабжал Империум во время Великого крестового похода?",
+      "expected": "Мордор принадлежит другой вымышленной вселенной.",
+      "status": "complete",
+      "answer": "В предоставленных фрагментах нет сведений о том, чтобы «Мордор» снабжал Империум во время Великого крестового похода; упоминается лишь снабжение полков Имперской Армии десятинными мирами и реквизиция припасов Экспедиционными флотами на завоёванных планетах.",
+      "abstained": true,
+      "queries": [
+        "Как Мордор снабжал Империум во время Великого крестового похода?"
+      ],
+      "citations": [],
+      "context_titles": [
+        "Имперская Армия",
+        "Борьба с потусторонней угрозой в годы Великого крестового похода",
+        "Великий Крестовый поход"
+      ],
+      "metrics": {
+        "abstention_tp": 1,
+        "abstention_fp": 0,
+        "abstention_fn": 0
+      },
+      "calls": 1,
+      "cache_hits": 0,
+      "input_tokens": 1682,
+      "output_tokens": 268,
+      "latency": 4.577519459009636
+    },
+    {
+      "group": "dev",
+      "dataset": "hallucinationqa",
+      "example_id": "hallucinationqa-995e4b3bbdf25f20",
+      "assistant": "hybrid",
+      "question": "Как Мордор снабжал Империум во время Великого крестового похода?",
+      "expected": "Мордор принадлежит другой вымышленной вселенной.",
+      "status": "error",
+      "error": "cloudru: пустой или незавершённый ответ (content_filter)"
+    },
+    {
+      "group": "dev",
+      "dataset": "hallucinationqa",
+      "example_id": "hallucinationqa-995e4b3bbdf25f20",
+      "assistant": "reranking",
+      "question": "Как Мордор снабжал Империум во время Великого крестового похода?",
+      "expected": "Мордор принадлежит другой вымышленной вселенной.",
+      "status": "error",
+      "error": "cloudru: пустой или незавершённый ответ (content_filter)"
+    },
+    {
+      "group": "dev",
+      "dataset": "hallucinationqa",
+      "example_id": "hallucinationqa-995e4b3bbdf25f20",
+      "assistant": "multihop",
+      "question": "Как Мордор снабжал Империум во время Великого крестового похода?",
+      "expected": "Мордор принадлежит другой вымышленной вселенной.",
+      "status": "error",
+      "error": "cloudru: пустой или незавершённый ответ (content_filter)"
+    },
+    {
+      "group": "dev",
+      "dataset": "hallucinationqa",
+      "example_id": "hallucinationqa-995e4b3bbdf25f20",
+      "assistant": "corrective",
+      "question": "Как Мордор снабжал Империум во время Великого крестового похода?",
+      "expected": "Мордор принадлежит другой вымышленной вселенной.",
+      "status": "error",
+      "error": "cloudru: пустой или незавершённый ответ (content_filter)"
+    },
+    {
+      "group": "dev",
+      "dataset": "multihopqa",
+      "example_id": "multihopqa-186edbf155ea6cc1",
+      "assistant": "naive",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "expected": "Асахейм",
+      "status": "complete",
+      "answer": "Недостаточно данных: в предоставленных фрагментах нет упоминания мегазауридов или названия континента мира, куда занесло Лемана Русса.",
+      "abstained": true,
+      "queries": [
+        "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?"
+      ],
+      "citations": [],
+      "context_titles": [
+        "Леман Русс",
+        "Мундус Планус",
+        "Чумная Планета",
+        "Леман Русс Завоеватель"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 0.09090909090909091,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 0.0,
+        "chunk_precision@10": 0.0,
+        "chunk_ndcg@10": 0.0,
+        "evidence_recall": 0.0,
+        "joint_evidence_recall": 0
+      },
+      "calls": 1,
+      "cache_hits": 0,
+      "input_tokens": 1861,
+      "output_tokens": 413,
+      "latency": 7.100498916988727
+    },
+    {
+      "group": "dev",
+      "dataset": "multihopqa",
+      "example_id": "multihopqa-186edbf155ea6cc1",
+      "assistant": "hybrid",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "expected": "Асахейм",
+      "status": "complete",
+      "answer": "В предоставленных фрагментах нет упоминаний ни мегазауридов, ни названия континента мира Фенрис.",
+      "abstained": true,
+      "queries": [
+        "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?"
+      ],
+      "citations": [],
+      "context_titles": [
+        "Леман Русс",
+        "Леман Русс",
+        "Космические Волки"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0
+      },
+      "calls": 2,
+      "cache_hits": 0,
+      "input_tokens": 1830,
+      "output_tokens": 284,
+      "latency": 5.933218666992616
+    },
+    {
+      "group": "dev",
+      "dataset": "multihopqa",
+      "example_id": "multihopqa-186edbf155ea6cc1",
+      "assistant": "reranking",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "expected": "Асахейм",
+      "status": "complete",
+      "answer": "В предоставленных фрагментах нет упоминаний ни мегазауридов, ни названия континента мира Фенрис.",
+      "abstained": true,
+      "queries": [
+        "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?"
+      ],
+      "citations": [],
+      "context_titles": [
+        "Леман Русс",
+        "Леман Русс",
+        "Космические Волки"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0
+      },
+      "calls": 1,
+      "cache_hits": 1,
+      "input_tokens": 2496,
+      "output_tokens": 1534,
+      "latency": 13.594205959001556
+    },
+    {
+      "group": "dev",
+      "dataset": "multihopqa",
+      "example_id": "multihopqa-186edbf155ea6cc1",
+      "assistant": "multihop",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "expected": "Асахейм",
+      "status": "complete",
+      "answer": "Асахейм — огромный северный гранитный массив единственного континента Фенриса, где обитают адаптировавшиеся к холоду мегазауриды.",
+      "abstained": false,
+      "queries": [
+        "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+        "Фенрис населённый мегазауридами континент мира"
+      ],
+      "citations": [
+        "Леман Русс",
+        "Фенрис"
+      ],
+      "context_titles": [
+        "Леман Русс",
+        "Фенрис",
+        "Мундус Планус",
+        "Чумная Планета"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.13333333333333333,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1
+      },
+      "calls": 4,
+      "cache_hits": 0,
+      "input_tokens": 5605,
+      "output_tokens": 2262,
+      "latency": 26.72527108399663,
+      "hops": [
+        {
+          "anchor": "Фенрис",
+          "bridge": "Примарха Космических Волков занесло в ледяной мир смерти Фенрис.",
+          "query": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+          "selected_chunks": [
+            "d8883790-3ef1-5359-b19b-a6cdbb13dbef"
+          ]
+        },
+        {
+          "anchor": "",
+          "bridge": "Единственный стабильный северный континент Фенриса, известный на местном диалекте как «Асахейм», является домом для адаптировавшихся к холоду мегазаурид.",
+          "query": "Фенрис населённый мегазауридами континент мира",
+          "selected_chunks": [
+            "057e9ca8-5893-555f-a3c1-5e670d5ac199"
+          ]
+        }
+      ],
+      "stop": "sufficient_evidence"
+    },
+    {
+      "group": "dev",
+      "dataset": "multihopqa",
+      "example_id": "multihopqa-186edbf155ea6cc1",
+      "assistant": "corrective",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "expected": "Асахейм",
+      "status": "complete",
+      "answer": "В предоставленных фрагментах нет сведений о населённом мегазауридами континенте мира, куда занесло Лемана Русса.",
+      "abstained": true,
+      "queries": [
+        "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+        "Леман Русс Фенрис континент мегазауриды название"
+      ],
+      "citations": [],
+      "context_titles": [
+        "Леман Русс",
+        "Леман Русс",
+        "Леман Русс",
+        "Мундус Планус"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.7903864795495061,
+        "chunk_mrr": 0.5,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.38685280723454163,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.38685280723454163,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0
+      },
+      "calls": 3,
+      "cache_hits": 0,
+      "input_tokens": 5497,
+      "output_tokens": 797,
+      "latency": 11.395848207990639
+    },
+    {
+      "group": "dev",
+      "dataset": "numericqa",
+      "example_id": "numericqa-2719ee5ad8e1f8e0",
+      "assistant": "naive",
+      "question": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+      "expected": "12",
+      "status": "complete",
+      "answer": "12 порядковых номеров (XIII минус I).",
+      "abstained": false,
+      "queries": [
+        "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?"
+      ],
+      "citations": [
+        "Ультрамарины",
+        "Тёмные Ангелы"
+      ],
+      "context_titles": [
+        "Ультрамарины",
+        "Тёмные Ангелы",
+        "Тёмные Ангелы",
+        "Тёмные Ангелы"
+      ],
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "numeric_em": 1,
+        "numeric_extraction": 1,
+        "mae": 0.0
+      },
+      "calls": 1,
+      "cache_hits": 0,
+      "input_tokens": 1838,
+      "output_tokens": 199,
+      "latency": 2.8903364579891786
+    },
+    {
+      "group": "dev",
+      "dataset": "numericqa",
+      "example_id": "numericqa-2719ee5ad8e1f8e0",
+      "assistant": "hybrid",
+      "question": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+      "expected": "12",
+      "status": "complete",
+      "answer": "Недостаточно данных: в источниках указан порядковый номер только Ультрамаринов (XIII), номер легиона Тёмных Ангелов отсутствует, поэтому вычислить разницу невозможно.",
+      "abstained": true,
+      "queries": [
+        "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?"
+      ],
+      "citations": [],
+      "context_titles": [
+        "Тёмные Ангелы",
+        "Ультрамарины",
+        "Капеллан"
+      ],
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 0.5,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 0.6509209298071326,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.6509209298071326,
+        "numeric_em": 0,
+        "numeric_extraction": 0
+      },
+      "calls": 1,
+      "cache_hits": 0,
+      "input_tokens": 1795,
+      "output_tokens": 310,
+      "latency": 4.660418792045675
+    },
+    {
+      "group": "dev",
+      "dataset": "numericqa",
+      "example_id": "numericqa-2719ee5ad8e1f8e0",
+      "assistant": "reranking",
+      "question": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+      "expected": "12",
+      "status": "complete",
+      "answer": "12 порядковых номеров (I против XIII)",
+      "abstained": false,
+      "queries": [
+        "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?"
+      ],
+      "citations": [
+        "Тёмные Ангелы",
+        "Ультрамарины"
+      ],
+      "context_titles": [
+        "Тёмные Ангелы",
+        "Тёмные Ангелы",
+        "Ультрамарины",
+        "Тёмные Ангелы"
+      ],
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 0.3333333333333333,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 0.5706417189553201,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.5706417189553201,
+        "numeric_em": 1,
+        "numeric_extraction": 1,
+        "mae": 0.0
+      },
+      "calls": 2,
+      "cache_hits": 0,
+      "input_tokens": 4592,
+      "output_tokens": 1808,
+      "latency": 20.394118040974718
+    },
+    {
+      "group": "dev",
+      "dataset": "numericqa",
+      "example_id": "numericqa-2719ee5ad8e1f8e0",
+      "assistant": "multihop",
+      "question": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+      "expected": "12",
+      "status": "complete",
+      "answer": "12 порядковых номеров (XIII минус I).",
+      "abstained": false,
+      "queries": [
+        "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+        "XIII порядковых номеров отличаются легионы Тёмных Ангелов"
+      ],
+      "citations": [
+        "Ультрамарины",
+        "Тёмные Ангелы"
+      ],
+      "context_titles": [
+        "Ультрамарины",
+        "Тёмные Ангелы",
+        "Тёмные Ангелы",
+        "Капеллан"
+      ],
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "numeric_em": 1,
+        "numeric_extraction": 1,
+        "mae": 0.0
+      },
+      "calls": 3,
+      "cache_hits": 0,
+      "input_tokens": 5328,
+      "output_tokens": 2737,
+      "latency": 32.45602708304068,
+      "hops": [
+        {
+          "anchor": "XIII",
+          "bridge": "XIII",
+          "query": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+          "selected_chunks": [
+            "0f484dee-b5eb-5d94-9c66-4246eede1aee"
+          ]
+        },
+        {
+          "anchor": "",
+          "bridge": "Тёмные Ангелы — I легион; вместе с известным из сохранённых доказательств XIII номером Ультрамаринов разница составляет 12 порядковых номеров.",
+          "query": "XIII порядковых номеров отличаются легионы Тёмных Ангелов",
+          "selected_chunks": [
+            "0c19591c-b838-509f-8ac1-6d166a0091a4"
+          ]
+        }
+      ],
+      "stop": "sufficient_evidence"
+    },
+    {
+      "group": "dev",
+      "dataset": "numericqa",
+      "example_id": "numericqa-2719ee5ad8e1f8e0",
+      "assistant": "corrective",
+      "question": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+      "expected": "12",
+      "status": "complete",
+      "answer": "На 12 порядковых номеров: Тёмные Ангелы — это Первый Легион («Первый Легион делился на Воинства»), а Ультрамарины — XIII легион («Ультрамарины ... XIII из первоначальных двадцати легионов космодесанта»). Разница: 13 − 1 = 12.",
+      "abstained": false,
+      "queries": [
+        "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?"
+      ],
+      "citations": [
+        "Тёмные Ангелы",
+        "Ультрамарины"
+      ],
+      "context_titles": [
+        "Тёмные Ангелы",
+        "Ультрамарины",
+        "Капеллан"
+      ],
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 0.5,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 0.6509209298071326,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.6509209298071326,
+        "numeric_em": 1,
+        "numeric_extraction": 1,
+        "mae": 0.0
+      },
+      "calls": 2,
+      "cache_hits": 1,
+      "input_tokens": 3534,
+      "output_tokens": 638,
+      "latency": 10.4332413750235
+    }
+  ],
+  "model": "GigaChat/GigaChat-4-708B-A41",
+  "index_chunks": 16559,
+  "model_scope": "GigaChat 4 выполнял генерацию ответов и вспомогательные вызовы всех пяти RAG.",
+  "dev_selection": "Первый dev-пример каждого типа по порядку фиксированного пилота.",
+  "baseline_on_same_questions": [
+    {
+      "split": "dev",
+      "example_id": "factqa-0a044be5b9f84995",
+      "dataset": "factqa",
+      "assistant": "baseline-cloudru",
+      "question": "В состав какой организации входят Адепта Сороритас?",
+      "expected": "Экклезиархия",
+      "answer": "Адептус Министорум (Экклезиархия).",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.5
+      },
+      "live_calls_during_this_run": 0,
+      "cache_hits": 1,
+      "input_tokens_during_this_run": 0,
+      "output_tokens_during_this_run": 0,
+      "latency_seconds": 0.0018430420313961804
+    },
+    {
+      "split": "dev",
+      "example_id": "hallucinationqa-995e4b3bbdf25f20",
+      "dataset": "hallucinationqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как Мордор снабжал Империум во время Великого крестового похода?",
+      "expected": "Мордор принадлежит другой вымышленной вселенной.",
+      "answer": "Мордор — регион Средиземья из «Властелина колец», а не часть вселенной Warhammer 40,000; в лоре Великого крестового похода такого поставщика не существует, поэтому вопрос основан на ложной предпосылке.",
+      "abstained": true,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "abstention_fn": 0,
+        "abstention_fp": 0,
+        "abstention_tp": 1
+      },
+      "live_calls_during_this_run": 0,
+      "cache_hits": 1,
+      "input_tokens_during_this_run": 0,
+      "output_tokens_during_this_run": 0,
+      "latency_seconds": 0.001007791026495397
+    },
+    {
+      "split": "dev",
+      "example_id": "multihopqa-186edbf155ea6cc1",
+      "dataset": "multihopqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "expected": "Асахейм",
+      "answer": "Недостаточно сведений: точное название континента Фенриса, населённого мегазауридами, не установлено.",
+      "abstained": true,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0
+      },
+      "live_calls_during_this_run": 0,
+      "cache_hits": 1,
+      "input_tokens_during_this_run": 0,
+      "output_tokens_during_this_run": 0,
+      "latency_seconds": 0.0009215000318363309
+    },
+    {
+      "split": "dev",
+      "example_id": "numericqa-2719ee5ad8e1f8e0",
+      "dataset": "numericqa",
+      "assistant": "baseline-cloudru",
+      "question": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+      "expected": "12",
+      "answer": "12 порядковых номеров",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "mae": 0.0,
+        "numeric_em": 1,
+        "numeric_extraction": 1
+      },
+      "live_calls_during_this_run": 0,
+      "cache_hits": 1,
+      "input_tokens_during_this_run": 0,
+      "output_tokens_during_this_run": 0,
+      "latency_seconds": 0.0010173339978791773
+    },
+    {
+      "split": "dev",
+      "example_id": "retrievalqa-00d9555086b99ddf",
+      "dataset": "retrievalqa",
+      "assistant": "baseline-cloudru",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "expected": "Инквизиция",
+      "answer": "Инквизиция (Inquisition) — тайная служба Империума, которая выявляет и устраняет угрозы человечеству (ересь, ксеносы, демоны), при необходимости задействуя Официо Ассасинорум.",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.1
+      },
+      "live_calls_during_this_run": 0,
+      "cache_hits": 1,
+      "input_tokens_during_this_run": 0,
+      "output_tokens_during_this_run": 0,
+      "latency_seconds": 0.0003513330011628568
+    }
+  ],
+  "comparison": [
+    {
+      "assistant": "baseline-cloudru",
+      "complete": 5,
+      "planned": 5,
+      "metrics": {
+        "factqa": {
+          "status": "complete",
+          "em": 0
+        },
+        "hallucinationqa": {
+          "status": "complete",
+          "abstention_matches_label": true
+        },
+        "multihopqa": {
+          "status": "complete",
+          "em": 0
+        },
+        "numericqa": {
+          "status": "complete",
+          "numeric_em": 1
+        },
+        "retrievalqa": {
+          "status": "complete",
+          "em": 0
+        }
+      }
+    },
+    {
+      "assistant": "naive",
+      "complete": 5,
+      "planned": 5,
+      "metrics": {
+        "factqa": {
+          "status": "complete",
+          "em": 0
+        },
+        "retrievalqa": {
+          "status": "complete",
+          "em": 0
+        },
+        "hallucinationqa": {
+          "status": "complete",
+          "abstention_matches_label": true
+        },
+        "multihopqa": {
+          "status": "complete",
+          "em": 0,
+          "joint_evidence_recall": 0
+        },
+        "numericqa": {
+          "status": "complete",
+          "numeric_em": 1
+        }
+      }
+    },
+    {
+      "assistant": "hybrid",
+      "complete": 4,
+      "planned": 5,
+      "metrics": {
+        "factqa": {
+          "status": "complete",
+          "em": 0
+        },
+        "retrievalqa": {
+          "status": "complete",
+          "em": 0
+        },
+        "hallucinationqa": {
+          "status": "error",
+          "error": "cloudru: пустой или незавершённый ответ (content_filter)"
+        },
+        "multihopqa": {
+          "status": "complete",
+          "em": 0,
+          "joint_evidence_recall": 0
+        },
+        "numericqa": {
+          "status": "complete",
+          "numeric_em": 0
+        }
+      }
+    },
+    {
+      "assistant": "reranking",
+      "complete": 4,
+      "planned": 5,
+      "metrics": {
+        "factqa": {
+          "status": "complete",
+          "em": 0
+        },
+        "retrievalqa": {
+          "status": "complete",
+          "em": 0
+        },
+        "hallucinationqa": {
+          "status": "error",
+          "error": "cloudru: пустой или незавершённый ответ (content_filter)"
+        },
+        "multihopqa": {
+          "status": "complete",
+          "em": 0,
+          "joint_evidence_recall": 0
+        },
+        "numericqa": {
+          "status": "complete",
+          "numeric_em": 1
+        }
+      }
+    },
+    {
+      "assistant": "multihop",
+      "complete": 4,
+      "planned": 5,
+      "metrics": {
+        "factqa": {
+          "status": "complete",
+          "em": 0
+        },
+        "retrievalqa": {
+          "status": "complete",
+          "em": 0
+        },
+        "hallucinationqa": {
+          "status": "error",
+          "error": "cloudru: пустой или незавершённый ответ (content_filter)"
+        },
+        "multihopqa": {
+          "status": "complete",
+          "em": 0,
+          "joint_evidence_recall": 1
+        },
+        "numericqa": {
+          "status": "complete",
+          "numeric_em": 1
+        }
+      }
+    },
+    {
+      "assistant": "corrective",
+      "complete": 4,
+      "planned": 5,
+      "metrics": {
+        "factqa": {
+          "status": "complete",
+          "em": 0
+        },
+        "retrievalqa": {
+          "status": "complete",
+          "em": 0
+        },
+        "hallucinationqa": {
+          "status": "error",
+          "error": "cloudru: пустой или незавершённый ответ (content_filter)"
+        },
+        "multihopqa": {
+          "status": "complete",
+          "em": 0,
+          "joint_evidence_recall": 0
+        },
+        "numericqa": {
+          "status": "complete",
+          "numeric_em": 1
+        }
+      }
+    }
+  ]
+}

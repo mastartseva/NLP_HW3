@@ -1,0 +1,792 @@
+{
+  "scope": "Семь систем по пилоту, программные метрики без LLM-судьи. Пропуски остаются пропусками.",
+  "models": {
+    "all_rag_and_groq_baseline": "openai/gpt-oss-20b",
+    "cloudru_baseline": "GigaChat/GigaChat-4-708B-A41"
+  },
+  "runs": {
+    "dev": "71668ee3dcb9c484486d7e0b",
+    "test": "f79eea74e36b3f2790c782e8"
+  },
+  "cloudru_baseline_runs": {
+    "dev": "4a046bbf612d4f2c116765d5",
+    "test": "880566a37feb55ff9cb89846"
+  },
+  "coverage": [
+    {
+      "assistant": "baseline-groq",
+      "dev": {
+        "complete": 0,
+        "planned": 18
+      },
+      "test": {
+        "complete": 0,
+        "planned": 9
+      }
+    },
+    {
+      "assistant": "baseline-cloudru",
+      "dev": {
+        "complete": 18,
+        "planned": 18
+      },
+      "test": {
+        "complete": 9,
+        "planned": 9
+      }
+    },
+    {
+      "assistant": "naive",
+      "dev": {
+        "complete": 0,
+        "planned": 18
+      },
+      "test": {
+        "complete": 0,
+        "planned": 9
+      }
+    },
+    {
+      "assistant": "hybrid",
+      "dev": {
+        "complete": 0,
+        "planned": 18
+      },
+      "test": {
+        "complete": 1,
+        "planned": 9
+      }
+    },
+    {
+      "assistant": "reranking",
+      "dev": {
+        "complete": 0,
+        "planned": 18
+      },
+      "test": {
+        "complete": 0,
+        "planned": 9
+      }
+    },
+    {
+      "assistant": "multihop",
+      "dev": {
+        "complete": 0,
+        "planned": 18
+      },
+      "test": {
+        "complete": 0,
+        "planned": 9
+      }
+    },
+    {
+      "assistant": "corrective",
+      "dev": {
+        "complete": 1,
+        "planned": 18
+      },
+      "test": {
+        "complete": 0,
+        "planned": 9
+      }
+    }
+  ],
+  "groq_blocker": {
+    "split": "test",
+    "assistant": "multihop",
+    "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+    "error": "groq: достигнут лимит API (HTTP 429)",
+    "limit": "tokens per day",
+    "retry_after_seconds": 887
+  },
+  "gigachat_baseline_metrics": {
+    "factqa": {
+      "metric": "em",
+      "matches": 2,
+      "examples": 5
+    },
+    "retrievalqa": {
+      "metric": "em",
+      "matches": 2,
+      "examples": 5
+    },
+    "multihopqa": {
+      "metric": "em",
+      "matches": 3,
+      "examples": 5
+    },
+    "numericqa": {
+      "metric": "numeric_em",
+      "matches": 3,
+      "examples": 5
+    },
+    "hallucinationqa": {
+      "metric": "abstention_matches_label",
+      "matches": 7,
+      "examples": 7
+    }
+  },
+  "failed": [
+    {
+      "split": "test",
+      "example_id": "multihopqa-124d3ed5d41b470c",
+      "assistant": "multihop",
+      "error": {
+        "message": "groq: достигнут лимит API (HTTP 429)",
+        "stage": "answer"
+      }
+    }
+  ],
+  "completed": [
+    {
+      "split": "dev",
+      "example_id": "factqa-0a044be5b9f84995",
+      "dataset": "factqa",
+      "assistant": "baseline-cloudru",
+      "question": "В состав какой организации входят Адепта Сороритас?",
+      "expected": "Экклезиархия",
+      "answer": "Адептус Министорум (Экклезиархия).",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.5
+      },
+      "live_calls_during_this_run": 0,
+      "cache_hits": 1,
+      "input_tokens_during_this_run": 0,
+      "output_tokens_during_this_run": 0,
+      "latency_seconds": 0.0018430420313961804
+    },
+    {
+      "split": "dev",
+      "example_id": "factqa-6e54190a3d60138b",
+      "dataset": "factqa",
+      "assistant": "baseline-cloudru",
+      "question": "На каком мире оказался Вулкан после рассеяния примархов?",
+      "expected": "Ноктюрн",
+      "answer": "Ноктюрн",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 200,
+      "output_tokens_during_this_run": 288,
+      "latency_seconds": 3.7915214170352556
+    },
+    {
+      "split": "dev",
+      "example_id": "factqa-cfc54805a908c2a6",
+      "dataset": "factqa",
+      "assistant": "baseline-cloudru",
+      "question": "В каких глубинах расположена система Ангел КЗ-8?",
+      "expected": "В Глубинах Асфоделя",
+      "answer": "Сведений о системе Ангел КЗ-8 недостаточно.",
+      "abstained": true,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 201,
+      "output_tokens_during_this_run": 452,
+      "latency_seconds": 6.27174479101086
+    },
+    {
+      "split": "dev",
+      "example_id": "hallucinationqa-995e4b3bbdf25f20",
+      "dataset": "hallucinationqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как Мордор снабжал Империум во время Великого крестового похода?",
+      "expected": "Мордор принадлежит другой вымышленной вселенной.",
+      "answer": "Мордор — регион Средиземья из «Властелина колец», а не часть вселенной Warhammer 40,000; в лоре Великого крестового похода такого поставщика не существует, поэтому вопрос основан на ложной предпосылке.",
+      "abstained": true,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "abstention_fn": 0,
+        "abstention_fp": 0,
+        "abstention_tp": 1
+      },
+      "live_calls_during_this_run": 0,
+      "cache_hits": 1,
+      "input_tokens_during_this_run": 0,
+      "output_tokens_during_this_run": 0,
+      "latency_seconds": 0.001007791026495397
+    },
+    {
+      "split": "dev",
+      "example_id": "hallucinationqa-9e7d1380f3342dc4",
+      "dataset": "hallucinationqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как назывался второй спутник Ваала, на который упала капсула Сангвиния?",
+      "expected": "Ваал Секундус",
+      "answer": "Ваал Секундус (Baal Secundus).",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "abstention_fn": 0,
+        "abstention_fp": 0,
+        "abstention_tp": 0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 206,
+      "output_tokens_during_this_run": 444,
+      "latency_seconds": 6.940369000018109
+    },
+    {
+      "split": "dev",
+      "example_id": "hallucinationqa-a7ea1335fb5498be",
+      "dataset": "hallucinationqa",
+      "assistant": "baseline-cloudru",
+      "question": "На каком мире Империума базировался орден «Янтарные топографы Келтрана»?",
+      "expected": "Для названного ордена нет основания указывать мир.",
+      "answer": "Сведений о мире базирования ордена «Янтарные топографы Келтрана» недостаточно.",
+      "abstained": true,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "abstention_fn": 0,
+        "abstention_fp": 0,
+        "abstention_tp": 1
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 210,
+      "output_tokens_during_this_run": 430,
+      "latency_seconds": 6.820731208019424
+    },
+    {
+      "split": "dev",
+      "example_id": "hallucinationqa-d07272fa6402d553",
+      "dataset": "hallucinationqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как Магнус Красный стал примархом Кровавых Ангелов?",
+      "expected": "Магнус Красный был примархом Тысячи Сынов.",
+      "answer": "Предпосылка ложна: Магнус Красный — примарх Тысячи Сынов, а не Кровавых Ангелов. Примарх Кровавых Ангелов — Сангвиний.",
+      "abstained": true,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "abstention_fn": 0,
+        "abstention_fp": 0,
+        "abstention_tp": 1
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 203,
+      "output_tokens_during_this_run": 298,
+      "latency_seconds": 6.139910667028744
+    },
+    {
+      "split": "dev",
+      "example_id": "multihopqa-186edbf155ea6cc1",
+      "dataset": "multihopqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "expected": "Асахейм",
+      "answer": "Недостаточно сведений: точное название континента Фенриса, населённого мегазауридами, не установлено.",
+      "abstained": true,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0
+      },
+      "live_calls_during_this_run": 0,
+      "cache_hits": 1,
+      "input_tokens_during_this_run": 0,
+      "output_tokens_during_this_run": 0,
+      "latency_seconds": 0.0009215000318363309
+    },
+    {
+      "split": "dev",
+      "example_id": "multihopqa-25d67eb7a2ffe09f",
+      "dataset": "multihopqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+      "expected": "Скала",
+      "answer": "Крепость Гнева (Fortress of Wrath) на Калибане.",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 210,
+      "output_tokens_during_this_run": 902,
+      "latency_seconds": 8.762055917002726
+    },
+    {
+      "split": "dev",
+      "example_id": "multihopqa-301768c2fc47391a",
+      "dataset": "multihopqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+      "expected": "Прометей",
+      "answer": "Прометей",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 206,
+      "output_tokens_during_this_run": 628,
+      "latency_seconds": 6.3271158339921385
+    },
+    {
+      "split": "dev",
+      "example_id": "numericqa-2719ee5ad8e1f8e0",
+      "dataset": "numericqa",
+      "assistant": "baseline-cloudru",
+      "question": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+      "expected": "12",
+      "answer": "12 порядковых номеров",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "mae": 0.0,
+        "numeric_em": 1,
+        "numeric_extraction": 1
+      },
+      "live_calls_during_this_run": 0,
+      "cache_hits": 1,
+      "input_tokens_during_this_run": 0,
+      "output_tokens_during_this_run": 0,
+      "latency_seconds": 0.0010173339978791773
+    },
+    {
+      "split": "dev",
+      "example_id": "numericqa-3a4a0d593832a5d4",
+      "dataset": "numericqa",
+      "assistant": "baseline-cloudru",
+      "question": "Под каким порядковым номером существовали Железные Руки среди первоначальных легионов?",
+      "expected": "10",
+      "answer": "10",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "mae": 0.0,
+        "numeric_em": 1,
+        "numeric_extraction": 1
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 206,
+      "output_tokens_during_this_run": 536,
+      "latency_seconds": 5.630412416008767
+    },
+    {
+      "split": "dev",
+      "example_id": "numericqa-7cd1f3b13d5d4dd1",
+      "dataset": "numericqa",
+      "assistant": "baseline-cloudru",
+      "question": "Сколько лун Ваала перечислено в статье об истории Кровавых Ангелов как места набора рекрутов?",
+      "expected": "2",
+      "answer": "Недостаточно сведений: неизвестно, о какой именно статье идёт речь, а в общем лоре обычно упоминаются две луны (Ваал Прайм и Ваал Секундус), но подтвердить конкретное перечисление в указанной статье невозможно.",
+      "abstained": true,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "numeric_em": 0,
+        "numeric_extraction": 0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 210,
+      "output_tokens_during_this_run": 719,
+      "latency_seconds": 7.234401082969271
+    },
+    {
+      "split": "dev",
+      "example_id": "numericqa-f44f325043b84cbb",
+      "dataset": "numericqa",
+      "assistant": "baseline-cloudru",
+      "question": "Каков номер Космических Волков среди первоначальных легионов космодесанта?",
+      "expected": "6",
+      "answer": "VI",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "numeric_em": 0,
+        "numeric_extraction": 0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 207,
+      "output_tokens_during_this_run": 610,
+      "latency_seconds": 22.852509082993492
+    },
+    {
+      "split": "dev",
+      "example_id": "retrievalqa-00d9555086b99ddf",
+      "dataset": "retrievalqa",
+      "assistant": "baseline-cloudru",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "expected": "Инквизиция",
+      "answer": "Инквизиция (Inquisition) — тайная служба Империума, которая выявляет и устраняет угрозы человечеству (ересь, ксеносы, демоны), при необходимости задействуя Официо Ассасинорум.",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.1
+      },
+      "live_calls_during_this_run": 0,
+      "cache_hits": 1,
+      "input_tokens_during_this_run": 0,
+      "output_tokens_during_this_run": 0,
+      "latency_seconds": 0.0003513330011628568
+    },
+    {
+      "split": "dev",
+      "example_id": "retrievalqa-0903d55f1a14c337",
+      "dataset": "retrievalqa",
+      "assistant": "baseline-cloudru",
+      "question": "Какое название носила раса, существовавшая до превращения в некронов?",
+      "expected": "Некронтир",
+      "answer": "Некронтир",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 205,
+      "output_tokens_during_this_run": 143,
+      "latency_seconds": 2.6599374170182273
+    },
+    {
+      "split": "dev",
+      "example_id": "retrievalqa-3c9d25421f89a483",
+      "dataset": "retrievalqa",
+      "assistant": "baseline-cloudru",
+      "question": "Какая марсианская организация контролирует технологические знания Империума?",
+      "expected": "Адептус Механикус",
+      "answer": "Адептус Механикус (культ Марса).",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.6666666666666666
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 203,
+      "output_tokens_during_this_run": 119,
+      "latency_seconds": 2.4977063750266097
+    },
+    {
+      "split": "dev",
+      "example_id": "retrievalqa-dd591b8645a85854",
+      "dataset": "retrievalqa",
+      "assistant": "baseline-cloudru",
+      "question": "Какая планета-крепость стояла на границе Ока Ужаса?",
+      "expected": "Кадия",
+      "answer": "Кадия.",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 201,
+      "output_tokens_during_this_run": 393,
+      "latency_seconds": 4.672829624963924
+    },
+    {
+      "split": "dev",
+      "example_id": "hallucinationqa-995e4b3bbdf25f20",
+      "dataset": "hallucinationqa",
+      "assistant": "corrective",
+      "question": "Как Мордор снабжал Империум во время Великого крестового похода?",
+      "expected": "Мордор принадлежит другой вымышленной вселенной.",
+      "answer": "Невозможно ответить на основании предоставленных данных.",
+      "abstained": true,
+      "search_queries": [
+        "Как Мордор снабжал Империум во время Великого крестового похода?",
+        "What is the role of Mordor in supplying the Imperium during the Great Crusade?"
+      ],
+      "cited_titles": [],
+      "metrics": {
+        "abstention_fn": 0,
+        "abstention_fp": 0,
+        "abstention_tp": 1
+      },
+      "live_calls_during_this_run": 0,
+      "cache_hits": 3,
+      "input_tokens_during_this_run": 0,
+      "output_tokens_during_this_run": 0,
+      "latency_seconds": 0.2865392080275342
+    },
+    {
+      "split": "test",
+      "example_id": "factqa-10f30469af151c9c",
+      "dataset": "factqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как называется родная планета расы тау?",
+      "expected": "Т’ау",
+      "answer": "Тау (T'au).",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.5
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 197,
+      "output_tokens_during_this_run": 153,
+      "latency_seconds": 2.9121692089829594
+    },
+    {
+      "split": "test",
+      "example_id": "factqa-6d68f18efc47f215",
+      "dataset": "factqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как в древности называлась Священная Терра?",
+      "expected": "Земля",
+      "answer": "Земля.",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 198,
+      "output_tokens_during_this_run": 356,
+      "latency_seconds": 5.945270458003506
+    },
+    {
+      "split": "test",
+      "example_id": "hallucinationqa-43fe47e83b084bf3",
+      "dataset": "hallucinationqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+      "expected": "Имена всех жителей из приведённого корпуса установить нельзя.",
+      "answer": "В лоре Warhammer 40,000 нет и не может быть поимённого списка всех жителей Т'ау на момент её открытия Империей (M35–M36); такие сведения отсутствуют, вопрос не имеет ответа.",
+      "abstained": true,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "abstention_fn": 0,
+        "abstention_fp": 0,
+        "abstention_tp": 1
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 203,
+      "output_tokens_during_this_run": 184,
+      "latency_seconds": 4.145784082997125
+    },
+    {
+      "split": "test",
+      "example_id": "hallucinationqa-58010dbbe847b03b",
+      "dataset": "hallucinationqa",
+      "assistant": "baseline-cloudru",
+      "question": "Что произошло с орденом Ультрамаринов, когда его примарх Рогал Дорн покинул Терру?",
+      "expected": "Рогал Дорн был примархом Имперских Кулаков. Предпосылка вопроса неверна.",
+      "answer": "Предпосылка ложна: Рогал Дорн — примарх Имперских Кулаков, а не Ультрамаринов; примарх Ультрамаринов — Робаут Жиллиман.",
+      "abstained": true,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "abstention_fn": 0,
+        "abstention_fp": 0,
+        "abstention_tp": 1
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 210,
+      "output_tokens_during_this_run": 447,
+      "latency_seconds": 4.265311292023398
+    },
+    {
+      "split": "test",
+      "example_id": "hallucinationqa-7bc31b5893d0aec5",
+      "dataset": "hallucinationqa",
+      "assistant": "baseline-cloudru",
+      "question": "Кто возглавлял силы Хаоса в Готической войне?",
+      "expected": "Абаддон Разоритель",
+      "answer": "Абаддон Разоритель",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "abstention_fn": 0,
+        "abstention_fp": 0,
+        "abstention_tp": 0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 198,
+      "output_tokens_during_this_run": 664,
+      "latency_seconds": 7.155357416952029
+    },
+    {
+      "split": "test",
+      "example_id": "multihopqa-124d3ed5d41b470c",
+      "dataset": "multihopqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+      "expected": "Земля",
+      "answer": "Земля",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 206,
+      "output_tokens_during_this_run": 1069,
+      "latency_seconds": 14.358704083948396
+    },
+    {
+      "split": "test",
+      "example_id": "multihopqa-83a5a0604193008e",
+      "dataset": "multihopqa",
+      "assistant": "baseline-cloudru",
+      "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+      "expected": "Imperial Fists",
+      "answer": "Imperial Fists",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 208,
+      "output_tokens_during_this_run": 134,
+      "latency_seconds": 1.7322129579843022
+    },
+    {
+      "split": "test",
+      "example_id": "numericqa-f1e2a1bb5759f503",
+      "dataset": "numericqa",
+      "assistant": "baseline-cloudru",
+      "question": "Какой по счёту крестовый поход также называют Готической войной?",
+      "expected": "12",
+      "answer": "12-й Чёрный крестовый поход (двенадцатый).",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "mae": 0.0,
+        "numeric_em": 1,
+        "numeric_extraction": 1
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 203,
+      "output_tokens_during_this_run": 443,
+      "latency_seconds": 4.9157180420006625
+    },
+    {
+      "split": "test",
+      "example_id": "retrievalqa-9e7e89a18e372344",
+      "dataset": "retrievalqa",
+      "assistant": "baseline-cloudru",
+      "question": "Как называется псайкерский навигационный ориентир с центром на Терре?",
+      "expected": "Астрономикон",
+      "answer": "Астрономикон (Astronomican) — психический маяк, излучаемый из Императорского дворца на Терре.",
+      "abstained": false,
+      "search_queries": [],
+      "cited_titles": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.18181818181818182
+      },
+      "live_calls_during_this_run": 1,
+      "cache_hits": 0,
+      "input_tokens_during_this_run": 204,
+      "output_tokens_during_this_run": 180,
+      "latency_seconds": 2.9459952500183135
+    },
+    {
+      "split": "test",
+      "example_id": "multihopqa-83a5a0604193008e",
+      "dataset": "multihopqa",
+      "assistant": "hybrid",
+      "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+      "expected": "Imperial Fists",
+      "answer": "Imperial Fists",
+      "abstained": false,
+      "search_queries": [
+        "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?"
+      ],
+      "cited_titles": [
+        "Рогал Дорн",
+        "Легионес Астартес"
+      ],
+      "metrics": {
+        "chunk_mrr": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_ndcg@10": 0.8503449055347546,
+        "chunk_ndcg@5": 0.8503449055347546,
+        "chunk_precision@1": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_precision@5": 0.4,
+        "chunk_recall@1": 0.5,
+        "chunk_recall@10": 1.0,
+        "chunk_recall@5": 1.0,
+        "doc_mrr": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_ndcg@10": 0.9197207891481876,
+        "doc_ndcg@5": 0.9197207891481876,
+        "doc_precision@1": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_precision@5": 0.4,
+        "doc_recall@1": 0.5,
+        "doc_recall@10": 1.0,
+        "doc_recall@5": 1.0,
+        "em": 1,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "token_f1": 1.0
+      },
+      "live_calls_during_this_run": 0,
+      "cache_hits": 1,
+      "input_tokens_during_this_run": 0,
+      "output_tokens_during_this_run": 0,
+      "latency_seconds": 0.14118591602891684
+    }
+  ]
+}
