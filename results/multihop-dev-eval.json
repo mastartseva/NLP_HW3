@@ -1,0 +1,406 @@
+{
+  "date_moscow": "2026-11-27",
+  "run_id": "5f24bfaa1aac08eac4a9a077",
+  "dataset": "MultiHopQA",
+  "split": "dev",
+  "model": "openai/gpt-oss-20b",
+  "dataset_sha256": "e56e8d059fe62da45d41f51e30cbd042259454147efe5e26eff274159f2b270a",
+  "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "judge": "none",
+  "interpretation": "All 3 development questions were used to diagnose or verify the changes. This is not a test-set result.",
+  "summaries": [
+    {
+      "assistant": "naive",
+      "questions": 3,
+      "exact_matches": 0,
+      "both_evidence_in_context": 0
+    },
+    {
+      "assistant": "hybrid",
+      "questions": 3,
+      "exact_matches": 0,
+      "both_evidence_in_context": 0
+    },
+    {
+      "assistant": "multihop",
+      "questions": 3,
+      "exact_matches": 3,
+      "both_evidence_in_context": 3
+    }
+  ],
+  "observations": [
+    {
+      "assistant": "hybrid",
+      "question_id": "multihopqa-186edbf155ea6cc1",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "expected": "Асахейм",
+      "answer": "Неизвестно",
+      "abstained": true,
+      "exact_match": 0,
+      "search_queries": [
+        "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?"
+      ],
+      "context_titles": [
+        "Леман Русс",
+        "Леман Русс",
+        "Космические Волки"
+      ],
+      "cited_titles": [],
+      "evidence_in_context": [
+        true,
+        false
+      ],
+      "planner": {}
+    },
+    {
+      "assistant": "hybrid",
+      "question_id": "multihopqa-25d67eb7a2ffe09f",
+      "question": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+      "expected": "Скала",
+      "answer": "Неизвестно",
+      "abstained": true,
+      "exact_match": 0,
+      "search_queries": [
+        "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?"
+      ],
+      "context_titles": [
+        "Лев Эль'Джонсон",
+        "Лев Эль'Джонсон",
+        "Лев Эль'Джонсон"
+      ],
+      "cited_titles": [],
+      "evidence_in_context": [
+        true,
+        false
+      ],
+      "planner": {}
+    },
+    {
+      "assistant": "hybrid",
+      "question_id": "multihopqa-301768c2fc47391a",
+      "question": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+      "expected": "Прометей",
+      "answer": "Освобождение",
+      "abstained": false,
+      "exact_match": 0,
+      "search_queries": [
+        "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?"
+      ],
+      "context_titles": [
+        "Освобождение и Киавар",
+        "Вулкан",
+        "Легио Магна"
+      ],
+      "cited_titles": [
+        "Освобождение и Киавар"
+      ],
+      "evidence_in_context": [
+        true,
+        false
+      ],
+      "planner": {}
+    },
+    {
+      "assistant": "multihop",
+      "question_id": "multihopqa-186edbf155ea6cc1",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "expected": "Асахейм",
+      "answer": "Асахейм",
+      "abstained": false,
+      "exact_match": 1,
+      "search_queries": [
+        "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+        "Фенрис мегазауриды континент"
+      ],
+      "context_titles": [
+        "Леман Русс",
+        "Фенрис",
+        "Мундус Планус",
+        "Waaagh! Мракозуба"
+      ],
+      "cited_titles": [
+        "Фенрис"
+      ],
+      "evidence_in_context": [
+        true,
+        true
+      ],
+      "planner": {
+        "evidence_windows": {
+          "057e9ca8-5893-555f-a3c1-5e670d5ac199": [
+            165,
+            1045
+          ],
+          "d8883790-3ef1-5359-b19b-a6cdbb13dbef": [
+            0,
+            1000
+          ]
+        },
+        "hops": [
+          {
+            "anchor": "Фенрис",
+            "bridge": "Фенрис",
+            "candidate_count": 3,
+            "done": false,
+            "evidence_ids": [
+              1
+            ],
+            "next_query": "Фенрис мегазауриды континент",
+            "query": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+            "selected_chunks": [
+              "d8883790-3ef1-5359-b19b-a6cdbb13dbef"
+            ]
+          },
+          {
+            "anchor": "Асахейм",
+            "bridge": "Континент, населённый мегазауридами, называется «Асахейм»",
+            "candidate_count": 13,
+            "done": true,
+            "evidence_ids": [
+              8
+            ],
+            "next_query": "",
+            "query": "Фенрис мегазауриды континент",
+            "selected_chunks": [
+              "057e9ca8-5893-555f-a3c1-5e670d5ac199"
+            ]
+          }
+        ],
+        "stop": "sufficient_evidence"
+      }
+    },
+    {
+      "assistant": "multihop",
+      "question_id": "multihopqa-25d67eb7a2ffe09f",
+      "question": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+      "expected": "Скала",
+      "answer": "Скала",
+      "abstained": false,
+      "exact_match": 1,
+      "search_queries": [
+        "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+        "Калибан Как называется опорная крепость ордена, связанная с миром"
+      ],
+      "context_titles": [
+        "Лев Эль'Джонсон",
+        "Калибан",
+        "Калибан",
+        "Лев Эль'Джонсон"
+      ],
+      "cited_titles": [
+        "Лев Эль'Джонсон",
+        "Калибан"
+      ],
+      "evidence_in_context": [
+        true,
+        true
+      ],
+      "planner": {
+        "evidence_windows": {
+          "f8961639-e97e-5e39-89da-43db2755d61e": [
+            0,
+            1000
+          ],
+          "fc6940d5-5be4-5c09-9c4a-d532d26f5278": [
+            40,
+            920
+          ]
+        },
+        "hops": [
+          {
+            "anchor": "Калибан",
+            "bridge": "Калибан",
+            "candidate_count": 3,
+            "done": false,
+            "evidence_ids": [
+              1
+            ],
+            "next_query": "Калибан Как называется опорная крепость ордена, связанная с миром",
+            "query": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+            "selected_chunks": [
+              "f8961639-e97e-5e39-89da-43db2755d61e"
+            ]
+          },
+          {
+            "anchor": "Скала",
+            "bridge": "Калибан – опорная крепость ордена называется Скала.",
+            "candidate_count": 13,
+            "done": true,
+            "evidence_ids": [
+              1
+            ],
+            "next_query": "",
+            "query": "Калибан Как называется опорная крепость ордена, связанная с миром",
+            "selected_chunks": [
+              "fc6940d5-5be4-5c09-9c4a-d532d26f5278"
+            ]
+          }
+        ],
+        "stop": "sufficient_evidence"
+      }
+    },
+    {
+      "assistant": "multihop",
+      "question_id": "multihopqa-301768c2fc47391a",
+      "question": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+      "expected": "Прометей",
+      "answer": "Прометей",
+      "abstained": false,
+      "exact_match": 1,
+      "search_queries": [
+        "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+        "Ноктюрн Как называется луна с крепостью легиона в системе мира",
+        "Прометей Как называется луна с крепостью легиона в системе Ноктюрн, где находится крепость легиона Саламандров?"
+      ],
+      "context_titles": [
+        "Вулкан",
+        "Саламандры",
+        "Саламандры",
+        "Смертельный Огонь (роман)",
+        "Стигии VIII"
+      ],
+      "cited_titles": [
+        "Саламандры"
+      ],
+      "evidence_in_context": [
+        true,
+        true
+      ],
+      "planner": {
+        "evidence_windows": {
+          "4074293d-d6fc-5249-991e-c38d117f1adc": [
+            687,
+            1567
+          ],
+          "57e82bc6-9274-5f89-a1d8-c65a72f46b60": [
+            0,
+            1000
+          ],
+          "ca4cbcab-9421-574e-854f-ff72053e031d": [
+            1181,
+            1998
+          ]
+        },
+        "hops": [
+          {
+            "anchor": "Ноктюрн",
+            "bridge": "Ноктюрн",
+            "candidate_count": 3,
+            "done": false,
+            "evidence_ids": [
+              2
+            ],
+            "next_query": "Ноктюрн Как называется луна с крепостью легиона в системе мира",
+            "query": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+            "selected_chunks": [
+              "57e82bc6-9274-5f89-a1d8-c65a72f46b60"
+            ]
+          },
+          {
+            "anchor": "Прометей",
+            "bridge": "Луна, где расположена крепость легиона Саламандров, называется Прометей.",
+            "candidate_count": 13,
+            "done": false,
+            "evidence_ids": [
+              8
+            ],
+            "next_query": "Как называется луна с крепостью легиона в системе Ноктюрн, где находится крепость легиона Саламандров?",
+            "query": "Ноктюрн Как называется луна с крепостью легиона в системе мира",
+            "selected_chunks": [
+              "ca4cbcab-9421-574e-854f-ff72053e031d"
+            ]
+          },
+          {
+            "anchor": "Прометей",
+            "bridge": "Луна Прометей содержит крепость легиона Саламандров",
+            "candidate_count": 13,
+            "done": true,
+            "evidence_ids": [
+              1
+            ],
+            "next_query": "",
+            "query": "Прометей Как называется луна с крепостью легиона в системе Ноктюрн, где находится крепость легиона Саламандров?",
+            "selected_chunks": [
+              "4074293d-d6fc-5249-991e-c38d117f1adc"
+            ]
+          }
+        ],
+        "stop": "sufficient_evidence"
+      }
+    },
+    {
+      "assistant": "naive",
+      "question_id": "multihopqa-186edbf155ea6cc1",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "expected": "Асахейм",
+      "answer": "Неизвестно",
+      "abstained": true,
+      "exact_match": 0,
+      "search_queries": [
+        "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?"
+      ],
+      "context_titles": [
+        "Леман Русс",
+        "Мундус Планус",
+        "Чумная Планета",
+        "Леман Русс Завоеватель"
+      ],
+      "cited_titles": [],
+      "evidence_in_context": [
+        false,
+        false
+      ],
+      "planner": {}
+    },
+    {
+      "assistant": "naive",
+      "question_id": "multihopqa-25d67eb7a2ffe09f",
+      "question": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+      "expected": "Скала",
+      "answer": "Крепость рыцарей Ордена Альдураха",
+      "abstained": false,
+      "exact_match": 0,
+      "search_queries": [
+        "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?"
+      ],
+      "context_titles": [
+        "Лев Эль'Джонсон",
+        "Лев Эль'Джонсон",
+        "Лев Эль'Джонсон"
+      ],
+      "cited_titles": [
+        "Лев Эль'Джонсон"
+      ],
+      "evidence_in_context": [
+        true,
+        false
+      ],
+      "planner": {}
+    },
+    {
+      "assistant": "naive",
+      "question_id": "multihopqa-301768c2fc47391a",
+      "question": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+      "expected": "Прометей",
+      "answer": "Освобождение",
+      "abstained": false,
+      "exact_match": 0,
+      "search_queries": [
+        "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?"
+      ],
+      "context_titles": [
+        "Вулкан",
+        "Освобождение и Киавар",
+        "Вулкан"
+      ],
+      "cited_titles": [
+        "Освобождение и Киавар"
+      ],
+      "evidence_in_context": [
+        true,
+        false
+      ],
+      "planner": {}
+    }
+  ]
+}

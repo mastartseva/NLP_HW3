@@ -134,6 +134,7 @@ class MockLLM:
             value = Ranking.model_validate({"candidates": [{"id": 1, "score": 3}]})
         else:
             data = {
+                "Bridge": {"source_id": 1, "anchor": "Фенрис", "next_query": "Фенрис Леман Русс"},
                 "Hop": {"done": len(payload.get("queries", [])) > 1, "next_query": "Фенрис Леман Русс", "bridge": "Фенрис"},
                 "ContextCheck": {"sufficient": False, "next_query": "Фенрис Волки", "reason": "не хватает факта"},
                 "Verification": {"supported": False, "revised": {"answer": "Фенрис", "abstained": False, "citations": [1]}},
@@ -160,6 +161,56 @@ def test_registry_end_to_end_with_mock_llm(name, calls, searches):
     assert result.calls == calls
     assert len(result.queries) == searches
     assert bool(result.sources) == bool(searches)
+
+
+@pytest.mark.parametrize("case", ["normal", "planner_error", "locative_fallback"])
+def test_multihop_retains_bridge_and_promotes_follow_up_evidence(case):
+    first = Hit(chunk=CHUNK)
+    proof_text = "На Фенрисе мегазауриды обитают на континенте Асахейм."
+    padding = "Изучены исторические документы. " * 40
+    evidence = Hit(chunk=CHUNK.model_copy(update={"doc_id": "d2", "chunk_id": "c2", "title": "География",
+                                                   "text": padding + proof_text + padding}))
+    distractors = [Hit(chunk=CHUNK.model_copy(update={"chunk_id": f"filler-{i}", "text": padding}))
+                   for i in range(9)]
+
+    class Retrieval:
+        def hybrid(self, question, k):
+            return [first] if question.startswith("Где") else distractors + [evidence]
+
+    class Planner(MockLLM):
+        async def complete(self, alias, system, payload, usage, schema, validate=None, **kwargs):
+            if schema.__name__ == "Answer":
+                if payload["question"] == "Куда занесло героя?":
+                    assert case == "locative_fallback"
+                    reply = Answer(answer="Фенрис", abstained=False, citations=[1])
+                    validate(reply)
+                    return reply
+                assert [item["title"] for item in payload["context"]][:2] == [
+                    "Фенрис", "Фенрис" if case == "planner_error" else "География"]
+                return await super().complete(alias, system, payload, usage, schema, validate, **kwargs)
+            if schema.__name__ == "Bridge":
+                plan = (schema(source_id=0, anchor="", next_query="") if case == "locative_fallback"
+                        else schema(source_id=1, anchor="Фенрис", next_query="Фенрис континент мегазауриды"))
+            else:
+                assert proof_text in payload["candidates"][9]["text"]
+                assert payload["known_evidence"][0]["title"] == "Фенрис"
+                if case == "planner_error":
+                    raise InvalidLLMOutput("test format failure")
+                plan = schema(done=True, next_query="", bridge="", anchor="", evidence_ids=[10])
+            validate(plan)
+            return plan
+
+    assistant = Assistant("multihop", Planner(), Retrieval(), settings().retrieval)
+    result = asyncio.run(assistant.answer("Где находится континент с мегазауридами на мире, куда занесло героя?"))
+    assert result.context[0].chunk.chunk_id == "c1"
+    if case == "planner_error":
+        assert result.diagnostics["stop"] == "planner_format_error"
+    else:
+        second = result.context[1].chunk
+        assert second.chunk_id == "c2" and proof_text in second.text
+        assert second.text == evidence.chunk.text[second.char_start:second.char_end]
+        assert result.retrieved[1].chunk.text == evidence.chunk.text
+        assert result.diagnostics["stop"] == "sufficient_evidence"
 
 
 def test_runner_resumes_and_reports(tmp_path):

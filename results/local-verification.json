@@ -3,7 +3,7 @@
   "platform": "Apple Silicon arm64",
   "python": "3.12.14",
   "huggingface_streaming_rows_checked": 5,
-  "pytest_passed": 20,
+  "pytest_passed": 23,
   "streamlit_health_http": 200,
   "frida_qdrant_pilot": {
     "cpu_vectors": 16,
@@ -38,5 +38,9 @@
     "groq": "passed",
     "cloudru": "passed",
     "report": "results/cloud-dev-pilot.json"
+  },
+  "multihop_dev": {
+    "questions": 3,
+    "report": "results/multihop-dev-eval.json"
   }
 }

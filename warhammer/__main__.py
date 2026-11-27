@@ -78,6 +78,7 @@ def arguments():
     run.add_argument("--split", choices=["dev", "test"], default="dev")
     run.add_argument("--assistants", nargs="+", choices=list(REGISTRY | OPTIONAL),
                      default=["baseline-groq", "baseline-cloudru", "naive", "hybrid", "reranking"])
+    run.add_argument("--kind", action="append", choices=KINDS, help="Оценить только указанный тип вопросов")
     run.add_argument("--per-kind", type=positive)
     run.add_argument("--index", type=Path, default=INDEX)
     run.add_argument("--judge", choices=["primary", "none"], default="primary")
@@ -142,6 +143,10 @@ async def benchmark(cfg, args):
     if args.calibration and args.judge == "none":
         raise ValueError("Калибровка требует основного судью")
     examples = dataset_rows(args.dataset, args.split, args.per_kind)
+    if args.kind:
+        examples = [example for example in examples if example.dataset in args.kind]
+        if not examples:
+            raise ValueError("В выбранной части датасета нет вопросов указанных типов")
     corpus = file_hash(CHUNKS)
     if json.loads((args.dataset / "manifest.json").read_text())["corpus_sha256"] != corpus:
         raise ValueError("Датасет относится к другой версии чанков")
