@@ -216,7 +216,7 @@ def test_multihop_retains_bridge_and_promotes_follow_up_evidence(case):
             return plan
 
     assistant = Assistant("multihop", Planner(), Retrieval(), settings().retrieval)
-    result = asyncio.run(assistant.answer("Где находится континент с мегазауридами на мире, куда занесло героя?"))
+    result = asyncio.run(assistant.answer("Где находится континент с мегазауридами в месте, куда занесло героя?"))
     assert result.context[0].chunk.chunk_id == "c1"
     if case == "planner_error":
         assert result.diagnostics["stop"] == "planner_format_error"
@@ -226,6 +226,60 @@ def test_multihop_retains_bridge_and_promotes_follow_up_evidence(case):
         assert second.text == evidence.chunk.text[second.char_start:second.char_end]
         assert result.retrieved[1].chunk.text == evidence.chunk.text
         assert result.diagnostics["stop"] == "sufficient_evidence"
+
+
+@pytest.mark.parametrize("correction", ["world", "fallback_world", "no_world", "fabricated_quote"])
+def test_multihop_checks_world_before_follow_up(correction):
+    question = "Как назывался в древности мир, где работает маяк?"
+    intermediate = "Как называется мир, где работает маяк?"
+    if correction == "fallback_world":
+        question = "Как называлась в древности планета, на которой работает маяк?"
+        intermediate = "Как называется планета, на которой работает маяк?"
+    follow_up = f"Элиде {question.split(',')[0]}"
+    passage = "Маяк работает в горах Туманных на планете Элиде."
+    source = Hit(chunk=CHUNK.model_copy(update={"text": passage}))
+    incomplete = Hit(chunk=CHUNK.model_copy(update={"chunk_id": "incomplete", "text": "Маяк в горах Туманных."}))
+
+    class Retrieval:
+        def hybrid(self, query, k):
+            assert "Туманных" not in query
+            if correction == "fallback_world" and query == question:
+                return [incomplete]
+            return [source]
+
+    class Planner(MockLLM):
+        async def complete(self, alias, system, payload, usage, schema, validate=None, **kwargs):
+            if schema.__name__ == "Bridge":
+                assert payload["intermediate_question"] == intermediate
+                if payload["candidates"][0]["text"] == incomplete.chunk.text:
+                    return schema(source_id=0, anchor="", next_query="")
+                if not payload["rejected_anchor"]:
+                    return schema(source_id=1, anchor="Туманных", next_query="Туманных древнее название")
+                assert payload["rejected_anchor"] == "Туманных"
+                if correction == "no_world":
+                    return schema(source_id=0, anchor="", next_query="")
+                return schema(source_id=1, anchor="Элида", next_query="Элида древнее название")
+            if schema.__name__ == "WorldLink":
+                if payload["anchor"] == "Туманных":
+                    return schema(supported=False, mention="", quote="")
+                quote = "Маяк работает на планете Элиде." if correction == "fabricated_quote" else passage
+                return schema(supported=True, mention="Элиде", quote=quote)
+            assert correction in {"world", "fallback_world"}
+            if schema.__name__ == "Hop":
+                assert payload["queries"][-1] == follow_up
+                return schema(done=True, next_query="", bridge="", evidence_ids=[1])
+            return await super().complete(alias, system, payload, usage, schema, validate, **kwargs)
+
+    assistant = Assistant("multihop", Planner(), Retrieval(), settings().retrieval)
+    result = asyncio.run(assistant.answer(question))
+    assert result.abstained == (correction not in {"world", "fallback_world"})
+    if not result.abstained:
+        searches = [question, intermediate] if correction == "fallback_world" else [question]
+        assert result.queries == searches + [follow_up]
+        assert result.diagnostics["hops"][len(searches) - 1]["bridge"] == passage
+    else:
+        assert result.queries == [question, intermediate]
+        assert result.diagnostics["stop"] == "unresolved_world"
 
 
 def test_runner_resumes_and_reports(tmp_path):

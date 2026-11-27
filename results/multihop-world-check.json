@@ -1,0 +1,111 @@
+{
+  "scope": "Диагностика исправления после просмотра исходного test. Оценочные метрики test не пересчитаны.",
+  "retrieval_index": {
+    "model": "ai-forever/FRIDA",
+    "chunks": 16559,
+    "depth": 30
+  },
+  "known_case_replay": {
+    "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+    "expected_answer": "Земля",
+    "model": "openai/gpt-oss-20b",
+    "world": "Терре",
+    "verified_quote": "психический маяк, поддерживаемый псайкерами на Терре",
+    "planned_query": "Терре Как назывался в древности мир",
+    "searches": [
+      {
+        "query": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "first_fact_ranks": [
+          3
+        ],
+        "second_fact_ranks": []
+      },
+      {
+        "query": "Терре Как назывался в древности мир",
+        "first_fact_ranks": [],
+        "second_fact_ranks": [
+          1
+        ]
+      }
+    ],
+    "first_fact": "Астрономикон поддерживают псайкеры на Терре.",
+    "second_fact": "Земля — древнее название Терры.",
+    "bridge_source": "Два сохранённых ответа бесплатного Groq. Код прошёл до второго поиска на локальном индексе.",
+    "answer_measurement": {
+      "status": "incomplete",
+      "provider_http_status": 429,
+      "limit": "tokens per day"
+    }
+  },
+  "new_local_search_checks": [
+    {
+      "question": "Какое государство стало самым сильным на планете, на которой оказался Пертурабо?",
+      "reference_world": "Олимпия",
+      "expected_answer": "Лохос",
+      "searches": [
+        {
+          "stage": "original_question",
+          "query": "Какое государство стало самым сильным на планете, на которой оказался Пертурабо?",
+          "first_fact_ranks": [
+            1
+          ],
+          "second_fact_ranks": [
+            2
+          ]
+        },
+        {
+          "stage": "intermediate_world_question",
+          "query": "Как называется планета, на которой оказался Пертурабо?",
+          "first_fact_ranks": [
+            1
+          ],
+          "second_fact_ranks": []
+        },
+        {
+          "stage": "follow_up_using_reference_world",
+          "query": "Олимпия Какое государство стало самым сильным на планете",
+          "first_fact_ranks": [
+            2
+          ],
+          "second_fact_ranks": [
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "question": "Как называется крепость-монастырь Ультрамаринов на мире, куда упала капсула Робаута Жиллимана?",
+      "reference_world": "Макрагг",
+      "expected_answer": "Крепость Геры",
+      "searches": [
+        {
+          "stage": "original_question",
+          "query": "Как называется крепость-монастырь Ультрамаринов на мире, куда упала капсула Робаута Жиллимана?",
+          "first_fact_ranks": [],
+          "second_fact_ranks": [
+            7
+          ]
+        },
+        {
+          "stage": "intermediate_world_question",
+          "query": "Как называется мир, куда упала капсула Робаута Жиллимана?",
+          "first_fact_ranks": [
+            1
+          ],
+          "second_fact_ranks": [
+            10
+          ]
+        },
+        {
+          "stage": "follow_up_using_reference_world",
+          "query": "Макрагг Как называется крепость-монастырь Ультрамаринов на мире",
+          "first_fact_ranks": [],
+          "second_fact_ranks": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "rank_convention": "Позиции начинаются с 1. Пустой список означает, что эталонная цитата отсутствует среди первых 30."
+}

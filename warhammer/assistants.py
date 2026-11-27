@@ -52,6 +52,16 @@ class Bridge(BaseModel):
     next_query: str = Field(max_length=280)
 
 
+class WorldLink(BaseModel):
+    supported: bool
+    mention: str = Field(max_length=100)
+    quote: str = Field(max_length=440)
+
+
+LOCATIVE = re.compile(r",\s*(куда|где|(?:на|в)\s+котор(?:ом|ой|ый|ую))\s+([^?]+)\??$", re.I)
+WORLD = re.compile(r"\b(?:мир(?:а|у|е|ом)?|(?P<planet>планет(?:а|ы|е|у|ой)))\s*$", re.I)
+
+
 class ContextCheck(BaseModel):
     sufficient: bool
     next_query: str = Field(max_length=280)
@@ -118,7 +128,11 @@ class Assistant:
         else:
             retrieved, queries, diagnostics = await self.retrieve(question, usage)
             context = self.fit_context(retrieved, diagnostics.get("evidence_windows"))
-            answer = await self.generate(question, context, usage)
+            if diagnostics.get("stop") == "unresolved_world":
+                answer = Answer(answer="В найденных фрагментах не удалось подтвердить, о каком мире идёт речь.",
+                                abstained=True)
+            else:
+                answer = await self.generate(question, context, usage)
             if self.spec.search == "corrective" and context:
                 answer, verified = await self.verify(question, answer, context, usage)
                 diagnostics["verified_initial_answer"] = verified
@@ -203,21 +217,29 @@ class Assistant:
         queries, steps, rankings = [question], [], [initial]
         groups, known, windows = [], {}, {}
         stop = "search_limit"
+        locative = LOCATIVE.search(question)
+        world_noun = WORLD.search(question[:locative.start()]) if locative else None
+        world_question = ""
+        if world_noun:
+            noun = "планета" if world_noun["planet"] else "мир"
+            world_question = f"Как называется {noun}, {locative[1]} {locative[2].strip()}?"
+        pending_world = bool(world_question)
         for index in range(self.cfg.max_hops):
-            excerpt_size = min(self.cfg.rerank_excerpt_chars, 440) if index else min(
+            planning_bridge = not index or pending_world
+            excerpt_size = min(self.cfg.rerank_excerpt_chars, 440) if not planning_bridge else min(
                 self.cfg.rerank_excerpt_chars + 260, 800)
             candidate_limit = min(self.cfg.rerank_candidates, max(1, self.cfg.context_chars // excerpt_size))
-            if not index:
+            if planning_bridge:
                 candidate_limit = min(candidate_limit, self.cfg.top_k, 3)
             candidates = rankings[-1][:candidate_limit]
             if not candidates:
-                stop = "no_candidates"
+                stop = "unresolved_world" if pending_world else "no_candidates"
                 break
             can_search = index + 1 < self.cfg.max_hops
             query = queries[-1]
             windows_for_query = [evidence_window(hit.chunk.text, f"{query} {question}", excerpt_size)
                                  for hit in candidates]
-            if not index:
+            if planning_bridge and not pending_world:
                 windows_for_query = [(0, min(excerpt_size, len(hit.chunk.text))) for hit in candidates]
             previews = [{"id": rank, "title": hit.chunk.title, "text": hit.chunk.text[left:right]}
                         for rank, (hit, (left, right)) in enumerate(zip(candidates, windows_for_query, strict=True), 1)]
@@ -228,7 +250,9 @@ class Assistant:
                     raise InvalidLLMOutput("Планировщик вернул некорректные номера доказательств")
 
             try:
-                if index:
+                if pending_world:
+                    step = await self.find_world_bridge(question[:locative.start()], world_question, previews, usage)
+                elif index:
                     step = await self.llm.complete(
                         self.spec.model, prompt("hop"),
                         {"question": question, "queries": queries, "candidates": previews,
@@ -245,6 +269,15 @@ class Assistant:
 
             group = []
             selected = step.evidence_ids if step else []
+            if pending_world and not selected:
+                steps.append({**trace, "query": query, "candidate_count": len(candidates), "selected_chunks": []})
+                if can_search and world_question not in queries:
+                    queries.append(world_question)
+                    rankings.append(await self.hybrid(world_question))
+                    continue
+                stop = "unresolved_world"
+                break
+            pending_world = False
             for ref in selected or [1]:
                 hit = candidates[ref - 1]
                 key = hit.chunk.chunk_id
@@ -298,7 +331,7 @@ class Assistant:
             ):
                 raise InvalidLLMOutput("Промежуточная сущность отсутствует в указанном источнике")
 
-        locative = re.search(r",\s*(куда|где|(?:на|в)\s+котор(?:ом|ой|ый|ую))\s+([^?]+)\??$", question, re.I)
+        locative = LOCATIVE.search(question)
         try:
             bridge = await self.llm.complete(self.spec.model, prompt("bridge"),
                                              {"question": question, "candidates": candidates},
@@ -326,6 +359,36 @@ class Assistant:
                 validate(bridge)
         return Hop(done=False, next_query=bridge.next_query, bridge=bridge.anchor, anchor=bridge.anchor,
                    evidence_ids=[bridge.source_id] if bridge.source_id else [])
+
+    async def find_world_bridge(self, target, intermediate, candidates, usage):
+        rejected = ""
+        for _ in range(2):
+            bridge = await self.llm.complete(
+                self.spec.model, prompt("world_bridge"),
+                {"question": target, "intermediate_question": intermediate,
+                 "rejected_anchor": rejected, "candidates": candidates},
+                usage, Bridge, max_tokens=320)
+            proposed = bridge.anchor.strip()
+            if not 1 <= bridge.source_id <= len(candidates) or not terms(proposed) or proposed == rejected:
+                break
+            source = candidates[bridge.source_id - 1]
+            link = await self.llm.complete(
+                self.spec.model, prompt("world_link"),
+                {"question": intermediate, "anchor": proposed, "source": source},
+                usage, WorldLink, max_tokens=440)
+            anchor = link.mention.strip()
+            quote = link.quote.strip()
+            anchor_terms = " ".join(terms(anchor))
+            quote_terms = " ".join(terms(quote))
+            if (link.supported and anchor_terms and quote in source["text"]
+                    and f" {anchor_terms} " in f" {quote_terms} "):
+                next_query = bridge.next_query.strip()
+                if not next_query or f" {anchor_terms} " not in f" {' '.join(terms(next_query))} ":
+                    next_query = f"{anchor} {target}"[:280]
+                return Hop(done=False, next_query=next_query, bridge=quote, anchor=anchor,
+                           evidence_ids=[bridge.source_id])
+            rejected = proposed
+        return Hop(done=False, next_query="", bridge="", evidence_ids=[])
 
     async def correct(self, question, initial, usage):
         check = await self.llm.complete(self.spec.model, prompt("context_check"),
