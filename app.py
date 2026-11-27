@@ -82,7 +82,7 @@ with results:
     paths = sorted((DATA / "results").glob("*/summary.json"))
     search = DATA / "results/retrieval-only.json"
     if not search.exists():
-        search = ROOT / "results/retrieval-dev-bm25.json"
+        search = ROOT / "results/retrieval-dev-local.json"
     if search.exists():
         run = json.loads(search.read_text())
         st.subheader("Поиск · RetrievalQA")

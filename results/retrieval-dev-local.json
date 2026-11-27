@@ -1,0 +1,1528 @@
+{
+  "schema": "retrieval-eval-v1",
+  "split": "dev",
+  "dataset": "RetrievalQA",
+  "depth": 30,
+  "dataset_version": "031cf700ba51803b6f6945a16f6d5258d092ab26a6b3f7e4f318455e0dbcba81",
+  "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "examples": 4,
+  "summary": {
+    "bm25": {
+      "doc_mrr": 0.3881578947368421,
+      "doc_recall@1": 0.25,
+      "doc_precision@1": 0.25,
+      "doc_ndcg@1": 0.25,
+      "doc_recall@5": 0.5,
+      "doc_precision@5": 0.1,
+      "doc_ndcg@5": 0.4077324383928644,
+      "doc_recall@10": 0.5,
+      "doc_precision@10": 0.05,
+      "doc_ndcg@10": 0.4077324383928644,
+      "chunk_mrr": 0.375,
+      "chunk_recall@1": 0.25,
+      "chunk_precision@1": 0.25,
+      "chunk_ndcg@1": 0.25,
+      "chunk_recall@5": 0.5,
+      "chunk_precision@5": 0.1,
+      "chunk_ndcg@5": 0.4077324383928644,
+      "chunk_recall@10": 0.5,
+      "chunk_precision@10": 0.05,
+      "chunk_ndcg@10": 0.4077324383928644,
+      "latency_seconds": 0.007365541488979943
+    },
+    "dense": {
+      "doc_mrr": 0.875,
+      "doc_recall@1": 0.75,
+      "doc_precision@1": 0.75,
+      "doc_ndcg@1": 0.75,
+      "doc_recall@5": 1.0,
+      "doc_precision@5": 0.2,
+      "doc_ndcg@5": 0.9077324383928644,
+      "doc_recall@10": 1.0,
+      "doc_precision@10": 0.1,
+      "doc_ndcg@10": 0.9077324383928644,
+      "chunk_mrr": 0.6458333333333333,
+      "chunk_recall@1": 0.5,
+      "chunk_precision@1": 0.5,
+      "chunk_ndcg@1": 0.5,
+      "chunk_recall@5": 1.0,
+      "chunk_precision@5": 0.2,
+      "chunk_ndcg@5": 0.7326691395183482,
+      "chunk_recall@10": 1.0,
+      "chunk_precision@10": 0.1,
+      "chunk_ndcg@10": 0.7326691395183482,
+      "latency_seconds": 0.20329978124937043
+    },
+    "hybrid": {
+      "doc_mrr": 0.5625,
+      "doc_recall@1": 0.25,
+      "doc_precision@1": 0.25,
+      "doc_ndcg@1": 0.25,
+      "doc_recall@5": 1.0,
+      "doc_precision@5": 0.2,
+      "doc_ndcg@5": 0.6731340163040771,
+      "doc_recall@10": 1.0,
+      "doc_precision@10": 0.1,
+      "doc_ndcg@10": 0.6731340163040771,
+      "chunk_mrr": 0.4875,
+      "chunk_recall@1": 0.25,
+      "chunk_precision@1": 0.25,
+      "chunk_ndcg@1": 0.25,
+      "chunk_recall@5": 1.0,
+      "chunk_precision@5": 0.2,
+      "chunk_ndcg@5": 0.6121147797198481,
+      "chunk_recall@10": 1.0,
+      "chunk_precision@10": 0.1,
+      "chunk_ndcg@10": 0.6121147797198481,
+      "latency_seconds": 0.06566812499659136
+    }
+  },
+  "observations": [
+    {
+      "query_id": "retrievalqa-00d9555086b99ddf",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "retriever": "bm25",
+      "gold_doc_ids": [
+        "216d290e-2286-52c6-ae15-738bfc5a3fb8"
+      ],
+      "gold_chunk_ids": [
+        "6c6e88ea-51ad-568c-b5da-67bea483c667"
+      ],
+      "latency_seconds": 0.008233500004280359,
+      "metrics": {
+        "doc_mrr": 0.05263157894736842,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 0.0,
+        "doc_precision@5": 0.0,
+        "doc_ndcg@5": 0.0,
+        "doc_recall@10": 0.0,
+        "doc_precision@10": 0.0,
+        "doc_ndcg@10": 0.0,
+        "chunk_mrr": 0.0,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 0.0,
+        "chunk_precision@10": 0.0,
+        "chunk_ndcg@10": 0.0
+      },
+      "top_results": [
+        {
+          "chunk_id": "15ea6f88-d472-5414-852f-874b90907d55",
+          "doc_id": "5313d26f-ffc7-599d-b71f-841fd0bf8206",
+          "title": "Репентии",
+          "scores": {
+            "bm25": 14.523230354748591
+          }
+        },
+        {
+          "chunk_id": "5a11dab7-52ad-5f59-82ab-6790ad719054",
+          "doc_id": "e7069876-42b8-5f62-b89a-0da4dfb6a28a",
+          "title": "Империум",
+          "scores": {
+            "bm25": 13.249048485417575
+          }
+        },
+        {
+          "chunk_id": "91452dde-79a6-5f08-b79e-71d497aca048",
+          "doc_id": "5decce7e-4204-5dd5-9ed6-d4deaa0fcf3f",
+          "title": "Департаменто Муниторум",
+          "scores": {
+            "bm25": 12.972427764349442
+          }
+        },
+        {
+          "chunk_id": "f4f7720e-f985-5995-b1a2-b22aaf2874f3",
+          "doc_id": "5decce7e-4204-5dd5-9ed6-d4deaa0fcf3f",
+          "title": "Департаменто Муниторум",
+          "scores": {
+            "bm25": 12.51928376871497
+          }
+        },
+        {
+          "chunk_id": "b44d9f27-e369-5cd8-8b61-0df6691513ad",
+          "doc_id": "47706495-1f82-5788-9fce-e90b3941c5d4",
+          "title": "Сабрина",
+          "scores": {
+            "bm25": 11.789563739451298
+          }
+        },
+        {
+          "chunk_id": "c43ef9a5-f0a0-552d-84ee-d8f6e8a05230",
+          "doc_id": "de2b40dc-e4cd-50dd-987e-a89c96357328",
+          "title": "Рес Вилиссима",
+          "scores": {
+            "bm25": 11.632675942410636
+          }
+        },
+        {
+          "chunk_id": "9f7b0a2f-83b6-59dd-871e-c0d895a715b7",
+          "doc_id": "5c8c7639-0c38-5ca7-8fce-6a84ea359592",
+          "title": "Лекс Империалис",
+          "scores": {
+            "bm25": 11.578082861290971
+          }
+        },
+        {
+          "chunk_id": "cc1a28a1-a6bf-5414-9ba9-29f8eaedd9a9",
+          "doc_id": "79f76200-b1ac-51c1-8e77-e4705cea51cb",
+          "title": "Компаньоны",
+          "scores": {
+            "bm25": 11.47623387790033
+          }
+        },
+        {
+          "chunk_id": "17d0a72c-1e0a-594f-b2c2-c25fc1346c54",
+          "doc_id": "1e8db558-e6a5-50ca-87e0-cd8ce7ad2e01",
+          "title": "Колхида",
+          "scores": {
+            "bm25": 10.635536028337485
+          }
+        },
+        {
+          "chunk_id": "9c733caa-671a-52a5-97f3-18fea4924a66",
+          "doc_id": "4258a189-107e-54a2-8195-b25792dafe50",
+          "title": "Вопящий Вихрь",
+          "scores": {
+            "bm25": 10.513700687170516
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-0903d55f1a14c337",
+      "question": "Какое название носила раса, существовавшая до превращения в некронов?",
+      "retriever": "bm25",
+      "gold_doc_ids": [
+        "4cc2ecc6-05ca-5bb1-8216-37c48cabe22a"
+      ],
+      "gold_chunk_ids": [
+        "eb4de2f1-8ad8-5458-8bfb-0a151d5bc9d8"
+      ],
+      "latency_seconds": 0.009761207969859242,
+      "metrics": {
+        "doc_mrr": 0.0,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 0.0,
+        "doc_precision@5": 0.0,
+        "doc_ndcg@5": 0.0,
+        "doc_recall@10": 0.0,
+        "doc_precision@10": 0.0,
+        "doc_ndcg@10": 0.0,
+        "chunk_mrr": 0.0,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 0.0,
+        "chunk_precision@10": 0.0,
+        "chunk_ndcg@10": 0.0
+      },
+      "top_results": [
+        {
+          "chunk_id": "cbaa2fa7-2d85-53b8-8a2c-67da78ee5d32",
+          "doc_id": "f507b778-d4b4-578e-b533-7143cce53815",
+          "title": "Преторианцы триархов",
+          "scores": {
+            "bm25": 15.389962910009558
+          }
+        },
+        {
+          "chunk_id": "2ebfe1f5-91e5-51e9-8450-4a1a71579952",
+          "doc_id": "fe9c2a2d-af46-515e-b68e-73315e23170b",
+          "title": "Ужасная красота",
+          "scores": {
+            "bm25": 12.902316253887818
+          }
+        },
+        {
+          "chunk_id": "d5700e85-36a6-5756-a04c-dc3bae9b6f04",
+          "doc_id": "4c633d9b-fce7-512f-9b6d-319d112fc139",
+          "title": "Warhammer 40,000: Dawn of War – Soulstorm",
+          "scores": {
+            "bm25": 12.888932528050013
+          }
+        },
+        {
+          "chunk_id": "3005325f-5a55-5dd9-84af-19d09a360bf8",
+          "doc_id": "8840710d-c4bb-553f-b3ca-febcbad87948",
+          "title": "Грозовой Ворон",
+          "scores": {
+            "bm25": 12.452152280464498
+          }
+        },
+        {
+          "chunk_id": "eee5eeaf-3ee7-51b0-b422-6935e6697124",
+          "doc_id": "f507b778-d4b4-578e-b533-7143cce53815",
+          "title": "Преторианцы триархов",
+          "scores": {
+            "bm25": 12.40686469665216
+          }
+        },
+        {
+          "chunk_id": "038944b5-2679-5524-800c-f915bfac9ff3",
+          "doc_id": "4658b104-7738-5493-a088-a11bb50f837f",
+          "title": "Адепта Сороритас",
+          "scores": {
+            "bm25": 11.423035619901738
+          }
+        },
+        {
+          "chunk_id": "6b81b7ea-5a63-5e6c-a365-b96f5cb899a0",
+          "doc_id": "fc02f597-3cde-59a5-9959-d6c04c1fd457",
+          "title": "Амон Тавромахиан",
+          "scores": {
+            "bm25": 11.30563289287266
+          }
+        },
+        {
+          "chunk_id": "29076c7c-6d2c-5703-bcb6-7ea7d3deb1ad",
+          "doc_id": "c6ccd05a-64d5-5152-809e-e8ffc10e56de",
+          "title": "Warhammer 40,000: Dawn of War — Dark Crusade",
+          "scores": {
+            "bm25": 11.293927742528565
+          }
+        },
+        {
+          "chunk_id": "2e328192-ee0f-50a6-8c46-0f9a48faa6f2",
+          "doc_id": "4bb06f2e-47c5-5c88-baac-f7e68976d313",
+          "title": "Огненные скорпионы",
+          "scores": {
+            "bm25": 11.281739924733955
+          }
+        },
+        {
+          "chunk_id": "510e47cf-50e8-5c6a-9f34-e187fc59f691",
+          "doc_id": "789906f9-f309-5345-81d3-3e42696853dc",
+          "title": "Обелиск",
+          "scores": {
+            "bm25": 11.144562866340664
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-3c9d25421f89a483",
+      "question": "Какая марсианская организация контролирует технологические знания Империума?",
+      "retriever": "bm25",
+      "gold_doc_ids": [
+        "fd656808-e33e-5d90-aed7-acabf8343c06"
+      ],
+      "gold_chunk_ids": [
+        "f8f3548d-ad13-52f4-9a29-570934ee86c4"
+      ],
+      "latency_seconds": 0.0026689579826779664,
+      "metrics": {
+        "doc_mrr": 0.5,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6309297535714575,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6309297535714575,
+        "chunk_mrr": 0.5,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6309297535714575,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6309297535714575
+      },
+      "top_results": [
+        {
+          "chunk_id": "d3895e7c-142f-551a-bb47-f1002ff8646f",
+          "doc_id": "30e690f4-ea4a-5bb1-bb66-71d7d1130a13",
+          "title": "Марсианская Схизма",
+          "scores": {
+            "bm25": 17.358601750633454
+          }
+        },
+        {
+          "chunk_id": "f8f3548d-ad13-52f4-9a29-570934ee86c4",
+          "doc_id": "fd656808-e33e-5d90-aed7-acabf8343c06",
+          "title": "Адептус Механикус",
+          "scores": {
+            "bm25": 16.606740160334937
+          }
+        },
+        {
+          "chunk_id": "5625818c-71a6-508a-bb0f-7bb4ff988267",
+          "doc_id": "e7069876-42b8-5f62-b89a-0da4dfb6a28a",
+          "title": "Империум",
+          "scores": {
+            "bm25": 13.37787672033522
+          }
+        },
+        {
+          "chunk_id": "6c1cf65c-afc3-5ab8-a2b3-85b4906eea19",
+          "doc_id": "3471a949-1d63-565d-80ee-e61b059dbdaa",
+          "title": "Чёрное Сердце",
+          "scores": {
+            "bm25": 12.870341933466616
+          }
+        },
+        {
+          "chunk_id": "c75cef1e-d9c6-5993-97e6-ecf6559de995",
+          "doc_id": "e592b8fa-da94-5201-a8ef-a8075cbf0de2",
+          "title": "Горнило",
+          "scores": {
+            "bm25": 12.31686374940409
+          }
+        },
+        {
+          "chunk_id": "fe984919-485d-5ddc-8bb9-bfb47e4a8a68",
+          "doc_id": "e7069876-42b8-5f62-b89a-0da4dfb6a28a",
+          "title": "Империум",
+          "scores": {
+            "bm25": 11.044614852135123
+          }
+        },
+        {
+          "chunk_id": "2f735810-2738-5233-af4e-1694740a4335",
+          "doc_id": "bd23885d-55fe-5ea0-9ce4-0220dbfae7ca",
+          "title": "Дух Машины",
+          "scores": {
+            "bm25": 11.00399612996913
+          }
+        },
+        {
+          "chunk_id": "045f4854-eb68-5a38-a5c8-c3f45ca9a56c",
+          "doc_id": "d07eec47-da7d-5464-92e1-170659b3e0bb",
+          "title": "Субсектор",
+          "scores": {
+            "bm25": 10.443983724077176
+          }
+        },
+        {
+          "chunk_id": "fcb1f867-1aa2-57e8-97d3-f78b78bb8f3a",
+          "doc_id": "95928345-3e10-50e9-aebe-48a83dcc5c56",
+          "title": "Ордо Маллеус",
+          "scores": {
+            "bm25": 10.254353580391356
+          }
+        },
+        {
+          "chunk_id": "cbe3055e-d0b9-5b42-b741-e28732238560",
+          "doc_id": "e310f599-cc92-51d9-bdad-1c8b4389d65e",
+          "title": "Андоск",
+          "scores": {
+            "bm25": 10.216713458458333
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-dd591b8645a85854",
+      "question": "Какая планета-крепость стояла на границе Ока Ужаса?",
+      "retriever": "bm25",
+      "gold_doc_ids": [
+        "e06321de-3ab5-5f93-8df2-0e86392dd16e"
+      ],
+      "gold_chunk_ids": [
+        "8d6867b3-a1a0-5fa2-a4ac-9960a900c1c2"
+      ],
+      "latency_seconds": 0.008798499999102205,
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "top_results": [
+        {
+          "chunk_id": "8d6867b3-a1a0-5fa2-a4ac-9960a900c1c2",
+          "doc_id": "e06321de-3ab5-5f93-8df2-0e86392dd16e",
+          "title": "Кадия",
+          "scores": {
+            "bm25": 20.69223258019725
+          }
+        },
+        {
+          "chunk_id": "9059e634-fd99-5c08-bfeb-9029e274de25",
+          "doc_id": "c0253475-3b28-5682-b3ba-e0bc4fabadee",
+          "title": "Око Ужаса",
+          "scores": {
+            "bm25": 18.1934576825549
+          }
+        },
+        {
+          "chunk_id": "7b4af5a3-0484-579b-a44a-2abe93ea2a08",
+          "doc_id": "59d93f28-8a97-55cf-9565-551be65403ca",
+          "title": "13-й Чёрный крестовый поход",
+          "scores": {
+            "bm25": 18.11935029399803
+          }
+        },
+        {
+          "chunk_id": "f4eacf42-ee07-550f-8833-57114d637328",
+          "doc_id": "dec2e9fa-d090-5703-aacc-bfbdf005cef8",
+          "title": "Кай-Жанское восстание",
+          "scores": {
+            "bm25": 17.410046240968356
+          }
+        },
+        {
+          "chunk_id": "35244863-c74f-57a3-b458-8790fae527fe",
+          "doc_id": "99e31b04-77fd-5952-8d03-a28d4d951182",
+          "title": "Легио Деструктор",
+          "scores": {
+            "bm25": 15.420726200771508
+          }
+        },
+        {
+          "chunk_id": "5fd2399e-9bf8-5653-839e-d03f4a3b4a03",
+          "doc_id": "1520423a-9812-55a6-93c7-083ac06f1510",
+          "title": "Медренгард",
+          "scores": {
+            "bm25": 15.237186340615533
+          }
+        },
+        {
+          "chunk_id": "cb86a613-4a9a-5263-8c38-12c487a1c50d",
+          "doc_id": "4d97a17b-c302-58e3-b840-4474c09c7f6f",
+          "title": "Агрипинаа",
+          "scores": {
+            "bm25": 15.045773439025155
+          }
+        },
+        {
+          "chunk_id": "30532885-df69-53fd-9838-760cdbe79f72",
+          "doc_id": "78b81c19-0266-5322-84d9-b1ecd0b431ae",
+          "title": "Стражи Завета",
+          "scores": {
+            "bm25": 14.52277993855258
+          }
+        },
+        {
+          "chunk_id": "d1b96e6e-86b4-510d-a5f9-c4b8f6aa68da",
+          "doc_id": "c289eff9-223b-57fc-bf4a-5ed6d9caf04b",
+          "title": "Космический Десант Хаоса",
+          "scores": {
+            "bm25": 14.505792483166218
+          }
+        },
+        {
+          "chunk_id": "64ed2025-fccf-5d17-bf31-22329185ef7f",
+          "doc_id": "772d5d53-38aa-58f6-b33c-c4daea050b4e",
+          "title": "Реликторы",
+          "scores": {
+            "bm25": 14.380056256588148
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-00d9555086b99ddf",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "retriever": "dense",
+      "gold_doc_ids": [
+        "216d290e-2286-52c6-ae15-738bfc5a3fb8"
+      ],
+      "gold_chunk_ids": [
+        "6c6e88ea-51ad-568c-b5da-67bea483c667"
+      ],
+      "latency_seconds": 0.5900847089942545,
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 0.3333333333333333,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.5,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.5
+      },
+      "top_results": [
+        {
+          "chunk_id": "e8224fb4-bd65-5d91-897f-009004e8e6d3",
+          "doc_id": "216d290e-2286-52c6-ae15-738bfc5a3fb8",
+          "title": "Инквизиция",
+          "scores": {
+            "dense": 0.5470277422501639
+          }
+        },
+        {
+          "chunk_id": "10b48f1b-b314-5bfa-8a58-5e4e8e30d898",
+          "doc_id": "216d290e-2286-52c6-ae15-738bfc5a3fb8",
+          "title": "Инквизиция",
+          "scores": {
+            "dense": 0.5431804101326152
+          }
+        },
+        {
+          "chunk_id": "6c6e88ea-51ad-568c-b5da-67bea483c667",
+          "doc_id": "216d290e-2286-52c6-ae15-738bfc5a3fb8",
+          "title": "Инквизиция",
+          "scores": {
+            "dense": 0.5418671397314991
+          }
+        },
+        {
+          "chunk_id": "6a1bc3ed-1f0e-5bac-b5ca-743ffcf2eae8",
+          "doc_id": "3ce5821a-7b46-5de6-a5f4-e664150c71f4",
+          "title": "Официо Ассасинорум",
+          "scores": {
+            "dense": 0.5326824359403405
+          }
+        },
+        {
+          "chunk_id": "b29d0f9f-39b3-5c49-99d1-2e8b45cae5b6",
+          "doc_id": "27d1af98-092f-50da-81b5-43980e46010d",
+          "title": "Ордо Ксенос",
+          "scores": {
+            "dense": 0.5268616119556586
+          }
+        },
+        {
+          "chunk_id": "8e59f887-dab6-5c45-b59f-fbd8677f6d17",
+          "doc_id": "fb6e50f5-5183-5a1e-b182-857f2044dba9",
+          "title": "Миссионариус Галаксия",
+          "scores": {
+            "dense": 0.5161967210195311
+          }
+        },
+        {
+          "chunk_id": "63044561-9bff-5dbf-acda-cd4c3aec2b37",
+          "doc_id": "fa2bd6db-91c0-5b48-9950-568b318c128c",
+          "title": "Борьба с потусторонней угрозой в годы Великого крестового похода",
+          "scores": {
+            "dense": 0.5016173377672588
+          }
+        },
+        {
+          "chunk_id": "5000f836-0450-5fb3-b75c-5a0b300d3cb2",
+          "doc_id": "cca1dc78-2282-5f40-95e2-152357a77c7a",
+          "title": "Башня Гегемона",
+          "scores": {
+            "dense": 0.5007912356512823
+          }
+        },
+        {
+          "chunk_id": "9d3596a8-56f4-5d8e-bc3f-f9e6759f6cf8",
+          "doc_id": "3ce5821a-7b46-5de6-a5f4-e664150c71f4",
+          "title": "Официо Ассасинорум",
+          "scores": {
+            "dense": 0.4993867091303914
+          }
+        },
+        {
+          "chunk_id": "c96ab90d-e40e-5734-a26d-077706474645",
+          "doc_id": "e82266d6-7e93-5465-92c0-4266a7e192b0",
+          "title": "Кабал (организация)",
+          "scores": {
+            "dense": 0.49926826025681476
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-0903d55f1a14c337",
+      "question": "Какое название носила раса, существовавшая до превращения в некронов?",
+      "retriever": "dense",
+      "gold_doc_ids": [
+        "4cc2ecc6-05ca-5bb1-8216-37c48cabe22a"
+      ],
+      "gold_chunk_ids": [
+        "eb4de2f1-8ad8-5458-8bfb-0a151d5bc9d8"
+      ],
+      "latency_seconds": 0.057964415987953544,
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "top_results": [
+        {
+          "chunk_id": "eb4de2f1-8ad8-5458-8bfb-0a151d5bc9d8",
+          "doc_id": "4cc2ecc6-05ca-5bb1-8216-37c48cabe22a",
+          "title": "Некроны",
+          "scores": {
+            "dense": 0.6529275474437213
+          }
+        },
+        {
+          "chunk_id": "8546c65c-5317-5126-ac87-7c6c7cd20962",
+          "doc_id": "be0e6af2-5f0a-5329-ab61-fde4674140c0",
+          "title": "Некронтир",
+          "scores": {
+            "dense": 0.5472198765873374
+          }
+        },
+        {
+          "chunk_id": "5a7689f1-7ed6-56cf-ae81-c9c56bb0808b",
+          "doc_id": "0fc6ee67-efd9-54d8-821f-e7390354055a",
+          "title": "Древние",
+          "scores": {
+            "dense": 0.5438558290781204
+          }
+        },
+        {
+          "chunk_id": "b93178ac-378f-5df4-9ff0-4e339d451d10",
+          "doc_id": "558e0c4e-3f30-547f-aabb-cfef5485e105",
+          "title": "К'тан",
+          "scores": {
+            "dense": 0.5272320911470296
+          }
+        },
+        {
+          "chunk_id": "96531354-98fc-57b9-9181-56f43d38bcf1",
+          "doc_id": "0fc6ee67-efd9-54d8-821f-e7390354055a",
+          "title": "Древние",
+          "scores": {
+            "dense": 0.5108229290003931
+          }
+        },
+        {
+          "chunk_id": "177ceb35-5fcf-583a-ae8c-2828c796237b",
+          "doc_id": "4cc2ecc6-05ca-5bb1-8216-37c48cabe22a",
+          "title": "Некроны",
+          "scores": {
+            "dense": 0.5041654523355417
+          }
+        },
+        {
+          "chunk_id": "ab953cdb-c5bb-525a-a6a0-061b211bf473",
+          "doc_id": "fd0b3548-af43-5b92-80b8-761d6dcc6664",
+          "title": "Династии Некронов",
+          "scores": {
+            "dense": 0.4993275942771085
+          }
+        },
+        {
+          "chunk_id": "a244f9a2-fe87-5264-bffd-ec5747e90774",
+          "doc_id": "e4bd655e-bb7a-5e84-9431-0849a8d93bc8",
+          "title": "Война в Небесах (Некроны)",
+          "scores": {
+            "dense": 0.4976917462635819
+          }
+        },
+        {
+          "chunk_id": "826b9b71-2182-5c3c-8ba5-e96f96509e16",
+          "doc_id": "0fc6ee67-efd9-54d8-821f-e7390354055a",
+          "title": "Древние",
+          "scores": {
+            "dense": 0.4924609927866255
+          }
+        },
+        {
+          "chunk_id": "5dd58cf4-b533-560f-b5a6-956590b572a6",
+          "doc_id": "07db7c40-5e2b-523a-8ec9-ae83b338e0fa",
+          "title": "Лаэр",
+          "scores": {
+            "dense": 0.48892867234016935
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-3c9d25421f89a483",
+      "question": "Какая марсианская организация контролирует технологические знания Империума?",
+      "retriever": "dense",
+      "gold_doc_ids": [
+        "fd656808-e33e-5d90-aed7-acabf8343c06"
+      ],
+      "gold_chunk_ids": [
+        "f8f3548d-ad13-52f4-9a29-570934ee86c4"
+      ],
+      "latency_seconds": 0.08244983298936859,
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "top_results": [
+        {
+          "chunk_id": "f8f3548d-ad13-52f4-9a29-570934ee86c4",
+          "doc_id": "fd656808-e33e-5d90-aed7-acabf8343c06",
+          "title": "Адептус Механикус",
+          "scores": {
+            "dense": 0.5437508219483476
+          }
+        },
+        {
+          "chunk_id": "0ac679ca-6319-52ba-a0a9-fcad1ea15543",
+          "doc_id": "15a7eb30-4764-50e9-b066-60b57b102e27",
+          "title": "Марс",
+          "scores": {
+            "dense": 0.5321987733008482
+          }
+        },
+        {
+          "chunk_id": "d0a642a1-8bd8-575a-beeb-5ab2dc0b4a6d",
+          "doc_id": "9de52931-5340-50c2-87d2-88836274e775",
+          "title": "Марсианское соглашение",
+          "scores": {
+            "dense": 0.5094633935366975
+          }
+        },
+        {
+          "chunk_id": "fb4829b4-dfe4-50fb-840d-0598f0c5f05a",
+          "doc_id": "15a7eb30-4764-50e9-b066-60b57b102e27",
+          "title": "Марс",
+          "scores": {
+            "dense": 0.506358454462294
+          }
+        },
+        {
+          "chunk_id": "c7c219d5-4850-5973-9ca4-e6e4bb852009",
+          "doc_id": "e0e30d2e-01db-59df-b3c0-6a66a5eb8f61",
+          "title": "Запретные науки и технологии Машинного культа",
+          "scores": {
+            "dense": 0.504015071688761
+          }
+        },
+        {
+          "chunk_id": "47ba069e-3c84-5255-aad9-031922434106",
+          "doc_id": "15a7eb30-4764-50e9-b066-60b57b102e27",
+          "title": "Марс",
+          "scores": {
+            "dense": 0.5003071308684908
+          }
+        },
+        {
+          "chunk_id": "b8f8e39c-f08c-5dd9-b451-ecfd0efe8b9c",
+          "doc_id": "cb03a471-de61-5f7b-952a-101256b1bb72",
+          "title": "Ксенариты",
+          "scores": {
+            "dense": 0.49545601793357485
+          }
+        },
+        {
+          "chunk_id": "0a2f2985-673c-55df-8125-c96bea73a108",
+          "doc_id": "85f2141b-f838-5fd7-9623-a5eef8cd7938",
+          "title": "Стигии VIII",
+          "scores": {
+            "dense": 0.4923091636296644
+          }
+        },
+        {
+          "chunk_id": "7b44dad6-34c1-5255-ba86-9916ec2de33e",
+          "doc_id": "47f27a4d-a40e-56fc-97c2-e8706ce88aac",
+          "title": "Техно-ведьмы",
+          "scores": {
+            "dense": 0.4849824030955253
+          }
+        },
+        {
+          "chunk_id": "f24af141-1005-5e21-bd0b-0acb90c1328b",
+          "doc_id": "65101910-fdfa-5142-9944-4fb8542b6bf0",
+          "title": "Сцевола",
+          "scores": {
+            "dense": 0.47785329460023185
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-dd591b8645a85854",
+      "question": "Какая планета-крепость стояла на границе Ока Ужаса?",
+      "retriever": "dense",
+      "gold_doc_ids": [
+        "e06321de-3ab5-5f93-8df2-0e86392dd16e"
+      ],
+      "gold_chunk_ids": [
+        "8d6867b3-a1a0-5fa2-a4ac-9960a900c1c2"
+      ],
+      "latency_seconds": 0.0827001670259051,
+      "metrics": {
+        "doc_mrr": 0.5,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6309297535714575,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6309297535714575,
+        "chunk_mrr": 0.25,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.43067655807339306,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.43067655807339306
+      },
+      "top_results": [
+        {
+          "chunk_id": "f26b7299-4835-5912-a5a6-83bfd6cab3e9",
+          "doc_id": "c0253475-3b28-5682-b3ba-e0bc4fabadee",
+          "title": "Око Ужаса",
+          "scores": {
+            "dense": 0.5864945075456359
+          }
+        },
+        {
+          "chunk_id": "9059e634-fd99-5c08-bfeb-9029e274de25",
+          "doc_id": "c0253475-3b28-5682-b3ba-e0bc4fabadee",
+          "title": "Око Ужаса",
+          "scores": {
+            "dense": 0.5610396466217226
+          }
+        },
+        {
+          "chunk_id": "e31b2112-1d14-5d8d-a165-19b76d73d4f4",
+          "doc_id": "c0253475-3b28-5682-b3ba-e0bc4fabadee",
+          "title": "Око Ужаса",
+          "scores": {
+            "dense": 0.5567761483058311
+          }
+        },
+        {
+          "chunk_id": "8d6867b3-a1a0-5fa2-a4ac-9960a900c1c2",
+          "doc_id": "e06321de-3ab5-5f93-8df2-0e86392dd16e",
+          "title": "Кадия",
+          "scores": {
+            "dense": 0.5556546077267296
+          }
+        },
+        {
+          "chunk_id": "08f50876-54f3-5530-bbc1-1c465dbccdf9",
+          "doc_id": "e06321de-3ab5-5f93-8df2-0e86392dd16e",
+          "title": "Кадия",
+          "scores": {
+            "dense": 0.5279224481173646
+          }
+        },
+        {
+          "chunk_id": "a9955583-32ff-5118-9318-15be49baca80",
+          "doc_id": "c0253475-3b28-5682-b3ba-e0bc4fabadee",
+          "title": "Око Ужаса",
+          "scores": {
+            "dense": 0.5142856526546566
+          }
+        },
+        {
+          "chunk_id": "eb8efa92-70af-5066-8bc7-de09ae5819a9",
+          "doc_id": "13f22748-d81d-5522-8167-260941248218",
+          "title": "Вторжение на Ксану",
+          "scores": {
+            "dense": 0.5051688513451931
+          }
+        },
+        {
+          "chunk_id": "cb86a613-4a9a-5263-8c38-12c487a1c50d",
+          "doc_id": "4d97a17b-c302-58e3-b840-4474c09c7f6f",
+          "title": "Агрипинаа",
+          "scores": {
+            "dense": 0.5000955968264086
+          }
+        },
+        {
+          "chunk_id": "f4eacf42-ee07-550f-8833-57114d637328",
+          "doc_id": "dec2e9fa-d090-5703-aacc-bfbdf005cef8",
+          "title": "Кай-Жанское восстание",
+          "scores": {
+            "dense": 0.49814534720449616
+          }
+        },
+        {
+          "chunk_id": "fc6940d5-5be4-5c09-9c4a-d532d26f5278",
+          "doc_id": "9f43070a-803f-5b27-98fa-05dd72f1bd75",
+          "title": "Калибан",
+          "scores": {
+            "dense": 0.4862799683648832
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-00d9555086b99ddf",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "retriever": "hybrid",
+      "gold_doc_ids": [
+        "216d290e-2286-52c6-ae15-738bfc5a3fb8"
+      ],
+      "gold_chunk_ids": [
+        "6c6e88ea-51ad-568c-b5da-67bea483c667"
+      ],
+      "latency_seconds": 0.06989149999571964,
+      "metrics": {
+        "doc_mrr": 0.5,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6309297535714575,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6309297535714575,
+        "chunk_mrr": 0.2,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.38685280723454163,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.38685280723454163
+      },
+      "top_results": [
+        {
+          "chunk_id": "5a11dab7-52ad-5f59-82ab-6790ad719054",
+          "doc_id": "e7069876-42b8-5f62-b89a-0da4dfb6a28a",
+          "title": "Империум",
+          "scores": {
+            "dense": 0.49795655236651826,
+            "rrf": 0.029827662395050816,
+            "bm25": 13.249048485417575
+          }
+        },
+        {
+          "chunk_id": "e8224fb4-bd65-5d91-897f-009004e8e6d3",
+          "doc_id": "216d290e-2286-52c6-ae15-738bfc5a3fb8",
+          "title": "Инквизиция",
+          "scores": {
+            "dense": 0.547027742250164,
+            "rrf": 0.0287391216352965,
+            "bm25": 9.418066773897209
+          }
+        },
+        {
+          "chunk_id": "15ea6f88-d472-5414-852f-874b90907d55",
+          "doc_id": "5313d26f-ffc7-599d-b71f-841fd0bf8206",
+          "title": "Репентии",
+          "scores": {
+            "bm25": 14.523230354748591,
+            "rrf": 0.01639344262295082
+          }
+        },
+        {
+          "chunk_id": "10b48f1b-b314-5bfa-8a58-5e4e8e30d898",
+          "doc_id": "216d290e-2286-52c6-ae15-738bfc5a3fb8",
+          "title": "Инквизиция",
+          "scores": {
+            "dense": 0.5431804101326153,
+            "rrf": 0.016129032258064516
+          }
+        },
+        {
+          "chunk_id": "6c6e88ea-51ad-568c-b5da-67bea483c667",
+          "doc_id": "216d290e-2286-52c6-ae15-738bfc5a3fb8",
+          "title": "Инквизиция",
+          "scores": {
+            "dense": 0.5418671397314991,
+            "rrf": 0.015873015873015872
+          }
+        },
+        {
+          "chunk_id": "91452dde-79a6-5f08-b79e-71d497aca048",
+          "doc_id": "5decce7e-4204-5dd5-9ed6-d4deaa0fcf3f",
+          "title": "Департаменто Муниторум",
+          "scores": {
+            "bm25": 12.972427764349442,
+            "rrf": 0.015873015873015872
+          }
+        },
+        {
+          "chunk_id": "6a1bc3ed-1f0e-5bac-b5ca-743ffcf2eae8",
+          "doc_id": "3ce5821a-7b46-5de6-a5f4-e664150c71f4",
+          "title": "Официо Ассасинорум",
+          "scores": {
+            "dense": 0.5326824359403405,
+            "rrf": 0.015625
+          }
+        },
+        {
+          "chunk_id": "f4f7720e-f985-5995-b1a2-b22aaf2874f3",
+          "doc_id": "5decce7e-4204-5dd5-9ed6-d4deaa0fcf3f",
+          "title": "Департаменто Муниторум",
+          "scores": {
+            "bm25": 12.51928376871497,
+            "rrf": 0.015625
+          }
+        },
+        {
+          "chunk_id": "b29d0f9f-39b3-5c49-99d1-2e8b45cae5b6",
+          "doc_id": "27d1af98-092f-50da-81b5-43980e46010d",
+          "title": "Ордо Ксенос",
+          "scores": {
+            "dense": 0.5268616119556586,
+            "rrf": 0.015384615384615385
+          }
+        },
+        {
+          "chunk_id": "b44d9f27-e369-5cd8-8b61-0df6691513ad",
+          "doc_id": "47706495-1f82-5788-9fce-e90b3941c5d4",
+          "title": "Сабрина",
+          "scores": {
+            "bm25": 11.789563739451298,
+            "rrf": 0.015384615384615385
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-0903d55f1a14c337",
+      "question": "Какое название носила раса, существовавшая до превращения в некронов?",
+      "retriever": "hybrid",
+      "gold_doc_ids": [
+        "4cc2ecc6-05ca-5bb1-8216-37c48cabe22a"
+      ],
+      "gold_chunk_ids": [
+        "eb4de2f1-8ad8-5458-8bfb-0a151d5bc9d8"
+      ],
+      "latency_seconds": 0.06646183296106756,
+      "metrics": {
+        "doc_mrr": 0.25,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.43067655807339306,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.43067655807339306,
+        "chunk_mrr": 0.25,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.43067655807339306,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.43067655807339306
+      },
+      "top_results": [
+        {
+          "chunk_id": "5a7689f1-7ed6-56cf-ae81-c9c56bb0808b",
+          "doc_id": "0fc6ee67-efd9-54d8-821f-e7390354055a",
+          "title": "Древние",
+          "scores": {
+            "dense": 0.5438558290781204,
+            "rrf": 0.028068137824235385,
+            "bm25": 10.166255965106718
+          }
+        },
+        {
+          "chunk_id": "da9456a7-2d0b-5547-a445-13795ff283c5",
+          "doc_id": "8e4e679c-7644-5d05-89ac-308099a7aeaf",
+          "title": "Обманщик",
+          "scores": {
+            "dense": 0.48156814289895394,
+            "rrf": 0.025793650793650792,
+            "bm25": 10.088740608558155
+          }
+        },
+        {
+          "chunk_id": "cbaa2fa7-2d85-53b8-8a2c-67da78ee5d32",
+          "doc_id": "f507b778-d4b4-578e-b533-7143cce53815",
+          "title": "Преторианцы триархов",
+          "scores": {
+            "bm25": 15.389962910009558,
+            "rrf": 0.01639344262295082
+          }
+        },
+        {
+          "chunk_id": "eb4de2f1-8ad8-5458-8bfb-0a151d5bc9d8",
+          "doc_id": "4cc2ecc6-05ca-5bb1-8216-37c48cabe22a",
+          "title": "Некроны",
+          "scores": {
+            "dense": 0.6529275474437213,
+            "rrf": 0.01639344262295082
+          }
+        },
+        {
+          "chunk_id": "2ebfe1f5-91e5-51e9-8450-4a1a71579952",
+          "doc_id": "fe9c2a2d-af46-515e-b68e-73315e23170b",
+          "title": "Ужасная красота",
+          "scores": {
+            "bm25": 12.902316253887818,
+            "rrf": 0.016129032258064516
+          }
+        },
+        {
+          "chunk_id": "8546c65c-5317-5126-ac87-7c6c7cd20962",
+          "doc_id": "be0e6af2-5f0a-5329-ab61-fde4674140c0",
+          "title": "Некронтир",
+          "scores": {
+            "dense": 0.5472198765873374,
+            "rrf": 0.016129032258064516
+          }
+        },
+        {
+          "chunk_id": "d5700e85-36a6-5756-a04c-dc3bae9b6f04",
+          "doc_id": "4c633d9b-fce7-512f-9b6d-319d112fc139",
+          "title": "Warhammer 40,000: Dawn of War – Soulstorm",
+          "scores": {
+            "bm25": 12.888932528050013,
+            "rrf": 0.015873015873015872
+          }
+        },
+        {
+          "chunk_id": "3005325f-5a55-5dd9-84af-19d09a360bf8",
+          "doc_id": "8840710d-c4bb-553f-b3ca-febcbad87948",
+          "title": "Грозовой Ворон",
+          "scores": {
+            "bm25": 12.452152280464498,
+            "rrf": 0.015625
+          }
+        },
+        {
+          "chunk_id": "b93178ac-378f-5df4-9ff0-4e339d451d10",
+          "doc_id": "558e0c4e-3f30-547f-aabb-cfef5485e105",
+          "title": "К'тан",
+          "scores": {
+            "dense": 0.5272320911470296,
+            "rrf": 0.015625
+          }
+        },
+        {
+          "chunk_id": "96531354-98fc-57b9-9181-56f43d38bcf1",
+          "doc_id": "0fc6ee67-efd9-54d8-821f-e7390354055a",
+          "title": "Древние",
+          "scores": {
+            "dense": 0.5108229290003931,
+            "rrf": 0.015384615384615385
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-3c9d25421f89a483",
+      "question": "Какая марсианская организация контролирует технологические знания Империума?",
+      "retriever": "hybrid",
+      "gold_doc_ids": [
+        "fd656808-e33e-5d90-aed7-acabf8343c06"
+      ],
+      "gold_chunk_ids": [
+        "f8f3548d-ad13-52f4-9a29-570934ee86c4"
+      ],
+      "latency_seconds": 0.06000275001861155,
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "top_results": [
+        {
+          "chunk_id": "f8f3548d-ad13-52f4-9a29-570934ee86c4",
+          "doc_id": "fd656808-e33e-5d90-aed7-acabf8343c06",
+          "title": "Адептус Механикус",
+          "scores": {
+            "dense": 0.5437508219483476,
+            "rrf": 0.03252247488101534,
+            "bm25": 16.606740160334937
+          }
+        },
+        {
+          "chunk_id": "d3895e7c-142f-551a-bb47-f1002ff8646f",
+          "doc_id": "30e690f4-ea4a-5bb1-bb66-71d7d1130a13",
+          "title": "Марсианская Схизма",
+          "scores": {
+            "bm25": 17.358601750633454,
+            "rrf": 0.01639344262295082
+          }
+        },
+        {
+          "chunk_id": "0ac679ca-6319-52ba-a0a9-fcad1ea15543",
+          "doc_id": "15a7eb30-4764-50e9-b066-60b57b102e27",
+          "title": "Марс",
+          "scores": {
+            "dense": 0.5321987733008483,
+            "rrf": 0.016129032258064516
+          }
+        },
+        {
+          "chunk_id": "5625818c-71a6-508a-bb0f-7bb4ff988267",
+          "doc_id": "e7069876-42b8-5f62-b89a-0da4dfb6a28a",
+          "title": "Империум",
+          "scores": {
+            "bm25": 13.37787672033522,
+            "rrf": 0.015873015873015872
+          }
+        },
+        {
+          "chunk_id": "d0a642a1-8bd8-575a-beeb-5ab2dc0b4a6d",
+          "doc_id": "9de52931-5340-50c2-87d2-88836274e775",
+          "title": "Марсианское соглашение",
+          "scores": {
+            "dense": 0.5094633935366975,
+            "rrf": 0.015873015873015872
+          }
+        },
+        {
+          "chunk_id": "6c1cf65c-afc3-5ab8-a2b3-85b4906eea19",
+          "doc_id": "3471a949-1d63-565d-80ee-e61b059dbdaa",
+          "title": "Чёрное Сердце",
+          "scores": {
+            "bm25": 12.870341933466616,
+            "rrf": 0.015625
+          }
+        },
+        {
+          "chunk_id": "fb4829b4-dfe4-50fb-840d-0598f0c5f05a",
+          "doc_id": "15a7eb30-4764-50e9-b066-60b57b102e27",
+          "title": "Марс",
+          "scores": {
+            "dense": 0.506358454462294,
+            "rrf": 0.015625
+          }
+        },
+        {
+          "chunk_id": "c75cef1e-d9c6-5993-97e6-ecf6559de995",
+          "doc_id": "e592b8fa-da94-5201-a8ef-a8075cbf0de2",
+          "title": "Горнило",
+          "scores": {
+            "bm25": 12.31686374940409,
+            "rrf": 0.015384615384615385
+          }
+        },
+        {
+          "chunk_id": "c7c219d5-4850-5973-9ca4-e6e4bb852009",
+          "doc_id": "e0e30d2e-01db-59df-b3c0-6a66a5eb8f61",
+          "title": "Запретные науки и технологии Машинного культа",
+          "scores": {
+            "dense": 0.504015071688761,
+            "rrf": 0.015384615384615385
+          }
+        },
+        {
+          "chunk_id": "47ba069e-3c84-5255-aad9-031922434106",
+          "doc_id": "15a7eb30-4764-50e9-b066-60b57b102e27",
+          "title": "Марс",
+          "scores": {
+            "dense": 0.5003071308684908,
+            "rrf": 0.015151515151515152
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-dd591b8645a85854",
+      "question": "Какая планета-крепость стояла на границе Ока Ужаса?",
+      "retriever": "hybrid",
+      "gold_doc_ids": [
+        "e06321de-3ab5-5f93-8df2-0e86392dd16e"
+      ],
+      "gold_chunk_ids": [
+        "8d6867b3-a1a0-5fa2-a4ac-9960a900c1c2"
+      ],
+      "latency_seconds": 0.06631641701096669,
+      "metrics": {
+        "doc_mrr": 0.5,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6309297535714575,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6309297535714575,
+        "chunk_mrr": 0.5,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6309297535714575,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6309297535714575
+      },
+      "top_results": [
+        {
+          "chunk_id": "9059e634-fd99-5c08-bfeb-9029e274de25",
+          "doc_id": "c0253475-3b28-5682-b3ba-e0bc4fabadee",
+          "title": "Око Ужаса",
+          "scores": {
+            "dense": 0.5610396466217226,
+            "rrf": 0.03225806451612903,
+            "bm25": 18.1934576825549
+          }
+        },
+        {
+          "chunk_id": "8d6867b3-a1a0-5fa2-a4ac-9960a900c1c2",
+          "doc_id": "e06321de-3ab5-5f93-8df2-0e86392dd16e",
+          "title": "Кадия",
+          "scores": {
+            "dense": 0.5556546077267296,
+            "rrf": 0.032018442622950824,
+            "bm25": 20.69223258019725
+          }
+        },
+        {
+          "chunk_id": "f4eacf42-ee07-550f-8833-57114d637328",
+          "doc_id": "dec2e9fa-d090-5703-aacc-bfbdf005cef8",
+          "title": "Кай-Жанское восстание",
+          "scores": {
+            "dense": 0.49814534720449616,
+            "rrf": 0.030117753623188408,
+            "bm25": 17.410046240968356
+          }
+        },
+        {
+          "chunk_id": "cb86a613-4a9a-5263-8c38-12c487a1c50d",
+          "doc_id": "4d97a17b-c302-58e3-b840-4474c09c7f6f",
+          "title": "Агрипинаа",
+          "scores": {
+            "dense": 0.5000955968264086,
+            "rrf": 0.029631255487269532,
+            "bm25": 15.045773439025155
+          }
+        },
+        {
+          "chunk_id": "7b4af5a3-0484-579b-a44a-2abe93ea2a08",
+          "doc_id": "59d93f28-8a97-55cf-9565-551be65403ca",
+          "title": "13-й Чёрный крестовый поход",
+          "scores": {
+            "dense": 0.4751122693938602,
+            "rrf": 0.029571646010002173,
+            "bm25": 18.11935029399803
+          }
+        },
+        {
+          "chunk_id": "f26b7299-4835-5912-a5a6-83bfd6cab3e9",
+          "doc_id": "c0253475-3b28-5682-b3ba-e0bc4fabadee",
+          "title": "Око Ужаса",
+          "scores": {
+            "dense": 0.5864945075456359,
+            "rrf": 0.02889344262295082,
+            "bm25": 12.456608487785722
+          }
+        },
+        {
+          "chunk_id": "08f50876-54f3-5530-bbc1-1c465dbccdf9",
+          "doc_id": "e06321de-3ab5-5f93-8df2-0e86392dd16e",
+          "title": "Кадия",
+          "scores": {
+            "dense": 0.5279224481173646,
+            "rrf": 0.02871794871794872,
+            "bm25": 13.452916708675495
+          }
+        },
+        {
+          "chunk_id": "82688407-d13f-576c-9b16-3647cb0f147b",
+          "doc_id": "a0f3e7a0-b48c-5f3b-bbd6-ac032065cbc6",
+          "title": "Планета Чернокнижников",
+          "scores": {
+            "dense": 0.46238848315063785,
+            "rrf": 0.02485334979932078,
+            "bm25": 12.15603342760958
+          }
+        },
+        {
+          "chunk_id": "0219c771-301e-50af-a85c-3295469dca8a",
+          "doc_id": "c0b603c9-d812-593b-8ca1-7c3192cd1ba2",
+          "title": "Легио Ордо Синистер",
+          "scores": {
+            "dense": 0.46733474782119083,
+            "rrf": 0.024269005847953218,
+            "bm25": 11.51572377133076
+          }
+        },
+        {
+          "chunk_id": "e31b2112-1d14-5d8d-a165-19b76d73d4f4",
+          "doc_id": "c0253475-3b28-5682-b3ba-e0bc4fabadee",
+          "title": "Око Ужаса",
+          "scores": {
+            "dense": 0.5567761483058311,
+            "rrf": 0.015873015873015872
+          }
+        }
+      ]
+    }
+  ]
+}

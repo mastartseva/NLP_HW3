@@ -25,5 +25,15 @@
   },
   "cloud_inference_calls": 0,
   "cloud_inference_status": "blocked at local free-route preflight",
-  "full_index_status_source": "data/index/checkpoint.json"
+  "full_index_status_source": "data/index/checkpoint.json",
+  "full_index": {
+    "chunks": 16559,
+    "complete": true,
+    "device": "mps",
+    "completed_moscow": "2026-11-27T19:03:33+03:00"
+  },
+  "retrieval_dev": {
+    "examples": 4,
+    "report": "results/retrieval-dev-local.json"
+  }
 }
