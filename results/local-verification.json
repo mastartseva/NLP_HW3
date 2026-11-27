@@ -1,0 +1,29 @@
+{
+  "date_moscow": "2026-11-27",
+  "platform": "Apple Silicon arm64",
+  "python": "3.12.14",
+  "huggingface_streaming_rows_checked": 5,
+  "pytest_passed": 19,
+  "streamlit_health_http": 200,
+  "frida_qdrant_pilot": {
+    "cpu_vectors": 16,
+    "dimension": 1536,
+    "pipeline_seconds": 16.56,
+    "max_rss_bytes": 4403888128,
+    "persistent_query": "ok",
+    "mps_batch_size": 8,
+    "mps_batch_seconds": [
+      3.33,
+      2.05,
+      2.0
+    ]
+  },
+  "pilot_dataset": {
+    "examples": 27,
+    "verified": "exact quotations, IDs, numeric derivation and grouped split",
+    "independent_review": "pending"
+  },
+  "cloud_inference_calls": 0,
+  "cloud_inference_status": "blocked at local free-route preflight",
+  "full_index_status_source": "data/index/checkpoint.json"
+}

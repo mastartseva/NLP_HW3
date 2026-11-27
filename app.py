@@ -1,0 +1,139 @@
+import asyncio
+import json
+
+import pandas as pd
+import streamlit as st
+
+from warhammer.__main__ import CACHE, DATA, setup_retrieval
+from warhammer.assistants import REGISTRY, Assistant
+from warhammer.core import ROOT, settings
+from warhammer.llm import Cache, LLM, LLMError, models
+
+st.set_page_config(page_title="Warhammer 40K — RAG Research Platform", layout="wide")
+st.title("Warhammer 40K — RAG Research Platform")
+cfg = settings()
+stats_file = DATA / "processed/statistics.json"
+if stats_file.exists():
+    stats = json.loads(stats_file.read_text())
+    columns = st.columns(3)
+    for column, label, value in zip(columns, ["Статьи", "Чанки", "Страницы PDF"],
+                                    [stats.get("documents"), stats.get("chunks"), stats.get("pdf_pages")]):
+        if value is not None:
+            column.metric(label, f"{value:,}".replace(",", "\u202f"))
+
+qa, results, debug = st.tabs(["QA Assistant", "Benchmark Results", "Debug"])
+
+
+@st.cache_resource(show_spinner=False)
+def retrieval_session(config_json):
+    from warhammer.core import Settings
+    return setup_retrieval(Settings.model_validate_json(config_json))
+
+
+async def run_answer(name, text):
+    aliases = models()
+    aliases[REGISTRY[name].model].credentials()
+    search = retrieval_session(cfg.model_dump_json()) if REGISTRY[name].search else None
+    async with LLM(Cache(CACHE), aliases) as llm:
+        return await Assistant(name, llm, search, cfg.retrieval).answer(text)
+
+
+with qa:
+    left, right = st.columns([5, 3], gap="large")
+    with left:
+        selected = st.selectbox("Архитектура", list(REGISTRY), index=2,
+                                format_func=lambda name: REGISTRY[name].name)
+        with st.form("qa", border=False):
+            question = st.text_area("Вопрос", placeholder="Кто такой Робут Жиллиман?", max_chars=600)
+            submitted = st.form_submit_button("Получить ответ", type="primary")
+        if submitted:
+            st.session_state.pop("response", None)
+            if not question.strip():
+                st.info("Введите вопрос по вселенной Warhammer 40,000.")
+            else:
+                try:
+                    with st.spinner("Выполняю запрос…"):
+                        st.session_state.response = asyncio.run(run_answer(selected, question))
+                except (LLMError, OSError, ValueError, RuntimeError) as error:
+                    st.error(str(error))
+        response = st.session_state.get("response")
+        if response:
+            st.divider()
+            st.subheader(REGISTRY[response.assistant_id].name)
+            st.caption(response.question)
+            st.write(response.answer)
+            st.caption(f"{response.latency:.2f} с · {response.calls} API-вызовов · "
+                       f"{response.cache_hits} из кеша")
+    with right:
+        st.subheader("Источники")
+        if response:
+            if not response.sources:
+                st.caption("Для этого ответа цитат нет.")
+            for source in response.sources:
+                with st.expander(source.title):
+                    st.caption(source.chunk_id)
+                    if source.source_url:
+                        st.link_button("Открыть источник", source.source_url)
+                    st.text(source.text)
+        else:
+            st.caption("Здесь появятся цитаты ответа.")
+
+with results:
+    paths = sorted((DATA / "results").glob("*/summary.json"))
+    search = DATA / "results/retrieval-only.json"
+    if not search.exists():
+        search = ROOT / "results/retrieval-dev-bm25.json"
+    if search.exists():
+        run = json.loads(search.read_text())
+        st.subheader("Поиск · RetrievalQA")
+        st.caption(f"{run['split']} · {run['examples']} вопросов · глубина {run['depth']}")
+        rows = []
+        for method, values in run["summary"].items():
+            for namespace, level in [("doc", "Документы"), ("chunk", "Чанки")]:
+                rows.append({"Поиск": method, "Уровень": level, "MRR": values[f"{namespace}_mrr"],
+                             "Recall@5": values[f"{namespace}_recall@5"],
+                             "Recall@10": values[f"{namespace}_recall@10"]})
+        st.dataframe(rows, hide_index=True)
+        chart = pd.DataFrame(rows).pivot(index="Поиск", columns="Уровень", values="Recall@5")
+        st.bar_chart(chart, y_label="Recall@5")
+    if not paths:
+        st.info("Сохранённых прогонов ассистентов пока нет.")
+    else:
+        pick = st.selectbox("Прогон", paths, format_func=lambda path: path.parent.name)
+        entries = json.loads(pick.read_text())
+        datasets = sorted({row["dataset"] for row in entries})
+        subset = st.multiselect("Датасеты", datasets, default=datasets)
+        filtered = [row for row in entries if row["dataset"] in subset]
+        if filtered:
+            frame = pd.DataFrame(filtered).drop(columns="metric_counts", errors="ignore")
+            st.dataframe(frame, use_container_width=True, hide_index=True)
+            from warhammer.experiment import SUMMARY_FIELDS
+            selected_dataset = st.selectbox("Метрика по датасету", subset)
+            metric = SUMMARY_FIELDS[selected_dataset]
+            if metric in frame:
+                chart = frame.loc[frame.dataset == selected_dataset, ["assistant", metric]].dropna()
+                if len(chart):
+                    st.bar_chart(chart.set_index("assistant"))
+            error_file = pick.with_name("errors.json")
+            if error_file.exists():
+                with st.expander("Примеры ошибок"):
+                    st.dataframe([row for row in json.loads(error_file.read_text()) if row["dataset"] in subset],
+                                 use_container_width=True, hide_index=True)
+
+with debug:
+    response = st.session_state.get("response")
+    if not response:
+        st.info("Для диагностики выполните запрос в QA Assistant.")
+    else:
+        st.caption("Поисковые запросы")
+        for query in response.queries:
+            st.text(query)
+        if response.retrieved:
+            st.dataframe([{"title": hit.chunk.title, "chunk_id": hit.chunk.chunk_id, **hit.scores}
+                          for hit in response.retrieved], hide_index=True, use_container_width=True)
+        with st.expander("Контекст, переданный модели"):
+            for hit in response.context:
+                st.markdown(f"**{hit.chunk.title}**")
+                st.text(hit.chunk.text)
+        if response.diagnostics:
+            st.json(response.diagnostics)

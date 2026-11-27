@@ -1,0 +1,208 @@
+import asyncio
+
+import pytest
+from pydantic import ValidationError
+
+from warhammer.assistants import REGISTRY, Assistant, Ranking
+from warhammer.core import Answer, Chunk, Hit, Response, settings
+from warhammer.datasets import Draft, Evidence, NumericOperation, as_example, deduplicate, split_examples
+from warhammer.experiment import Run, evaluate, report
+from warhammer.llm import Cache, InvalidLLMOutput, Model, ProviderUnavailable, parse
+from warhammer.metrics import exact_match, has_unit, numeric_value, retrieval_metrics, score, token_f1
+
+CHUNK = Chunk(doc_id="d1", chunk_id="c1", title="Фенрис", position=0, char_start=0, char_end=27,
+              text="На Фенрисе живут два зверя.")
+FACT = as_example("factqa", Draft(question="На каком мире живут звери?", gold_answer="Фенрис",
+                                  evidence=[Evidence(chunk_id="c1", quote="На Фенрисе живут два зверя.")]),
+                  {"c1": CHUNK}, {})
+
+
+def test_answer_and_retrieval_metrics():
+    assert exact_match("  Ёж! ", ["еж"]) == 1
+    assert token_f1("Синие крылья", ["Большие синие крылья"]) == pytest.approx(.8)
+    result = retrieval_metrics(["b", "a", "a", "d"], {"a", "c"}, ks=(2,))
+    assert result["mrr"] == .5
+    assert result["recall@2"] == result["precision@2"] == .5
+    assert result["ndcg@2"] == pytest.approx(.3868528)
+    assert retrieval_metrics([], set()) == {}
+    assert retrieval_metrics([], {"a"})["mrr"] == 0.
+
+
+def test_numeric_metrics():
+    assert numeric_value("−1 234,5 лет")[0] == -1234.5
+    assert numeric_value("12-й поход")[0] == 12
+    assert numeric_value("789.М35")[0] == 789
+    assert numeric_value("В сведениях пробел")[0] is None
+    assert has_unit("лет после войны", "год|года|лет")
+    assert not has_unit("летописей", "лет")
+    numeric = as_example("numericqa", Draft(question="Сколько зверей живёт в мире?", gold_answer="2",
+                                           gold_number=2, unit="зверя|зверей", evidence=FACT.evidence),
+                         {"c1": CHUNK}, {})
+    output = Response(assistant_id="mock", question=numeric.question, answer="2 зверя", abstained=False)
+    assert score(numeric, output) == {"numeric_em": 1, "numeric_extraction": 1, "mae": 0, "unit_accuracy": 1}
+    assert score(numeric, output.model_copy(update={"answer": "Не знаю", "abstained": True})) == {
+        "numeric_em": 0, "numeric_extraction": 0, "unit_accuracy": 0}
+
+
+def test_dataset_schema_evidence_operation_and_split():
+    with pytest.raises(ValidationError, match="MultiHopQA"):
+        as_example("multihopqa", Draft.model_validate(FACT.model_dump()), {"c1": CHUNK}, {})
+    operation = NumericOperation(operation="subtract", operands=["XIII", "I"])
+    assert operation.calculate(["XIII и I"]) == 12
+    with pytest.raises(ValueError, match="операнд"):
+        operation.calculate(["только 1"])
+    alias = FACT.model_copy(update={"id": "other", "question": FACT.question.upper()})
+    assert deduplicate([FACT, alias]) == ([FACT], [alias])
+    alias = alias.model_copy(update={"question": "В какой системе обитают люди?"})
+    parts = split_examples([FACT, alias], 42, .3)
+    assert len({item.split for item in parts}) == 1
+
+
+def test_json_cache_and_free_gate(tmp_path, monkeypatch):
+    assert parse('```json\n{"answer":"Да","abstained":false}\n```', Answer).answer == "Да"
+    with pytest.raises(InvalidLLMOutput):
+        parse('{"answer": "", "abstained": false}', Answer)
+    with pytest.raises(InvalidLLMOutput):
+        parse("текст вместо JSON", Answer)
+    cache = Cache(tmp_path / "cache.sqlite3")
+    assert cache.get("test") is None
+    cache.put("test", {"text": "ответ"})
+    assert Cache(cache.path).get("test") == {"text": "ответ"}
+    monkeypatch.setenv("CHECK_KEY", "mock-value")
+    spec = Model("https://example.org", "test", "CHECK_KEY", "FREE_CHECK", True)
+    with pytest.raises(ProviderUnavailable, match="FREE_CHECK"):
+        spec.credentials()
+    monkeypatch.setenv("FREE_CHECK", "true")
+    assert spec.credentials() == "mock-value"
+
+
+class MockRetrieval:
+    def dense(self, question, k):
+        return [Hit(chunk=CHUNK, scores={"dense": .5})]
+
+    def hybrid(self, question, k):
+        return self.dense(question, k)
+
+
+class MockLLM:
+    def __init__(self):
+        self.schemas = []
+
+    async def complete(self, alias, system, payload, usage, schema, validate=None, **kwargs):
+        self.schemas.append(schema.__name__)
+        usage.calls += 1
+        if schema.__name__ == "Answer":
+            value = Answer(answer="Фенрис", abstained=False, citations=[1] if "context" in payload else [])
+        elif schema is Ranking:
+            value = Ranking.model_validate({"candidates": [{"id": 1, "score": 3}]})
+        else:
+            data = {
+                "Hop": {"done": len(payload.get("queries", [])) > 1, "next_query": "Фенрис Леман Русс", "bridge": "Фенрис"},
+                "ContextCheck": {"sufficient": False, "next_query": "Фенрис Волки", "reason": "не хватает факта"},
+                "Verification": {"supported": False, "revised": {"answer": "Фенрис", "abstained": False, "citations": [1]}},
+                "Judgment": {"correctness": 1, "completeness": 1., "answer_relevance": 1.,
+                             "supported_claims": 1, "unsupported_claims": 0, "contradicted_claims": 0,
+                             "hallucination": False, "correct_abstention": False, "false_premise_detected": False,
+                             "explanation": "Эталон"},
+            }
+            value = schema.model_validate(data[schema.__name__])
+        if validate:
+            validate(value)
+        return value
+
+
+@pytest.mark.parametrize("name, calls, searches", [
+    ("baseline-groq", 1, 0), ("baseline-cloudru", 1, 0), ("naive", 1, 1), ("hybrid", 1, 1),
+    ("reranking", 2, 1), ("multihop", 3, 2), ("corrective", 3, 2),
+])
+def test_registry_end_to_end_with_mock_llm(name, calls, searches):
+    assert len(REGISTRY) == 7
+    assistant = Assistant(name, MockLLM(), MockRetrieval(), settings().retrieval)
+    result = asyncio.run(assistant.answer(FACT.question))
+    assert result.answer == "Фенрис"
+    assert result.calls == calls
+    assert len(result.queries) == searches
+    assert bool(result.sources) == bool(searches)
+
+
+def test_runner_resumes_and_reports(tmp_path):
+    cfg = settings()
+    llm = MockLLM()
+    store = Run(tmp_path / "state.sqlite3")
+    info = {"id": "mock", "judge": "primary", "assistant_ids": ["naive", "baseline-groq"],
+            "example_counts": {"factqa": 1}, "calibration_fraction": 0}
+    asyncio.run(evaluate(llm, cfg, MockRetrieval(), store, info, [FACT]))
+    assert len(llm.schemas) == 4
+    asyncio.run(evaluate(llm, cfg, MockRetrieval(), store, info, [FACT]))
+    assert len(llm.schemas) == 4
+    result = report(store.rows(info["id"]), info, tmp_path / "results")
+    naive = next(row for row in result if row["assistant"] == "naive" and row["dataset"] == "factqa")
+    baseline = next(row for row in result if row["assistant"] == "baseline-groq" and row["dataset"] == "factqa")
+    assert naive["accuracy"] == naive["doc_recall@1"] == 1
+    assert "doc_recall@1" not in baseline
+    assert (tmp_path / "results/comparison.csv").exists()
+
+
+def test_streamlit_starts_without_cloud(monkeypatch, tmp_path):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setattr("warhammer.__main__.DATA", tmp_path)
+    app = AppTest.from_file("app.py").run()
+    assert not app.exception
+    assert app.title[0].value == "Warhammer 40K — RAG Research Platform"
+    assert len(app.selectbox[0].options) == 7
+    app.button[0].click().run()
+    assert not app.exception
+    assert "Введите вопрос" in app.info[0].value
+
+
+def test_resume_from_judge_quota(tmp_path):
+    from warhammer.experiment import blind_reviews, human_agreement
+    from warhammer.core import write_json, write_jsonl
+    from warhammer.llm import RetryLater
+
+    class OneQuotaFailure(MockLLM):
+        async def complete(self, alias, system, payload, usage, schema, **kwargs):
+            if schema.__name__ == "Judgment" and self.schemas == ["Answer"]:
+                self.schemas.append("429")
+                raise RetryLater("quota")
+            return await super().complete(alias, system, payload, usage, schema, **kwargs)
+
+    cfg = settings()
+    llm = OneQuotaFailure()
+    info = {"id": "quota", "judge": "primary", "assistant_ids": ["naive"],
+            "example_counts": {"factqa": 1}, "calibration_fraction": 0}
+    write_json(tmp_path / "manifest.json", info)
+    store = Run(tmp_path / "observations.sqlite3")
+    with pytest.raises(RetryLater):
+        asyncio.run(evaluate(llm, cfg, MockRetrieval(), store, info, [FACT]))
+    assert store.get("quota", "naive", FACT.id)["response"]["answer"] == "Фенрис"
+    asyncio.run(evaluate(llm, cfg, MockRetrieval(), store, info, [FACT]))
+    assert llm.schemas == ["Answer", "429", "Judgment"]
+    reviews, _ = blind_reviews(tmp_path, 1)
+    assert len(reviews) == 1 and set(reviews[0]).isdisjoint({"assistant", "judge_correctness"})
+    reviews[0]["human_correctness"] = 0
+    labels = tmp_path / "labels.jsonl"
+    write_jsonl(labels, reviews)
+    result = human_agreement(tmp_path, labels, 1)
+    assert result["n"] == 1 and result["agreement"] == 0.
+
+
+def test_semantic_deduplication():
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from warhammer.datasets import semantic_deduplicate
+
+    class Encode:
+        cfg = SimpleNamespace(dimension=2)
+
+        @staticmethod
+        def encode(questions, task):
+            assert task == "paraphrase"
+            return np.array([[0., 1.] if "Отличие" in text else [1., 0.] for text in questions])
+
+    paraphrase = FACT.model_copy(update={"question": "Совсем другой синтаксис, тот же смысл.", "id": "b"})
+    unique = FACT.model_copy(update={"question": "Отличие другой сути вопроса.", "id": "c"})
+    assert semantic_deduplicate([FACT, paraphrase, unique], Encode(), batch_size=1) == ([FACT, unique], [paraphrase])

@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "factqa": {
+      "dev": 3,
+      "test": 2
+    },
+    "retrievalqa": {
+      "dev": 4,
+      "test": 1
+    },
+    "hallucinationqa": {
+      "dev": 4,
+      "test": 3
+    },
+    "multihopqa": {
+      "dev": 3,
+      "test": 2
+    },
+    "numericqa": {
+      "dev": 4,
+      "test": 1
+    }
+  },
+  "seed": 42,
+  "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "version": "031cf700ba51803b6f6945a16f6d5258d092ab26a6b3f7e4f318455e0dbcba81",
+  "rejected_duplicates": [],
+  "semantic_deduplication": null
+}

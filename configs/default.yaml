@@ -1,0 +1,28 @@
+corpus:
+  repo: d0rj/ru-fandom-wiki
+  subset: warhammer40k
+  revision: 22acb5874cc6e66ab467835822901f8878a8abd3
+  parquet_sha256: 63a533cef1038716efa97385acc127c30741ee1c99af293182a3e6db5839003e
+embedding:
+  model: ai-forever/FRIDA
+  revision: 850455b605544a944739b25f81ddf812b6e3d0d5
+  max_tokens: 512
+  overlap: 64
+  dimension: 1536
+  batch_size: 8
+  device: auto
+retrieval:
+  top_k: 5
+  rank_depth: 30
+  rrf_c: 60
+  rerank_candidates: 15
+  rerank_excerpt_chars: 520
+  context_chars: 6000
+  max_hops: 3
+benchmark:
+  seed: 42
+  test_fraction: 0.3
+  generator: cloudru
+  validator: groq120
+  judge: cloudru
+  alternate_judge: groq120

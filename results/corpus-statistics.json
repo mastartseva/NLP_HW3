@@ -1,0 +1,33 @@
+{
+  "raw": 4763,
+  "empty": 0,
+  "duplicates": 1202,
+  "documents": 3561,
+  "characters": 26117397,
+  "words": 3524856,
+  "mean_characters": 7334.29,
+  "median_characters": 3145,
+  "min_characters": 310,
+  "max_characters": 333230,
+  "length_histogram_characters": {
+    "[0,500)": 45,
+    "[500,2000)": 1126,
+    "[2000,10000)": 1878,
+    "[10000,50000)": 433,
+    "[50000,333231)": 79
+  },
+  "documents_sha256": "c52ca928c5034e26ee66e31381cb84dece6f22326f37fdf3a645244b9ea6dd8a",
+  "source_revision": "22acb5874cc6e66ab467835822901f8878a8abd3",
+  "chunks": 16559,
+  "chunks_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "chunking": {
+    "model": "ai-forever/FRIDA",
+    "revision": "850455b605544a944739b25f81ddf812b6e3d0d5",
+    "max_tokens": 512,
+    "overlap": 64,
+    "dimension": 1536
+  },
+  "pdf_pages": 7166,
+  "pdf_format": "A4",
+  "pdf_sha256": "6f5e3acdee94acb187975e0496d82fc58dfb48e74987aa166957abace6983131"
+}

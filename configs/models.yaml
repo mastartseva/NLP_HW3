@@ -1,0 +1,28 @@
+groq:
+  endpoint: https://api.groq.com/openai/v1
+  group: GROQ
+  model_env: GROQ_MODEL
+  default: openai/gpt-oss-20b
+  allowed: [openai/gpt-oss-20b, openai/gpt-oss-120b]
+  json_mode: true
+groq120:
+  endpoint: https://api.groq.com/openai/v1
+  group: GROQ
+  model_env: GROQ_JUDGE_MODEL
+  default: openai/gpt-oss-120b
+  allowed: [openai/gpt-oss-20b, openai/gpt-oss-120b]
+  json_mode: true
+cloudru:
+  endpoint: https://foundation-models.api.cloud.ru/v1
+  group: CLOUDRU
+  model_env: CLOUDRU_MODEL
+  default: GigaChat/GigaChat-4-708B-A41
+  allowed: [GigaChat/GigaChat-4-708B-A41]
+  json_mode: false
+ollama:
+  endpoint: http://localhost:11434/v1
+  group: OLLAMA
+  model_env: OLLAMA_MODEL
+  default: qwen2.5:3b
+  allowed: [qwen2.5:3b]
+  json_mode: true
