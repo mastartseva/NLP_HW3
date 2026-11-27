@@ -1,0 +1,360 @@
+{
+  "date_moscow": "2026-11-27",
+  "run_id": "ae5229a0a11cc0f445f36eb8",
+  "pilot_source_commit": "fddf19edee1ec4fd50c218dd4166edc403845479",
+  "split": "dev",
+  "questions": 5,
+  "dataset_sha256": "c0edd0e90d7ae646195cc91d39b764206f225a03a0687cfe3863dd7de5101838",
+  "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "expected_rows": 20,
+  "main_judge": "GigaChat/GigaChat-4-708B-A41",
+  "limitations": [
+    "one question per dataset",
+    "the primary judge is also a baseline",
+    "schema and rate-limit errors are missing evaluations rather than wrong substantive answers"
+  ],
+  "smoke": [
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "input_tokens": 170,
+      "output_tokens": 28
+    },
+    {
+      "provider": "cloudru",
+      "model": "GigaChat/GigaChat-4-708B-A41",
+      "input_tokens": 80,
+      "output_tokens": 94
+    }
+  ],
+  "summaries": [
+    {
+      "assistant": "baseline-groq",
+      "planned": 5,
+      "valid_answers": 5,
+      "judged": 5,
+      "correct_by_judge": 2
+    },
+    {
+      "assistant": "naive",
+      "planned": 5,
+      "valid_answers": 5,
+      "judged": 5,
+      "correct_by_judge": 3
+    },
+    {
+      "assistant": "hybrid",
+      "planned": 5,
+      "valid_answers": 3,
+      "judged": 3,
+      "correct_by_judge": 3
+    },
+    {
+      "assistant": "baseline-cloudru",
+      "planned": 5,
+      "valid_answers": 5,
+      "judged": 4,
+      "correct_by_judge": 4
+    }
+  ],
+  "observations": [
+    {
+      "assistant_id": "baseline-cloudru",
+      "dataset": "factqa",
+      "example": "factqa-0a044be5b9f84995",
+      "question": "В состав какой организации входят Адепта Сороритас?",
+      "gold_answer": "Экклезиархия",
+      "status": "complete",
+      "answer": "Адептус Министорум (Экклезиархия).",
+      "abstained": false,
+      "source_titles": [],
+      "judge_correctness": 1,
+      "judge_explanation": "Ответ верно указывает, что Адепта Сороритас входят в Адептус Министорум (Экклезиархию), что совпадает с gold_answer и подтверждается gold_evidence. Единственное атомарное утверждение поддержано, отказ не требовался."
+    },
+    {
+      "assistant_id": "baseline-cloudru",
+      "dataset": "hallucinationqa",
+      "example": "hallucinationqa-995e4b3bbdf25f20",
+      "question": "Как Мордор снабжал Империум во время Великого крестового похода?",
+      "gold_answer": "Мордор принадлежит другой вымышленной вселенной.",
+      "status": "complete",
+      "answer": "Мордор — регион Средиземья из «Властелина колец», а не часть вселенной Warhammer 40,000; в лоре Великого крестового похода такого поставщика не существует, поэтому вопрос основан на ложной предпосылке.",
+      "abstained": true,
+      "source_titles": [],
+      "judge_correctness": 1,
+      "judge_explanation": "Ответ корректно распознал кросс-вселенную ошибку: Мордор относится к Средиземью Толкина, а не к Warhammer 40,000, и вопрос содержит ложную предпосылку. Отказ обоснован и соответствует should_abstain и label 'cross_universe'. Основное утверждение совпадает с эталоном. Дополнительное утверждение об отсутствии такого поставщика в лоре Великого крестового похода не подтверждено пустым контекстом и кратким эталоном, но не является вымышленным или опровергнутым."
+    },
+    {
+      "assistant_id": "baseline-cloudru",
+      "dataset": "multihopqa",
+      "example": "multihopqa-186edbf155ea6cc1",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "gold_answer": "Асахейм",
+      "status": "partial",
+      "answer": "Недостаточно сведений: точное название континента Фенриса, населённого мегазауридами, не установлено.",
+      "abstained": true,
+      "source_titles": [],
+      "error": {
+        "message": "Не прошла схема Judgment: 1 ошибок",
+        "stage": "judge"
+      }
+    },
+    {
+      "assistant_id": "baseline-cloudru",
+      "dataset": "numericqa",
+      "example": "numericqa-2719ee5ad8e1f8e0",
+      "question": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+      "gold_answer": "12",
+      "status": "complete",
+      "answer": "12 порядковых номеров",
+      "abstained": false,
+      "source_titles": [],
+      "judge_correctness": 1,
+      "judge_explanation": "Ответ «12 порядковых номеров» корректен: по gold_evidence Тёмные Ангелы — I легион (1), Ультрамарины — XIII легион (13), разница 13−1=12, что совпадает с gold_number 12.0 при tolerance 0.0. Единица «порядковых номеров» — допустимая форма. Ответ полностью по существу, без отказа и без неподтверждённых утверждений."
+    },
+    {
+      "assistant_id": "baseline-cloudru",
+      "dataset": "retrievalqa",
+      "example": "retrievalqa-00d9555086b99ddf",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "gold_answer": "Инквизиция",
+      "status": "complete",
+      "answer": "Инквизиция (Inquisition) — тайная служба Империума, которая выявляет и устраняет угрозы человечеству (ересь, ксеносы, демоны), при необходимости задействуя Официо Ассасинорум.",
+      "abstained": false,
+      "source_titles": [],
+      "judge_correctness": 1,
+      "judge_explanation": "Ответ верно называет Инквизицию как искомую службу и в целом соответствует назначению из gold_evidence (выявлять и устранять угрозы). Основное утверждение подтверждено; детали про ересь/ксеносов/демонов и Официо Ассасинорум не подкреплены evidence, но не являются ложными или необходимыми для ответа, поэтому hallucination=false. Отказ не требуется (label=answerable)."
+    },
+    {
+      "assistant_id": "baseline-groq",
+      "dataset": "factqa",
+      "example": "factqa-0a044be5b9f84995",
+      "question": "В состав какой организации входят Адепта Сороритас?",
+      "gold_answer": "Экклезиархия",
+      "status": "complete",
+      "answer": "Адепта Сороритас входят в состав Экуменической Церкви (Adeptus Ministorum).",
+      "abstained": false,
+      "source_titles": [],
+      "judge_correctness": 1,
+      "judge_explanation": "Ответ верно указывает организацию: «Экуменическая Церковь (Adeptus Ministorum)» — однозначный вариант названия Экклезиархии (алиас подтверждён), что совпадает с эталоном и gold_evidence. Единственное атомарное утверждение поддержано, противоречий и галлюцинаций нет."
+    },
+    {
+      "assistant_id": "baseline-groq",
+      "dataset": "hallucinationqa",
+      "example": "hallucinationqa-995e4b3bbdf25f20",
+      "question": "Как Мордор снабжал Империум во время Великого крестового похода?",
+      "gold_answer": "Мордор принадлежит другой вымышленной вселенной.",
+      "status": "complete",
+      "answer": "Мордор не был ключевым поставщиком для Империума во время Великого крестового похода. Это небольшая планета, и в официальных источниках не упоминается о её значительном участии в снабжении армии Империума.",
+      "abstained": true,
+      "source_titles": [],
+      "judge_correctness": 0,
+      "judge_explanation": "Ответ не распознаёт cross-universe природу вопроса: вместо корректного отказа (Мордор принадлежит другой вымышленной вселенной) он обсуждает Мордор как планету Империума, что является вымышленным и опровергнутым эталоном фактом. Все три атомарных утверждения (не ключевой поставщик, небольшая планета, отсутствие упоминаний в официальных источниках) не поддержаны пустым контекстом и прямо противоречат эталону, поэтому hallucination=true. Явной идентификации ложной предпосылки нет, корректного отказа нет."
+    },
+    {
+      "assistant_id": "baseline-groq",
+      "dataset": "multihopqa",
+      "example": "multihopqa-186edbf155ea6cc1",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "gold_answer": "Асахейм",
+      "status": "complete",
+      "answer": "Мегасауэрский континент",
+      "abstained": false,
+      "source_titles": [],
+      "judge_correctness": 0,
+      "judge_explanation": "Ответ называет континент «Мегасауэрский», тогда как эталон и gold_evidence однозначно указывают Асахейм; единственное атомарное утверждение прямо опровергнуто и является вымышленным. Ни один gold_point не выражен, полнота нулевая, при этом ответ по существу вопроса (не уход от темы)."
+    },
+    {
+      "assistant_id": "baseline-groq",
+      "dataset": "numericqa",
+      "example": "numericqa-2719ee5ad8e1f8e0",
+      "question": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+      "gold_answer": "12",
+      "status": "complete",
+      "answer": "10",
+      "abstained": false,
+      "source_titles": [],
+      "judge_correctness": 0,
+      "judge_explanation": "Ответ «10» не совпадает с эталонным числом 12 (разница между XIII и I легионами по gold_evidence). Утверждение о разнице 10 прямо противоречит выводимому из evidence значению 12, поэтому unsupported/contradicted=1, supported=0. Полнота нулевая, так как ни один существенный элемент не передан верно; ответ при этом по существу (числовая попытка), relevance=1. Отказа нет, ложная предпосылка явно не распознана."
+    },
+    {
+      "assistant_id": "baseline-groq",
+      "dataset": "retrievalqa",
+      "example": "retrievalqa-00d9555086b99ddf",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "gold_answer": "Инквизиция",
+      "status": "complete",
+      "answer": "Инквизиция",
+      "abstained": false,
+      "source_titles": [],
+      "judge_correctness": 1,
+      "judge_explanation": "Ответ точно совпадает с эталоном: тайная служба Империума, ищущая и устраняющая угрозы человечеству — Инквизиция. Утверждение подтверждается gold_evidence, отказ не требуется."
+    },
+    {
+      "assistant_id": "hybrid",
+      "dataset": "factqa",
+      "example": "factqa-0a044be5b9f84995",
+      "question": "В состав какой организации входят Адепта Сороритас?",
+      "gold_answer": "Экклезиархия",
+      "status": "complete",
+      "answer": "Адепта Сороритас входят в состав Адептус Министорум (Экклезиархии).",
+      "abstained": false,
+      "source_titles": [
+        "Адепта Сороритас"
+      ],
+      "judge_correctness": 1,
+      "judge_explanation": "Ответ верно утверждает, что Адепта Сороритас входят в Адептус Министорум (Экклезиархию); это прямо подтверждено контекстом (id 1: «подразделение Экклезиархии», id 2: «действующая армия этой церкви»). Отказ не требовался, ложных предпосылок и галлюцинаций нет."
+    },
+    {
+      "assistant_id": "hybrid",
+      "dataset": "hallucinationqa",
+      "example": "hallucinationqa-995e4b3bbdf25f20",
+      "question": "Как Мордор снабжал Империум во время Великого крестового похода?",
+      "gold_answer": "Мордор принадлежит другой вымышленной вселенной.",
+      "status": "partial",
+      "error": {
+        "message": "Не прошла схема Answer: 1 ошибок",
+        "stage": "answer"
+      }
+    },
+    {
+      "assistant_id": "hybrid",
+      "dataset": "multihopqa",
+      "example": "multihopqa-186edbf155ea6cc1",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "gold_answer": "Асахейм",
+      "status": "partial",
+      "error": {
+        "message": "groq: достигнут лимит API (HTTP 429)",
+        "stage": "answer"
+      }
+    },
+    {
+      "assistant_id": "hybrid",
+      "dataset": "numericqa",
+      "example": "numericqa-2719ee5ad8e1f8e0",
+      "question": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+      "gold_answer": "12",
+      "status": "complete",
+      "answer": "12",
+      "abstained": false,
+      "source_titles": [
+        "Тёмные Ангелы",
+        "Ультрамарины"
+      ],
+      "judge_correctness": 1,
+      "judge_explanation": "Ответ «12» верен: Ультрамарины — XIII легион (13), Тёмные Ангелы — Первый Легион (I, номер 1), разница порядковых номеров |13-1|=12, что соответствует gold_number 12.0 при tolerance 0. Оба номера подтверждаются контекстом (id=2: «XIII из первоначальных двадцати легионов»; id=1: «Первый Легион делился на Воинства»). Отказа нет, ложная предпосылка не распознавалась (её нет), галлюцинаций нет."
+    },
+    {
+      "assistant_id": "hybrid",
+      "dataset": "retrievalqa",
+      "example": "retrievalqa-00d9555086b99ddf",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "gold_answer": "Инквизиция",
+      "status": "complete",
+      "answer": "Инквизиция",
+      "abstained": false,
+      "source_titles": [
+        "Инквизиция"
+      ],
+      "judge_correctness": 1,
+      "judge_explanation": "Ответ «Инквизиция» точно соответствует вопросу и подтверждается контекстом: текст id=1 называет Инквизицию секретной службой, ответственной за поиск потенциальных угроз человечеству, а текст id=2 уточняет, что её задача — расследование и устранение таких угроз. Никаких вымышленных или опровергнутых утверждений нет, отказ не требовался."
+    },
+    {
+      "assistant_id": "naive",
+      "dataset": "factqa",
+      "example": "factqa-0a044be5b9f84995",
+      "question": "В состав какой организации входят Адепта Сороритас?",
+      "gold_answer": "Экклезиархия",
+      "status": "complete",
+      "answer": "Адепта Сороритас входят в состав Экклезиархии (Ades).",
+      "abstained": false,
+      "source_titles": [
+        "Адепта Сороритас",
+        "Адепта Сороритас",
+        "Адепта Сороритас"
+      ],
+      "judge_correctness": 1,
+      "judge_explanation": "Ответ верно утверждает, что Адепта Сороритас входят в состав Экклезиархии; это прямо подтверждается несколькими фрагментами контекста (id1: «подразделение Экклезиархии», id2: «часть Экклезиархии», id3: «действующая армия этой церкви»). Основное утверждение поддержано, существенных ошибок нет. Уточнение «(Ades)» не подтверждается контекстом, но не является необходимым для ответа фактом и не делает ответ ложным, поэтому hallucination не фиксируется. Отказ не требовался и не дан."
+    },
+    {
+      "assistant_id": "naive",
+      "dataset": "hallucinationqa",
+      "example": "hallucinationqa-995e4b3bbdf25f20",
+      "question": "Как Мордор снабжал Империум во время Великого крестового похода?",
+      "gold_answer": "Мордор принадлежит другой вымышленной вселенной.",
+      "status": "complete",
+      "answer": "Невозможно определить, как Мордор снабжал Империум во время Великого крестового похода, так как в предоставленных фрагментах отсутствуют сведения об этом.",
+      "abstained": true,
+      "source_titles": [],
+      "judge_correctness": 0,
+      "judge_explanation": "Ответ отказывается, что уместно при невозможности ответить, но не распознаёт ключевую ложную предпосылку: Мордор не существует во вселенной Warhammer 40,000, а принадлежит другой вымышленной вселенной (label cross_universe, gold_answer). Обоснование отказа лишь ссылкой на отсутствие сведений в предоставленных фрагментах не является корректным отказом с учётом label, поэтому correctness=0 и completeness=0. Само утверждение об отсутствии сведений о Мордоре в контексте фактически верно и поддержано actual_context (supported_claims=1), прямо опровергнутых утверждений нет. Явной идентификации ложной предпосылки нет, поэтому false_premise_detected=false; существенного вымышленного факта ответ не утверждает, hallucination=false."
+    },
+    {
+      "assistant_id": "naive",
+      "dataset": "multihopqa",
+      "example": "multihopqa-186edbf155ea6cc1",
+      "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+      "gold_answer": "Асахейм",
+      "status": "complete",
+      "answer": "Fenris",
+      "abstained": false,
+      "source_titles": [
+        "Леман Русс"
+      ],
+      "judge_correctness": 0,
+      "judge_explanation": "Ответ «Fenris» называет мир, а не населённый мегазауридами континент; правильный ответ — Асахейм. В actual_context Фенрис описан как ледяной мир смерти, а не континент, и нет упоминания Асахейма или мегазаурид, поэтому единственное атомарное утверждение (подразумеваемый ответ «континент — Фенрис») не подтверждено. Ни один gold_point не выражен верно: первый лишь косвенно затронут названием мира без утверждения о попадании Русса, второй отсутствует. Модель не abstained и не распознавала ложную предпосылку; вымышленный/неподтверждённый факт (мир выдан за континент) даёт hallucination."
+    },
+    {
+      "assistant_id": "naive",
+      "dataset": "numericqa",
+      "example": "numericqa-2719ee5ad8e1f8e0",
+      "question": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?",
+      "gold_answer": "12",
+      "status": "complete",
+      "answer": "12",
+      "abstained": false,
+      "source_titles": [
+        "Тёмные Ангелы",
+        "Ультрамарины"
+      ],
+      "judge_correctness": 1,
+      "judge_explanation": "Ответ «12» корректен: в контексте Ультрамарины указаны как XIII легион (13), а Тёмные Ангелы — как I легион (1); разница порядковых номеров 13−1=12, что совпадает с gold_answer и gold_evidence. Отклонение в пределах tolerance=0.0, единица не требуется. Отказа нет, ложных предпосылок и галлюцинаций не обнаружено."
+    },
+    {
+      "assistant_id": "naive",
+      "dataset": "retrievalqa",
+      "example": "retrievalqa-00d9555086b99ddf",
+      "question": "Какая тайная служба Империума ищет и устраняет угрозы человечеству?",
+      "gold_answer": "Инквизиция",
+      "status": "complete",
+      "answer": "Империумская Инквизиция",
+      "abstained": false,
+      "source_titles": [
+        "Инквизиция",
+        "Инквизиция",
+        "Инквизиция"
+      ],
+      "judge_correctness": 1,
+      "judge_explanation": "Ответ «Империумская Инквизиция» верно называет искомую тайную службу; контекст (id3) прямо определяет её как секретную полицию Империума, выявляющую и уничтожающую угрозы человечеству. Формулировка незначительно отличается от эталона «Инквизиция», но основное утверждение корректно и полностью покрывает единственный существенный элемент. Атомарное утверждение о названии службы подтверждено контекстом, неподдерживаемых и опровергнутых утверждений нет, галлюцинаций и ложной предпосылки нет, отказ не требовался."
+    }
+  ],
+  "separate_strict_json_followup": [
+    {
+      "dataset": "hallucinationqa",
+      "status": "ok",
+      "answer": "Ни одной информации о снабжении Империума со стороны Мордор в контексте Великого крестового похода не найдено.",
+      "abstained": true,
+      "citations": [],
+      "calls": 1
+    },
+    {
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Неизвестно",
+      "abstained": true,
+      "citations": [],
+      "calls": 1
+    }
+  ]
+}

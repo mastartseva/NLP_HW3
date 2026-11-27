@@ -3,7 +3,7 @@
   "platform": "Apple Silicon arm64",
   "python": "3.12.14",
   "huggingface_streaming_rows_checked": 5,
-  "pytest_passed": 19,
+  "pytest_passed": 20,
   "streamlit_health_http": 200,
   "frida_qdrant_pilot": {
     "cpu_vectors": 16,
@@ -23,8 +23,6 @@
     "verified": "exact quotations, IDs, numeric derivation and grouped split",
     "independent_review": "pending"
   },
-  "cloud_inference_calls": 0,
-  "cloud_inference_status": "blocked at local free-route preflight",
   "full_index_status_source": "data/index/checkpoint.json",
   "full_index": {
     "chunks": 16559,
@@ -35,5 +33,10 @@
   "retrieval_dev": {
     "examples": 4,
     "report": "results/retrieval-dev-local.json"
+  },
+  "cloud_provider_smoke": {
+    "groq": "passed",
+    "cloudru": "passed",
+    "report": "results/cloud-dev-pilot.json"
   }
 }

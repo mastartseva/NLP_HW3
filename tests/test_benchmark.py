@@ -76,6 +76,30 @@ def test_json_cache_and_free_gate(tmp_path, monkeypatch):
     assert spec.credentials() == "mock-value"
 
 
+def test_groq_answer_uses_strict_nonempty_schema(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    from warhammer.llm import LLM, Usage
+
+    spec = Model("https://example.org", "openai/gpt-oss-20b", None, None, True)
+    llm = LLM(Cache(tmp_path / "cache.sqlite3"), aliases={"groq": spec})
+    message = SimpleNamespace(content='{"answer":"Нет сведений","abstained":true,"citations":[]}')
+    parsed = SimpleNamespace(usage=None, choices=[SimpleNamespace(finish_reason="stop", message=message)])
+    create = AsyncMock(return_value=SimpleNamespace(headers={}, parse=lambda: parsed))
+    completions = SimpleNamespace(with_raw_response=SimpleNamespace(create=create))
+    monkeypatch.setattr(llm, "client", lambda alias: SimpleNamespace(chat=SimpleNamespace(completions=completions)))
+
+    result = asyncio.run(llm.complete("groq", "Ответь", {"question": "Вопрос"}, Usage(), Answer))
+    assert result.answer == "Нет сведений"
+    format_arg = create.call_args.kwargs["response_format"]
+    assert format_arg["type"] == "json_schema" and format_arg["json_schema"]["strict"] is True
+    schema = format_arg["json_schema"]["schema"]
+    assert schema["additionalProperties"] is False
+    assert set(schema["required"]) == {"answer", "abstained", "citations"}
+    assert schema["properties"]["answer"]["minLength"] == 1
+
+
 class MockRetrieval:
     def dense(self, question, k):
         return [Hit(chunk=CHUNK, scores={"dense": .5})]

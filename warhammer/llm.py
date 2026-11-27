@@ -11,7 +11,7 @@ import yaml
 from openai import APIConnectionError, APIStatusError, AsyncOpenAI
 from pydantic import BaseModel, ValidationError
 
-from .core import ROOT, canonical, fingerprint
+from .core import ROOT, Answer, canonical, fingerprint
 
 
 class LLMError(RuntimeError):
@@ -147,7 +147,9 @@ class LLM:
     async def complete(self, alias, system, payload, usage: Usage, schema: type[BaseModel] | None = None,
                        temperature=0., max_tokens=1024, top_p=1., validate=None, force=False):
         spec = self.aliases[alias]
-        if schema:
+        strict_answer = (schema is Answer and alias in {"groq", "groq120"}
+                         and spec.model in {"openai/gpt-oss-20b", "openai/gpt-oss-120b"})
+        if schema and not strict_answer:
             system += "\nВерни один JSON-объект по схеме.\n" + canonical(schema.model_json_schema())
         request = {
             "model": spec.model,
@@ -162,7 +164,15 @@ class LLM:
         else:
             request["max_tokens"] = max_tokens
             request["presence_penalty"] = 0
-        if schema and spec.json_mode:
+        if strict_answer:
+            definition = Answer.model_json_schema()
+            definition["required"] = list(definition["properties"])
+            definition["additionalProperties"] = False
+            request["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "Answer", "strict": True, "schema": definition},
+            }
+        elif schema and spec.json_mode:
             request["response_format"] = {"type": "json_object"}
         key = fingerprint({"namespace": self.namespace, "provider": spec.identity(), "request": request})
 
