@@ -1,0 +1,103 @@
+{
+  "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+  "expected": "Асахейм",
+  "diagnostic_scope": "one Dev question from the cloud pilot",
+  "naive": {
+    "context_titles": [
+      "Леман Русс",
+      "Мундус Планус",
+      "Чумная Планета",
+      "Леман Русс Завоеватель"
+    ],
+    "gold_evidence": [
+      {
+        "step": 1,
+        "first_rank": 11,
+        "present_in_context": false
+      },
+      {
+        "step": 2,
+        "first_rank": null,
+        "present_in_context": false
+      }
+    ]
+  },
+  "hybrid": {
+    "context_titles": [
+      "Леман Русс",
+      "Леман Русс",
+      "Космические Волки"
+    ],
+    "gold_evidence": [
+      {
+        "step": 1,
+        "first_rank": 1,
+        "present_in_context": true
+      },
+      {
+        "step": 2,
+        "first_rank": null,
+        "present_in_context": false
+      }
+    ]
+  },
+  "manual_second_query": {
+    "query": "Фенрис континент мегазауриды",
+    "context_titles": [
+      "Фенрис",
+      "Фенрис",
+      "Фенрис",
+      "Ксурунт",
+      "Сектор"
+    ],
+    "gold_evidence": [
+      {
+        "step": 1,
+        "first_rank": null,
+        "present_in_context": false
+      },
+      {
+        "step": 2,
+        "first_rank": 10,
+        "present_in_context": false
+      }
+    ]
+  },
+  "multihop": {
+    "status": "error",
+    "message": "groq: HTTP 400"
+  },
+  "planning_format_probes": [
+    {
+      "strict": false,
+      "status": "ok",
+      "finish_reason": "stop",
+      "step": {
+        "done": false,
+        "next_query": "название континента на Фенриса, населённого мегазауридами",
+        "bridge": "Мы знаем, что Леман Русс был перенесён на мир смерти Фенрис, но название конкретного континента, населённого мегазауридами, пока не найдено в предоставленном контексте.",
+        "anchor": ""
+      }
+    },
+    {
+      "strict": true,
+      "status": "error",
+      "http_status": 400,
+      "provider_error_code": "tool_use_failed"
+    }
+  ],
+  "gold_context_check": {
+    "source_titles": [
+      "Леман Русс",
+      "Фенрис"
+    ],
+    "model": "openai/gpt-oss-20b",
+    "scope": "both annotated source fragments supplied directly, not an end-to-end retrieval run",
+    "status": "ok",
+    "answer": "Асахейм",
+    "abstained": false,
+    "cited_titles": [
+      "Фенрис"
+    ]
+  }
+}

@@ -80,6 +80,9 @@ def test_groq_answer_uses_strict_nonempty_schema(tmp_path, monkeypatch):
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
 
+    from httpx import Request, Response as HTTPResponse
+    from openai import BadRequestError
+
     from warhammer.llm import LLM, Usage
 
     spec = Model("https://example.org", "openai/gpt-oss-20b", None, None, True)
@@ -98,6 +101,16 @@ def test_groq_answer_uses_strict_nonempty_schema(tmp_path, monkeypatch):
     assert schema["additionalProperties"] is False
     assert set(schema["required"]) == {"answer", "abstained", "citations"}
     assert schema["properties"]["answer"]["minLength"] == 1
+
+    create.side_effect = BadRequestError(
+        "Structured generation failed",
+        response=HTTPResponse(400, request=Request("POST", spec.endpoint)),
+        body={"code": "tool_use_failed"},
+    )
+    llm.retries = 0
+    llm.last_request.clear()
+    with pytest.raises(InvalidLLMOutput, match="tool_use_failed"):
+        asyncio.run(llm.complete("groq", "Ответь", {"question": "Вопрос"}, Usage(), Answer, force=True))
 
 
 class MockRetrieval:

@@ -230,6 +230,10 @@ class LLM:
                             retry_after = 2.0
                     elif exc.status_code >= 500:
                         last_error = RetryLater(f"{alias}: временная ошибка API (HTTP {exc.status_code})")
+                    elif (exc.status_code == 400 and schema is not None
+                          and alias in {"groq", "groq120"}
+                          and exc.code in {"tool_use_failed", "json_validate_failed"}):
+                        last_error = InvalidLLMOutput(f"{alias}: не удалось сформировать JSON ({exc.code})")
                     else:
                         raise LLMError(f"{alias}: HTTP {exc.status_code}") from None
                 except APIConnectionError:
