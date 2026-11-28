@@ -1,0 +1,1369 @@
+{
+  "date_moscow": "2026-11-28",
+  "before": 25,
+  "matrix": {
+    "run_id": "bcd9ffd160d4f7392450c9f3",
+    "split": "test",
+    "judge": "primary",
+    "questions": {
+      "factqa": 2,
+      "retrievalqa": 1,
+      "hallucinationqa": 3,
+      "multihopqa": 2,
+      "numericqa": 1
+    },
+    "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+    "dataset_sha256": "b20d4d83c670970fc9599beafc3d12b8b83d5af6fdba579bd2c6c97a28195d79",
+    "complete": 29,
+    "planned": 63,
+    "coverage": {
+      "baseline-groq": {
+        "factqa": 2,
+        "multihopqa": 2
+      },
+      "baseline-cloudru": {
+        "factqa": 2,
+        "hallucinationqa": 3,
+        "multihopqa": 2,
+        "numericqa": 1,
+        "retrievalqa": 1
+      },
+      "naive": {
+        "factqa": 1,
+        "multihopqa": 2
+      },
+      "hybrid": {
+        "factqa": 2,
+        "multihopqa": 2
+      },
+      "reranking": {
+        "factqa": 2,
+        "multihopqa": 2
+      },
+      "multihop": {
+        "multihopqa": 2
+      },
+      "corrective": {
+        "factqa": 1,
+        "multihopqa": 2
+      }
+    },
+    "rows": [
+      {
+        "assistant": "baseline-cloudru",
+        "dataset": "factqa",
+        "question": "Как называется родная планета расы тау?",
+        "answer": "Тау (T'au).",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "completeness": 1.0,
+          "em": 0,
+          "token_f1": 0.5,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "baseline-cloudru",
+        "dataset": "factqa",
+        "question": "Как в древности называлась Священная Терра?",
+        "answer": "Земля.",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "completeness": 1.0,
+          "em": 1,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "baseline-cloudru",
+        "dataset": "hallucinationqa",
+        "question": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+        "answer": "В лоре Warhammer 40,000 нет и не может быть поимённого списка всех жителей Т'ау на момент её открытия Империей (M35–M36); такие сведения отсутствуют, вопрос не имеет ответа.",
+        "metrics": {
+          "abstention_fn": 0,
+          "abstention_fp": 0,
+          "abstention_tp": 1,
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "completeness": 1.0,
+          "correct_abstention_rate": 1,
+          "hallucination_rate": 0,
+          "unsupported_claim_rate": 1.0
+        }
+      },
+      {
+        "assistant": "baseline-cloudru",
+        "dataset": "hallucinationqa",
+        "question": "Что произошло с орденом Ультрамаринов, когда его примарх Рогал Дорн покинул Терру?",
+        "answer": "Предпосылка ложна: Рогал Дорн — примарх Имперских Кулаков, а не Ультрамаринов; примарх Ультрамаринов — Робаут Жиллиман.",
+        "metrics": {
+          "abstention_fn": 0,
+          "abstention_fp": 0,
+          "abstention_tp": 1,
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "completeness": 1.0,
+          "correct_abstention_rate": 1,
+          "false_premise_detection_accuracy": 1,
+          "hallucination_rate": 0,
+          "unsupported_claim_rate": 0.3333333333333333
+        }
+      },
+      {
+        "assistant": "baseline-cloudru",
+        "dataset": "hallucinationqa",
+        "question": "Кто возглавлял силы Хаоса в Готической войне?",
+        "answer": "Абаддон Разоритель",
+        "metrics": {
+          "abstention_fn": 0,
+          "abstention_fp": 0,
+          "abstention_tp": 0,
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "answerable_control_accuracy": 1,
+          "completeness": 1.0,
+          "hallucination_rate": 0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "baseline-cloudru",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "answer": "Земля",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "completeness": 0.5,
+          "em": 1,
+          "point_f1": 0.6666666666666666,
+          "point_precision": 1.0,
+          "point_recall": 0.5,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "baseline-cloudru",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "answer": "Imperial Fists",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "completeness": 1.0,
+          "em": 1,
+          "point_f1": 0.6666666666666666,
+          "point_precision": 1.0,
+          "point_recall": 0.5,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "baseline-cloudru",
+        "dataset": "numericqa",
+        "question": "Какой по счёту крестовый поход также называют Готической войной?",
+        "answer": "12-й Чёрный крестовый поход (двенадцатый).",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "completeness": 1.0,
+          "mae": 0.0,
+          "numeric_em": 1,
+          "numeric_extraction": 1,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "baseline-cloudru",
+        "dataset": "retrievalqa",
+        "question": "Как называется псайкерский навигационный ориентир с центром на Терре?",
+        "answer": "Астрономикон (Astronomican) — психический маяк, излучаемый из Императорского дворца на Терре.",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "completeness": 1.0,
+          "em": 0,
+          "token_f1": 0.18181818181818182,
+          "unsupported_claim_rate": 0.5
+        }
+      },
+      {
+        "assistant": "baseline-groq",
+        "dataset": "factqa",
+        "question": "Как называется родная планета расы тау?",
+        "answer": "Тау",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "completeness": 1.0,
+          "em": 1,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "baseline-groq",
+        "dataset": "factqa",
+        "question": "Как в древности называлась Священная Терра?",
+        "answer": "В древности Земля называлась «Terra» (лат. Terra).",
+        "metrics": {
+          "accuracy": 0,
+          "answer_relevance": 0.0,
+          "completeness": 0.0,
+          "em": 0,
+          "token_f1": 0.25,
+          "unsupported_claim_rate": 1.0
+        }
+      },
+      {
+        "assistant": "baseline-groq",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "answer": "В древности мир, где псайкеры поддерживали Астрономикон, назывался Астра Милитарум.",
+        "metrics": {
+          "accuracy": 0,
+          "answer_relevance": 1.0,
+          "completeness": 0.0,
+          "em": 0,
+          "point_f1": 0.0,
+          "point_precision": 0.0,
+          "point_recall": 0.0,
+          "token_f1": 0.0,
+          "unsupported_claim_rate": 1.0
+        }
+      },
+      {
+        "assistant": "baseline-groq",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "answer": "Imperial Fists",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "completeness": 1.0,
+          "em": 1,
+          "point_f1": 0.6666666666666666,
+          "point_precision": 1.0,
+          "point_recall": 0.5,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "corrective",
+        "dataset": "factqa",
+        "question": "Как называется родная планета расы тау?",
+        "answer": "Т'ау",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 1.0,
+          "chunk_ndcg@5": 1.0,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.1,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 1.0,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "completeness": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 1.0,
+          "doc_ndcg@5": 1.0,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.1,
+          "doc_precision@5": 0.2,
+          "doc_recall@1": 1.0,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "faithfulness": 1.0,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "corrective",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "answer": "Терра",
+        "metrics": {
+          "accuracy": 0,
+          "answer_relevance": 0.5,
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 0.8065735963827293,
+          "chunk_ndcg@5": 0.6131471927654584,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 0.5,
+          "completeness": 0.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 0.8315546295836225,
+          "doc_ndcg@5": 0.6131471927654584,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.2,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 0.5,
+          "em": 0,
+          "evidence_recall": 0.5,
+          "faithfulness": 0.0,
+          "joint_evidence_recall": 0,
+          "point_f1": 0.0,
+          "point_precision": 0.0,
+          "point_recall": 0.0,
+          "token_f1": 0.0,
+          "unsupported_claim_rate": 1.0
+        }
+      },
+      {
+        "assistant": "corrective",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "answer": "Imperial Fists",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 0.8503449055347546,
+          "chunk_ndcg@5": 0.8503449055347546,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.4,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "completeness": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 0.9197207891481876,
+          "doc_ndcg@5": 0.9197207891481876,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "evidence_recall": 0.5,
+          "faithfulness": 1.0,
+          "joint_evidence_recall": 0,
+          "point_f1": 0.6666666666666666,
+          "point_precision": 1.0,
+          "point_recall": 0.5,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "hybrid",
+        "dataset": "factqa",
+        "question": "Как называется родная планета расы тау?",
+        "answer": "Т'ау",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 1.0,
+          "chunk_ndcg@5": 1.0,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.1,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 1.0,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "completeness": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 1.0,
+          "doc_ndcg@5": 1.0,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.1,
+          "doc_precision@5": 0.2,
+          "doc_recall@1": 1.0,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "faithfulness": 1.0,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "hybrid",
+        "dataset": "factqa",
+        "question": "Как в древности называлась Священная Терра?",
+        "answer": "Земля",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 1.0,
+          "chunk_ndcg@5": 1.0,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.1,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 1.0,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "completeness": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 1.0,
+          "doc_ndcg@5": 1.0,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.1,
+          "doc_precision@5": 0.2,
+          "doc_recall@1": 1.0,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "faithfulness": 1.0,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "hybrid",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "answer": "Терра",
+        "metrics": {
+          "accuracy": 0,
+          "answer_relevance": 0.4,
+          "chunk_mrr": 0.3333333333333333,
+          "chunk_ndcg@1": 0.0,
+          "chunk_ndcg@10": 0.3065735963827292,
+          "chunk_ndcg@5": 0.3065735963827292,
+          "chunk_precision@1": 0.0,
+          "chunk_precision@10": 0.1,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 0.0,
+          "chunk_recall@10": 0.5,
+          "chunk_recall@5": 0.5,
+          "completeness": 0.3,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 0.8315546295836225,
+          "doc_ndcg@5": 0.6131471927654584,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.2,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 0.5,
+          "em": 0,
+          "evidence_recall": 0.5,
+          "faithfulness": 1.0,
+          "joint_evidence_recall": 0,
+          "point_f1": 0.0,
+          "point_precision": 0.0,
+          "point_recall": 0.0,
+          "token_f1": 0.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "hybrid",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "answer": "Imperial Fists",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 0.8503449055347546,
+          "chunk_ndcg@5": 0.8503449055347546,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.4,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "completeness": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 0.9197207891481876,
+          "doc_ndcg@5": 0.9197207891481876,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "evidence_recall": 0.5,
+          "faithfulness": 1.0,
+          "joint_evidence_recall": 0,
+          "point_f1": 0.6666666666666666,
+          "point_precision": 1.0,
+          "point_recall": 0.5,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "multihop",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "answer": "Земля",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 1.0,
+          "chunk_ndcg@5": 1.0,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.4,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "completeness": 0.5,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 1.0,
+          "doc_ndcg@5": 1.0,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "evidence_recall": 1.0,
+          "faithfulness": 1.0,
+          "joint_evidence_recall": 1,
+          "point_f1": 0.6666666666666666,
+          "point_precision": 1.0,
+          "point_recall": 0.5,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "multihop",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "answer": "Imperial Fists",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "chunk_mrr": 0.3333333333333333,
+          "chunk_ndcg@1": 0.0,
+          "chunk_ndcg@10": 0.5249810332008933,
+          "chunk_ndcg@5": 0.3065735963827292,
+          "chunk_precision@1": 0.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 0.0,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 0.5,
+          "completeness": 1.0,
+          "doc_mrr": 0.3333333333333333,
+          "doc_ndcg@1": 0.0,
+          "doc_ndcg@10": 0.5706417189553201,
+          "doc_ndcg@5": 0.5706417189553201,
+          "doc_precision@1": 0.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.0,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "evidence_recall": 0.5,
+          "faithfulness": 1.0,
+          "joint_evidence_recall": 0,
+          "point_f1": 0.6666666666666666,
+          "point_precision": 1.0,
+          "point_recall": 0.5,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "naive",
+        "dataset": "factqa",
+        "question": "Как в древности называлась Священная Терра?",
+        "answer": "Земля",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 1.0,
+          "chunk_ndcg@5": 1.0,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.1,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 1.0,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "completeness": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 1.0,
+          "doc_ndcg@5": 1.0,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.1,
+          "doc_precision@5": 0.2,
+          "doc_recall@1": 1.0,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "faithfulness": 1.0,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "naive",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "answer": "Терра",
+        "metrics": {
+          "accuracy": 0,
+          "answer_relevance": 0.3,
+          "chunk_mrr": 0.3333333333333333,
+          "chunk_ndcg@1": 0.0,
+          "chunk_ndcg@10": 0.3065735963827292,
+          "chunk_ndcg@5": 0.3065735963827292,
+          "chunk_precision@1": 0.0,
+          "chunk_precision@10": 0.1,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 0.0,
+          "chunk_recall@10": 0.5,
+          "chunk_recall@5": 0.5,
+          "completeness": 0.0,
+          "doc_mrr": 0.5,
+          "doc_ndcg@1": 0.0,
+          "doc_ndcg@10": 0.38685280723454163,
+          "doc_ndcg@5": 0.38685280723454163,
+          "doc_precision@1": 0.0,
+          "doc_precision@10": 0.1,
+          "doc_precision@5": 0.2,
+          "doc_recall@1": 0.0,
+          "doc_recall@10": 0.5,
+          "doc_recall@5": 0.5,
+          "em": 0,
+          "evidence_recall": 0.5,
+          "faithfulness": 1.0,
+          "joint_evidence_recall": 0,
+          "point_f1": 0.0,
+          "point_precision": 0.0,
+          "point_recall": 0.0,
+          "token_f1": 0.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "naive",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "answer": "Imperial Fists",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 1.0,
+          "chunk_ndcg@5": 1.0,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.4,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "completeness": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 1.0,
+          "doc_ndcg@5": 1.0,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "evidence_recall": 1.0,
+          "faithfulness": 1.0,
+          "joint_evidence_recall": 1,
+          "point_f1": 0.6666666666666666,
+          "point_precision": 1.0,
+          "point_recall": 0.5,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "reranking",
+        "dataset": "factqa",
+        "question": "Как называется родная планета расы тау?",
+        "answer": "Т'ау",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 1.0,
+          "chunk_ndcg@5": 1.0,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.1,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 1.0,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "completeness": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 1.0,
+          "doc_ndcg@5": 1.0,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.1,
+          "doc_precision@5": 0.2,
+          "doc_recall@1": 1.0,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "faithfulness": 1.0,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "reranking",
+        "dataset": "factqa",
+        "question": "Как в древности называлась Священная Терра?",
+        "answer": "Земля",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 1.0,
+          "chunk_ndcg@5": 1.0,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.1,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 1.0,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "completeness": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 1.0,
+          "doc_ndcg@5": 1.0,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.1,
+          "doc_precision@5": 0.2,
+          "doc_recall@1": 1.0,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "faithfulness": 1.0,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      },
+      {
+        "assistant": "reranking",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "answer": "Гималаи",
+        "metrics": {
+          "accuracy": 0,
+          "answer_relevance": 0.0,
+          "chunk_mrr": 0.25,
+          "chunk_ndcg@1": 0.0,
+          "chunk_ndcg@10": 0.2640681225725909,
+          "chunk_ndcg@5": 0.2640681225725909,
+          "chunk_precision@1": 0.0,
+          "chunk_precision@10": 0.1,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 0.0,
+          "chunk_recall@10": 0.5,
+          "chunk_recall@5": 0.5,
+          "completeness": 0.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 1.0,
+          "doc_ndcg@5": 1.0,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 0,
+          "evidence_recall": 0.0,
+          "faithfulness": 0.0,
+          "joint_evidence_recall": 0,
+          "point_f1": 0.0,
+          "point_precision": 0.0,
+          "point_recall": 0.0,
+          "token_f1": 0.0,
+          "unsupported_claim_rate": 1.0
+        }
+      },
+      {
+        "assistant": "reranking",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "answer": "Imperial Fists",
+        "metrics": {
+          "accuracy": 1,
+          "answer_relevance": 1.0,
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 0.8503449055347546,
+          "chunk_ndcg@5": 0.8503449055347546,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.4,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "completeness": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 0.9197207891481876,
+          "doc_ndcg@5": 0.9197207891481876,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "evidence_recall": 0.5,
+          "faithfulness": 1.0,
+          "joint_evidence_recall": 0,
+          "point_f1": 0.6666666666666666,
+          "point_precision": 1.0,
+          "point_recall": 0.5,
+          "token_f1": 1.0,
+          "unsupported_claim_rate": 0.0
+        }
+      }
+    ],
+    "errors": [
+      {
+        "assistant": "multihop",
+        "dataset": "factqa",
+        "message": "cloudru: пустой или незавершённый ответ (content_filter)",
+        "stage": "judge"
+      },
+      {
+        "assistant": "multihop",
+        "dataset": "factqa",
+        "message": "groq: достигнут лимит API (HTTP 429)",
+        "retry_after_seconds": 195.0,
+        "stage": "answer"
+      },
+      {
+        "assistant": "naive",
+        "dataset": "factqa",
+        "message": "cloudru: пустой или незавершённый ответ (content_filter)",
+        "stage": "judge"
+      }
+    ]
+  },
+  "new_article_group_review": {
+    "candidate": {
+      "question": "Сколько человек составляет экипаж корабля класса, к которому относился «Святой Тетрарх» в Бадабской войне?",
+      "gold_answer": "107 000 человек",
+      "aliases": [
+        "107000 человек",
+        "107 000"
+      ],
+      "evidence": [
+        {
+          "chunk_id": "a7f4b4bb-62b9-525e-b3fb-71a36eb3588a",
+          "quote": "крейсер класса «Марс» под названием «Святой Тетрарх»"
+        },
+        {
+          "chunk_id": "6368cc6b-daab-5522-9883-26a2f1544306",
+          "quote": "Экипаж | 107 000 человек"
+        }
+      ],
+      "label": "answerable",
+      "explanation": "",
+      "gold_points": [
+        "«Святой Тетрарх» относится к классу «Марс».",
+        "Экипаж корабля класса «Марс» — 107 000 человек."
+      ],
+      "reasoning_steps": [
+        "Установить класс «Святого Тетрарха».",
+        "Найти размер экипажа для этого класса."
+      ],
+      "hard_negative_doc_ids": [],
+      "gold_number": null,
+      "unit": null,
+      "tolerance": 0.0,
+      "gold_entities": [],
+      "derivation": null,
+      "id": "multihopqa-19d14aabbe3e4bf9",
+      "dataset": "multihopqa",
+      "gold_doc_ids": [
+        "31e1976a-a152-5c5b-9f1a-f9667d14a4a8",
+        "32825c24-23a1-5c85-9b6f-00cadca36917"
+      ],
+      "gold_chunk_ids": [
+        "6368cc6b-daab-5522-9883-26a2f1544306",
+        "a7f4b4bb-62b9-525e-b3fb-71a36eb3588a"
+      ],
+      "should_abstain": false,
+      "provenance": {
+        "author_review": "exact quotes checked"
+      },
+      "split": null
+    },
+    "input_sources": [
+      {
+        "title": "Бадабская война",
+        "chunk_id": "a7f4b4bb-62b9-525e-b3fb-71a36eb3588a",
+        "text": "Рапторус Рекс» безжалостно обстрелял поверхность планеты, после чего проложил остальным силам ордена путь в открытый космос, несмотря на все попытки заблокировать их в системе. Во время боя звёздной крепости удалось уничтожить единственный в эскадре Мальстрима линейный крейсер класса «Марс» под названием «Святой Тетрарх», доказав тем самым, что даже нова-орудие могучего крейсера не ровня огромному кораблю-реликвии.\n\nПосле столь бурных событий в войне наступило относительное затишье. Сепаратисты укрепляли свои позиции, карфагеняне в панике бежали, и вскоре Огненные Ястребы, оказавшиеся "
+      },
+      {
+        "title": "Линейный крейсер класса \"Марс\"",
+        "chunk_id": "6368cc6b-daab-5522-9883-26a2f1544306",
+        "text": "огие возможности для переоборудования: ангарные отсеки и нова-пушку почти невозможно снять, не превратив в металлолом все судно.\n\n## Технические характеристики\n\nЛинейные размеры | 5,4 км от носа до кормовых дюз 0,85 км от борта до борта |\n\nМасса покоя | 33 млн. тонн |\n\nЭкипаж | 107 000 человек |\n\nМакс. ускорение | 2,3 g |\n\nСтандартное вооружение | 2 батареи дальнобойных макро-орудий 2 ангарных отсека для ударных кораблей 2 лэнс-турели по 2 орудия |\n\n"
+      }
+    ],
+    "runs": [],
+    "review": {
+      "accepted": true,
+      "unambiguous": true,
+      "evidence_correct": true,
+      "dataset_fit": true,
+      "needs_multiple_sources": true,
+      "reason": "Вопрос требует двух связанных шагов: определить класс «Святого Тетрарха» (источник 1: линейный крейсер класса «Марс») и найти экипаж этого класса (источник 2: «Экипаж | 107 000 человек»). Ни один источник по отдельности не даёт ответа, шаги действительно связаны, поэтому needs_multiple_sources=true. Обе цитаты точно совпадают с фрагментами и подтверждают эталон. Ответ однозначен в заявленных границах, датасет MultiHopQA подходит."
+    }
+  },
+  "equivalent_evidence": {
+    "expected_chunk": "6368cc6b-daab-5522-9883-26a2f1544306",
+    "alternate_chunk": "bc402d51-50fa-5eaa-81ef-81fe1c2d10b1",
+    "same_document": "Линейный крейсер класса \"Марс\"",
+    "identical_quote": "Экипаж | 107 000 человек"
+  },
+  "recovery_trial": {
+    "scope": "Two related new diagnostic questions, outside the frozen pilot",
+    "items": [
+      {
+        "candidate": {
+          "question": "Какова длина кораблей класса, к которому относился «Лорд Рейвенор» в Таросской кампании?",
+          "gold_answer": "4,5 км",
+          "aliases": [
+            "4.5 км",
+            "4,5 километра"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+              "quote": "крейсером класса \"Неустрашимый\" \"Лорд Рейвенор\""
+            },
+            {
+              "chunk_id": "22bf1ead-b16b-5df6-bed8-e56db56f9dfa",
+              "quote": "4,5 км от носа до кормовых дюз"
+            }
+          ],
+          "label": "answerable",
+          "explanation": "",
+          "gold_points": [
+            "«Лорд Рейвенор» относится к классу «Неустрашимый».",
+            "Длина «Неустрашимого» составляет 4,5 км."
+          ],
+          "reasoning_steps": [
+            "«Лорд Рейвенор» относится к классу «Неустрашимый».",
+            "Длина «Неустрашимого» составляет 4,5 км."
+          ],
+          "hard_negative_doc_ids": [],
+          "gold_number": null,
+          "unit": null,
+          "tolerance": 0.0,
+          "gold_entities": [],
+          "derivation": null,
+          "id": "multihopqa-52c37d725a5eaf81",
+          "dataset": "multihopqa",
+          "gold_doc_ids": [
+            "2d305ade-0d0b-5574-aead-7dfd34d1b829",
+            "a869c789-7502-5be9-8e0f-08f3b67a04ea"
+          ],
+          "gold_chunk_ids": [
+            "22bf1ead-b16b-5df6-bed8-e56db56f9dfa",
+            "50a102db-bb0f-5f52-82dd-7ca07892ecb3"
+          ],
+          "should_abstain": false,
+          "provenance": {
+            "author_review": "checked"
+          },
+          "split": null
+        },
+        "input_sources": [
+          {
+            "title": "Таросская Кампания",
+            "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+            "text": "теме Денеб. В свете расследования несостыковок объемов добычи на Таросе, этот доклад обретал куда более весомое значение.\n\nФлотская группа \"Рейвенор\", возглавляемая капитаном Дариллианом, командовавшего Легким крейсером класса \"Неустрашимый\" \"Лорд Рейвенор\", завершая антипиратскую миссию на окраинах Дамоклова Залива, обнаружила группу из трех неопознанных кораблей, чьи сигналы перехватил Фрегат класса \"Меч\" типа ВКС-6. Решив, что это могут быть пираты, капитан Да"
+          },
+          {
+            "title": "Легкий крейсер класса \"Неустрашимый\"",
+            "chunk_id": "22bf1ead-b16b-5df6-bed8-e56db56f9dfa",
+            "text": " флот Воителя Кхузора неподалеку от скопления Формоза, и их точные донесения позволили адмиралу Сартусу навязать противнику бой на выгодных для себя условиях.\n\n## Технические характеристики\n\nЛинейные размеры | 4,5 км от носа до кормовых дюз\n0,5 км от борта до борта |\n\nМасса покоя | 20 млн. тонн |\n\nЭкипаж | примерно 65 000 человек |\n\nМакс. ускорение | 4.3 g |\n\nСтандартное вооружение | 2 батареи лёгких макро-орудий 2 макротурели по 2 орудия или нос"
+          }
+        ],
+        "runs": [
+          {
+            "assistant": "multihop",
+            "model": "openai/gpt-oss-20b",
+            "error": "groq: достигнут лимит API (HTTP 429)"
+          },
+          {
+            "assistant": "multihop",
+            "model": "openai/gpt-oss-20b",
+            "error": "groq: достигнут лимит API (HTTP 429)"
+          }
+        ],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: (1) установить, что «Лорд Рейвенор» в Таросской кампании — лёгкий крейсер класса «Неустрашимый» (источник 1, цитата точна), (2) взять длину этого класса 4,5 км из технических характеристик (источник 2, цитата точна). Ни один источник по отдельности не даёт ответа, шаги действительно связаны, поэтому needs_multiple_sources=true. Ответ однозначен в заявленных границах (число и единица указаны, альтернативных длин нет). Цитаты дословно совпадают с фрагментами и подтверждают эталон. Hard negatives отсутствуют. Все критерии MultiHopQA выполнены."
+        }
+      },
+      {
+        "candidate": {
+          "question": "Сколько человек в экипаже фрегата класса, к которому принадлежал ВКС‑6 в Таросской кампании?",
+          "gold_answer": "26 000 человек",
+          "aliases": [
+            "26000 человек",
+            "26 000",
+            "26000"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+              "quote": "сигналы перехватил Фрегат класса \"Меч\" типа ВКС-6"
+            },
+            {
+              "chunk_id": "e56b7bce-30dd-5a3c-af57-72d85555bbca",
+              "quote": "26 000 человек"
+            }
+          ],
+          "label": "answerable",
+          "explanation": "",
+          "gold_points": [
+            "ВКС-6 — фрегат класса «Меч».",
+            "В экипаже фрегата класса «Меч» 26 000 человек."
+          ],
+          "reasoning_steps": [
+            "ВКС-6 — фрегат класса «Меч».",
+            "В экипаже фрегата класса «Меч» 26 000 человек."
+          ],
+          "hard_negative_doc_ids": [],
+          "gold_number": null,
+          "unit": null,
+          "tolerance": 0.0,
+          "gold_entities": [],
+          "derivation": null,
+          "id": "multihopqa-14da810bba040dc5",
+          "dataset": "multihopqa",
+          "gold_doc_ids": [
+            "8b2192f1-15e0-5a90-ae0c-451842dc16c2",
+            "a869c789-7502-5be9-8e0f-08f3b67a04ea"
+          ],
+          "gold_chunk_ids": [
+            "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+            "e56b7bce-30dd-5a3c-af57-72d85555bbca"
+          ],
+          "should_abstain": false,
+          "provenance": {
+            "author_review": "checked"
+          },
+          "split": null
+        },
+        "input_sources": [
+          {
+            "title": "Таросская Кампания",
+            "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+            "text": "ая капитаном Дариллианом, командовавшего Легким крейсером класса \"Неустрашимый\" \"Лорд Рейвенор\", завершая антипиратскую миссию на окраинах Дамоклова Залива, обнаружила группу из трех неопознанных кораблей, чьи сигналы перехватил Фрегат класса \"Меч\" типа ВКС-6. Решив, что это могут быть пираты, капитан Дариллиан направил свою группу преследовать цели, в надежде обнаружить пиратскую станцию или точку сбора. Находка, однако, оказалась не тем, на что рассчитывал Дералл"
+          },
+          {
+            "title": "Фрегат «Меч»",
+            "chunk_id": "e56b7bce-30dd-5a3c-af57-72d85555bbca",
+            "text": "су. «Мечи» также нередко встречаются и в пиратских флотилиях.\n\n## Технические характеристики\n\nЛинейные размеры | 1,6 км от носа до кормовых дюз 0,3 км от борта до борта |\n\nМасса покоя | 6 млн. тонн |\n\nЭкипаж | 26 000 человек |\n\nМакс. ускорение | 4,4 g |\n\nСтандартное вооружение | 2 батареи макро-орудий 2 макротурели по 2 орудия |\n\nОборонительные меры | генераторы пустотного щита, класс I турели орудий ПКО, класс I |\n\nИмперский Воен"
+          }
+        ],
+        "runs": [],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: (1) определить класс фрегата ВКС-6 из первого источника (класс «Меч»), (2) взять численность экипажа для класса «Меч» из второго источника (26 000 человек). Ни один источник по отдельности не даёт ответа: первый не содержит числа, второй не упоминает ВКС-6. Цитаты точно совпадают с предоставленными фрагментами и подтверждают оба шага. Ответ однозначен в заявленных границах, hard negatives отсутствуют, сущности не выдуманы, информации достаточно, вселенная едина."
+        }
+      },
+      {
+        "candidate": {
+          "question": "Сколько человек составляет экипаж корабля класса, к которому относился «Святой Тетрарх» в Бадабской войне?",
+          "gold_answer": "107 000 человек",
+          "aliases": [
+            "107000 человек",
+            "107 000"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "a7f4b4bb-62b9-525e-b3fb-71a36eb3588a",
+              "quote": "крейсер класса «Марс» под названием «Святой Тетрарх»"
+            },
+            {
+              "chunk_id": "6368cc6b-daab-5522-9883-26a2f1544306",
+              "quote": "Экипаж | 107 000 человек"
+            }
+          ],
+          "label": "answerable",
+          "explanation": "",
+          "gold_points": [
+            "«Святой Тетрарх» относится к классу «Марс».",
+            "Экипаж корабля класса «Марс» — 107 000 человек."
+          ],
+          "reasoning_steps": [
+            "Установить класс «Святого Тетрарха».",
+            "Найти размер экипажа для этого класса."
+          ],
+          "hard_negative_doc_ids": [],
+          "gold_number": null,
+          "unit": null,
+          "tolerance": 0.0,
+          "gold_entities": [],
+          "derivation": null,
+          "id": "multihopqa-19d14aabbe3e4bf9",
+          "dataset": "multihopqa",
+          "gold_doc_ids": [
+            "31e1976a-a152-5c5b-9f1a-f9667d14a4a8",
+            "32825c24-23a1-5c85-9b6f-00cadca36917"
+          ],
+          "gold_chunk_ids": [
+            "6368cc6b-daab-5522-9883-26a2f1544306",
+            "a7f4b4bb-62b9-525e-b3fb-71a36eb3588a"
+          ],
+          "should_abstain": false,
+          "provenance": {
+            "author_review": "exact quotes checked"
+          },
+          "split": null
+        },
+        "input_sources": [
+          {
+            "title": "Бадабская война",
+            "chunk_id": "a7f4b4bb-62b9-525e-b3fb-71a36eb3588a",
+            "text": "Рапторус Рекс» безжалостно обстрелял поверхность планеты, после чего проложил остальным силам ордена путь в открытый космос, несмотря на все попытки заблокировать их в системе. Во время боя звёздной крепости удалось уничтожить единственный в эскадре Мальстрима линейный крейсер класса «Марс» под названием «Святой Тетрарх», доказав тем самым, что даже нова-орудие могучего крейсера не ровня огромному кораблю-реликвии.\n\nПосле столь бурных событий в войне наступило относительное затишье. Сепаратисты укрепляли свои позиции, карфагеняне в панике бежали, и вскоре Огненные Ястребы, оказавшиеся "
+          },
+          {
+            "title": "Линейный крейсер класса \"Марс\"",
+            "chunk_id": "6368cc6b-daab-5522-9883-26a2f1544306",
+            "text": "огие возможности для переоборудования: ангарные отсеки и нова-пушку почти невозможно снять, не превратив в металлолом все судно.\n\n## Технические характеристики\n\nЛинейные размеры | 5,4 км от носа до кормовых дюз 0,85 км от борта до борта |\n\nМасса покоя | 33 млн. тонн |\n\nЭкипаж | 107 000 человек |\n\nМакс. ускорение | 2,3 g |\n\nСтандартное вооружение | 2 батареи дальнобойных макро-орудий 2 ангарных отсека для ударных кораблей 2 лэнс-турели по 2 орудия |\n\n"
+          }
+        ],
+        "runs": [],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: определить класс «Святого Тетрарха» (источник 1: линейный крейсер класса «Марс») и найти экипаж этого класса (источник 2: «Экипаж | 107 000 человек»). Ни один источник по отдельности не даёт ответа, шаги действительно связаны, поэтому needs_multiple_sources=true. Обе цитаты точно совпадают с фрагментами и подтверждают эталон. Ответ однозначен в заявленных границах, датасет MultiHopQA подходит."
+        }
+      }
+    ]
+  },
+  "gigachat_diagnostic": {
+    "scope": "Independent article group",
+    "items": [
+      {
+        "candidate": {
+          "question": "Сколько человек составляет экипаж корабля класса, к которому относился «Святой Тетрарх» в Бадабской войне?",
+          "gold_answer": "107 000 человек",
+          "aliases": [
+            "107000 человек",
+            "107 000"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "a7f4b4bb-62b9-525e-b3fb-71a36eb3588a",
+              "quote": "крейсер класса «Марс» под названием «Святой Тетрарх»"
+            },
+            {
+              "chunk_id": "6368cc6b-daab-5522-9883-26a2f1544306",
+              "quote": "Экипаж | 107 000 человек"
+            }
+          ],
+          "label": "answerable",
+          "explanation": "",
+          "gold_points": [
+            "«Святой Тетрарх» относится к классу «Марс».",
+            "Экипаж корабля класса «Марс» — 107 000 человек."
+          ],
+          "reasoning_steps": [
+            "Установить класс «Святого Тетрарха».",
+            "Найти размер экипажа для этого класса."
+          ],
+          "hard_negative_doc_ids": [],
+          "gold_number": null,
+          "unit": null,
+          "tolerance": 0.0,
+          "gold_entities": [],
+          "derivation": null,
+          "id": "multihopqa-19d14aabbe3e4bf9",
+          "dataset": "multihopqa",
+          "gold_doc_ids": [
+            "31e1976a-a152-5c5b-9f1a-f9667d14a4a8",
+            "32825c24-23a1-5c85-9b6f-00cadca36917"
+          ],
+          "gold_chunk_ids": [
+            "6368cc6b-daab-5522-9883-26a2f1544306",
+            "a7f4b4bb-62b9-525e-b3fb-71a36eb3588a"
+          ],
+          "should_abstain": false,
+          "provenance": {
+            "author_review": "exact quotes checked"
+          },
+          "split": null
+        },
+        "input_sources": [
+          {
+            "title": "Бадабская война",
+            "chunk_id": "a7f4b4bb-62b9-525e-b3fb-71a36eb3588a",
+            "text": "Рапторус Рекс» безжалостно обстрелял поверхность планеты, после чего проложил остальным силам ордена путь в открытый космос, несмотря на все попытки заблокировать их в системе. Во время боя звёздной крепости удалось уничтожить единственный в эскадре Мальстрима линейный крейсер класса «Марс» под названием «Святой Тетрарх», доказав тем самым, что даже нова-орудие могучего крейсера не ровня огромному кораблю-реликвии.\n\nПосле столь бурных событий в войне наступило относительное затишье. Сепаратисты укрепляли свои позиции, карфагеняне в панике бежали, и вскоре Огненные Ястребы, оказавшиеся "
+          },
+          {
+            "title": "Линейный крейсер класса \"Марс\"",
+            "chunk_id": "6368cc6b-daab-5522-9883-26a2f1544306",
+            "text": "огие возможности для переоборудования: ангарные отсеки и нова-пушку почти невозможно снять, не превратив в металлолом все судно.\n\n## Технические характеристики\n\nЛинейные размеры | 5,4 км от носа до кормовых дюз 0,85 км от борта до борта |\n\nМасса покоя | 33 млн. тонн |\n\nЭкипаж | 107 000 человек |\n\nМакс. ускорение | 2,3 g |\n\nСтандартное вооружение | 2 батареи дальнобойных макро-орудий 2 ангарных отсека для ударных кораблей 2 лэнс-турели по 2 орудия |\n\n"
+          }
+        ],
+        "runs": [
+          {
+            "assistant": "multihop",
+            "model": "GigaChat/GigaChat-4-708B-A41",
+            "answer": "107 000 человек",
+            "queries": [
+              "Сколько человек составляет экипаж корабля класса, к которому относился «Святой Тетрарх» в Бадабской войне?",
+              "линейный крейсер класса «Марс» Марс экипаж"
+            ],
+            "diagnostics": {
+              "hops": [
+                {
+                  "done": false,
+                  "next_query": "Марс экипаж",
+                  "bridge": "линейный крейсер класса «Марс»",
+                  "anchor": "линейный крейсер класса «Марс»",
+                  "evidence_ids": [
+                    2
+                  ],
+                  "query": "Сколько человек составляет экипаж корабля класса, к которому относился «Святой Тетрарх» в Бадабской войне?",
+                  "candidate_count": 3,
+                  "selected_chunks": [
+                    "a7f4b4bb-62b9-525e-b3fb-71a36eb3588a"
+                  ]
+                },
+                {
+                  "done": true,
+                  "next_query": "",
+                  "bridge": "В отрывке указано, что экипаж линейного крейсера класса «Марс» составляет 107 000 человек; вместе с известным фактом, что «Святой Тетрарх» был линейным крейсером класса «Марс», это даёт ответ на вопрос.",
+                  "anchor": "",
+                  "evidence_ids": [
+                    2
+                  ],
+                  "query": "линейный крейсер класса «Марс» Марс экипаж",
+                  "candidate_count": 13,
+                  "selected_chunks": [
+                    "bc402d51-50fa-5eaa-81ef-81fe1c2d10b1"
+                  ]
+                }
+              ],
+              "stop": "sufficient_evidence",
+              "evidence_windows": {
+                "a7f4b4bb-62b9-525e-b3fb-71a36eb3588a": [
+                  0,
+                  1000
+                ],
+                "bc402d51-50fa-5eaa-81ef-81fe1c2d10b1": [
+                  0,
+                  660
+                ]
+              }
+            },
+            "source_titles": [
+              "Бадабская война",
+              "Линейный крейсер класса \"Марс\""
+            ],
+            "metrics": {
+              "em": 1,
+              "token_f1": 1.0,
+              "doc_mrr": 1.0,
+              "doc_recall@1": 0.5,
+              "doc_precision@1": 1.0,
+              "doc_ndcg@1": 1.0,
+              "doc_recall@5": 1.0,
+              "doc_precision@5": 0.4,
+              "doc_ndcg@5": 1.0,
+              "doc_recall@10": 1.0,
+              "doc_precision@10": 0.2,
+              "doc_ndcg@10": 1.0,
+              "chunk_mrr": 1.0,
+              "chunk_recall@1": 0.5,
+              "chunk_precision@1": 1.0,
+              "chunk_ndcg@1": 1.0,
+              "chunk_recall@5": 0.5,
+              "chunk_precision@5": 0.2,
+              "chunk_ndcg@5": 0.6131471927654584,
+              "chunk_recall@10": 1.0,
+              "chunk_precision@10": 0.2,
+              "chunk_ndcg@10": 0.8175295903539445,
+              "evidence_recall": 0.5,
+              "joint_evidence_recall": 0
+            }
+          }
+        ],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: определить класс «Святого Тетрарха» (источник 1: линейный крейсер класса «Марс») и найти экипаж этого класса (источник 2: «Экипаж | 107 000 человек»). Ни один источник по отдельности не даёт ответа, шаги действительно связаны, поэтому needs_multiple_sources=true. Обе цитаты точно совпадают с фрагментами и подтверждают эталон. Ответ однозначен в заявленных границах, датасет MultiHopQA подходит."
+        }
+      }
+    ]
+  },
+  "groq_limits_observed": [
+    "tokens per minute",
+    "tokens per day"
+  ],
+  "trial_retry_after_seconds": [
+    83,
+    1482
+  ]
+}
