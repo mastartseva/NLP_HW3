@@ -1,5 +1,6 @@
 import hashlib
 import json
+import logging
 import sqlite3
 from collections import defaultdict
 from pathlib import Path
@@ -9,7 +10,7 @@ import numpy as np
 from .assistants import OPTIONAL, REGISTRY, Assistant
 from .core import ROOT, Response, canonical, file_hash, fingerprint, read_jsonl, write_json
 from .datasets import Example, KINDS
-from .llm import InvalidLLMOutput, LLMError, Usage
+from .llm import InvalidLLMOutput, LLMError, RetryLater, Usage
 from .metrics import Judgment, judge, ratio, score
 
 SUMMARY_FIELDS = {
@@ -72,6 +73,7 @@ def manifest(cfg, examples, split, corpus_sha, indexes, llm, assistants, judge_m
 
 async def evaluate(llm, cfg, retrieval, store, metadata, examples):
     run_id = metadata["id"]
+    blocked = set()
     for dataset in KINDS:
         for example in (item for item in examples if item.dataset == dataset):
             for name in metadata["assistant_ids"]:
@@ -81,38 +83,52 @@ async def evaluate(llm, cfg, retrieval, store, metadata, examples):
                 row.update(assistant_id=name, dataset=dataset, example=example.id,
                            question=example.question, gold_answer=example.gold_answer, status="partial")
                 stage = "answer"
+                spec = (REGISTRY | OPTIONAL)[name]
+                alias = spec.model
                 try:
                     if "response" in row:
                         response = Response.model_validate(row["response"])
                     else:
+                        if alias in blocked:
+                            continue
                         response = await Assistant(name, llm, retrieval, cfg.retrieval).answer(example.question)
                         row["response"] = response.model_dump(mode="json")
                         store.save(run_id, name, example.id, row)
                     stage = "judge"
                     verdict = Judgment.model_validate(row["judge"]) if "judge" in row else None
                     if metadata["judge"] != "none" and verdict is None:
+                        alias = cfg.benchmark.judge
+                        if alias in blocked:
+                            continue
                         usage = Usage()
-                        verdict = await judge(llm, cfg.benchmark.judge, example, response, usage)
+                        verdict = await judge(llm, alias, example, response, usage)
                         row.update(judge=verdict.model_dump(mode="json"), judge_usage=vars(usage))
                         store.save(run_id, name, example.id, row)
                     stage = "alternate_judge"
                     seed = hashlib.sha256(f"{cfg.benchmark.seed}/{example.id}".encode()).digest()
                     calibration = int.from_bytes(seed[:8], "big") / 2**64 < metadata["calibration_fraction"]
-                    spec = (REGISTRY | OPTIONAL)[name]
                     if calibration and verdict and "alternate_judge" not in row:
+                        alias = cfg.benchmark.alternate_judge
+                        if alias in blocked:
+                            continue
                         primary = llm.aliases[cfg.benchmark.judge]
                         alternate = llm.aliases[cfg.benchmark.alternate_judge]
                         if (primary.endpoint, primary.model) == (alternate.endpoint, alternate.model):
                             raise ValueError("Калибровочный судья совпадает с основным")
                         usage = Usage()
-                        second = await judge(llm, cfg.benchmark.alternate_judge, example, response, usage)
+                        second = await judge(llm, alias, example, response, usage)
                         row.update(alternate_judge=second.model_dump(mode="json"), alternate_usage=vars(usage))
                     row.update(status="complete", metrics=score(example, response, verdict, spec.search is not None))
                     row.pop("error", None)
                 except LLMError as exc:
                     row["error"] = {"stage": stage, "message": str(exc)}
+                    if isinstance(exc, RetryLater):
+                        if exc.retry_after is not None:
+                            row["error"]["retry_after_seconds"] = exc.retry_after
+                        blocked.add(alias)
+                        logging.warning("%s; %s пока пропущен, остальные маршруты продолжают работу", exc, alias)
                     store.save(run_id, name, example.id, row)
-                    if not isinstance(exc, InvalidLLMOutput):
+                    if not isinstance(exc, (InvalidLLMOutput, RetryLater)):
                         raise
                     continue
                 store.save(run_id, name, example.id, row)
@@ -131,6 +147,8 @@ def report(rows, metadata, out: Path):
     expected = metadata.get("example_counts", {})
     for name in metadata["assistant_ids"]:
         for dataset in KINDS:
+            if expected and dataset not in expected:
+                continue
             entries = groups[name, dataset]
             completed = [r for r in entries if r["status"] == "complete"]
             responses = [r["response"] for r in entries if "response" in r]
@@ -142,7 +160,7 @@ def report(rows, metadata, out: Path):
             counts = {key: len(values) for key, values in metrics.items()}
             averages = {key: float(np.mean(values)) for key, values in metrics.items()
                         if not key.startswith("abstention_")}
-            if dataset == "hallucinationqa":
+            if dataset == "hallucinationqa" and completed:
                 tp, fp, fn = (sum(metrics[key]) for key in ("abstention_tp", "abstention_fp", "abstention_fn"))
                 precision = ratio(tp, tp + fp)
                 recall = ratio(tp, tp + fn)

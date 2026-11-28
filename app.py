@@ -21,7 +21,7 @@ if stats_file.exists():
         if value is not None:
             column.metric(label, f"{value:,}".replace(",", "\u202f"))
 
-qa, results, debug = st.tabs(["QA Assistant", "Benchmark Results", "Debug"])
+qa, compare, results, debug = st.tabs(["QA Assistant", "Compare", "Benchmark Results", "Debug"])
 
 
 @st.cache_resource(show_spinner=False)
@@ -78,8 +78,45 @@ with qa:
         else:
             st.caption("Здесь появятся цитаты ответа.")
 
+with compare:
+    with st.form("compare", border=False):
+        names = st.multiselect("Ассистенты для сравнения", list(REGISTRY), default=["naive", "multihop"],
+                               max_selections=3, format_func=lambda name: REGISTRY[name].name)
+        comparison_question = st.text_area("Общий вопрос", max_chars=600)
+        compare_submitted = st.form_submit_button("Сравнить", type="primary")
+    if compare_submitted:
+        st.session_state.pop("comparison", None)
+        if len(names) < 2 or not comparison_question.strip():
+            st.info("Выберите хотя бы двух ассистентов и введите вопрос.")
+        else:
+            compared = {}
+            with st.spinner("Получаю ответы…"):
+                for name in names:
+                    try:
+                        compared[name] = asyncio.run(run_answer(name, comparison_question))
+                    except (LLMError, OSError, ValueError, RuntimeError) as error:
+                        compared[name] = str(error)
+            st.session_state.comparison = compared
+    compared = st.session_state.get("comparison", {})
+    if compared:
+        for column, (name, result) in zip(st.columns(len(compared)), compared.items(), strict=True):
+            with column:
+                st.subheader(REGISTRY[name].name)
+                if isinstance(result, str):
+                    st.error(result)
+                    continue
+                st.caption(result.question)
+                st.write(result.answer)
+                st.caption(f"{result.latency:.2f} с · {result.calls} API-вызовов · "
+                           f"{result.cache_hits} из кеша")
+                if result.sources:
+                    st.caption("Источники")
+                    for source in result.sources:
+                        st.text(source.title)
+
 with results:
-    paths = sorted((DATA / "results").glob("*/summary.json"))
+    reports_dir = DATA / "results"
+    paths = sorted(reports_dir.rglob("summary.json"))
     search = DATA / "results/retrieval-only.json"
     if not search.exists():
         search = ROOT / "results/retrieval-dev-local.json"
@@ -99,7 +136,7 @@ with results:
     if not paths:
         st.info("Сохранённых прогонов ассистентов пока нет.")
     else:
-        pick = st.selectbox("Прогон", paths, format_func=lambda path: path.parent.name)
+        pick = st.selectbox("Прогон", paths, format_func=lambda path: str(path.parent.relative_to(reports_dir)))
         entries = json.loads(pick.read_text())
         datasets = sorted({row["dataset"] for row in entries})
         subset = st.multiselect("Датасеты", datasets, default=datasets)
@@ -109,9 +146,13 @@ with results:
             st.dataframe(frame, use_container_width=True, hide_index=True)
             from warhammer.experiment import SUMMARY_FIELDS
             selected_dataset = st.selectbox("Метрика по датасету", subset)
-            metric = SUMMARY_FIELDS[selected_dataset]
-            if metric in frame:
-                chart = frame.loc[frame.dataset == selected_dataset, ["assistant", metric]].dropna()
+            dataset_rows = frame.loc[frame.dataset == selected_dataset]
+            metrics = [SUMMARY_FIELDS[selected_dataset], "em", "joint_evidence_recall", "abstention_f1"]
+            available = list(dict.fromkeys(metric for metric in metrics
+                                          if metric in dataset_rows and dataset_rows[metric].notna().any()))
+            if available:
+                metric = st.selectbox("Показатель", available)
+                chart = dataset_rows[["assistant", metric]].dropna()
                 if len(chart):
                     st.bar_chart(chart.set_index("assistant"))
             error_file = pick.with_name("errors.json")

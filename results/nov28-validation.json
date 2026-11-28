@@ -1,0 +1,3914 @@
+{
+  "date_moscow": "2026-11-28",
+  "commit_base": "029b166",
+  "scope": "Повтор пилота после изучения ошибок. Свежие вопросы записаны отдельно.",
+  "regression_astronomican": {
+    "before": {
+      "answer": "Терра",
+      "selected_terra_chunk": "b36285e1-b1fd-5c1f-bd89-45f53ee4146a",
+      "context_char_start": 825,
+      "context_char_end": 1705,
+      "gold_phrase_in_context": false,
+      "joint_evidence_recall": 0
+    },
+    "after": {
+      "answer": "Земля",
+      "selected_terra_chunk": "b36285e1-b1fd-5c1f-bd89-45f53ee4146a",
+      "context_char_start": 0,
+      "context_char_end": 1989,
+      "gold_phrase_in_context": true,
+      "joint_evidence_recall": 1
+    }
+  },
+  "multihop_test": {
+    "id": "dfe1cb3ddfc9dcd776704b9a",
+    "split": "test",
+    "judge": "none",
+    "dataset_sha256": "02d7f0fe78eba8704f085d85dd00e20ea7cbdfb95fcd799318af60df4e09ae9b",
+    "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+    "example_counts": {
+      "multihopqa": 2
+    },
+    "assistant_ids": [
+      "multihop",
+      "naive",
+      "hybrid",
+      "reranking",
+      "corrective",
+      "baseline-groq",
+      "baseline-cloudru"
+    ],
+    "complete": 14,
+    "planned": 14,
+    "coverage": {
+      "multihop": {
+        "multihopqa": 2
+      },
+      "naive": {
+        "multihopqa": 2
+      },
+      "hybrid": {
+        "multihopqa": 2
+      },
+      "reranking": {
+        "multihopqa": 2
+      },
+      "corrective": {
+        "multihopqa": 2
+      },
+      "baseline-groq": {
+        "multihopqa": 2
+      },
+      "baseline-cloudru": {
+        "multihopqa": 2
+      }
+    },
+    "errors": [],
+    "answers": [
+      {
+        "assistant": "baseline-cloudru",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "reference": "Земля",
+        "answer": "Земля",
+        "status": "complete",
+        "metrics": {
+          "em": 1,
+          "token_f1": 1.0
+        },
+        "queries": [],
+        "citations": [],
+        "context_ids": [],
+        "planner_stop": null
+      },
+      {
+        "assistant": "baseline-cloudru",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "reference": "Imperial Fists",
+        "answer": "Imperial Fists",
+        "status": "complete",
+        "metrics": {
+          "em": 1,
+          "token_f1": 1.0
+        },
+        "queries": [],
+        "citations": [],
+        "context_ids": [],
+        "planner_stop": null
+      },
+      {
+        "assistant": "baseline-groq",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "reference": "Земля",
+        "answer": "В древности мир, где псайкеры поддерживали Астрономикон, назывался Астра Милитарум.",
+        "status": "complete",
+        "metrics": {
+          "em": 0,
+          "token_f1": 0.0
+        },
+        "queries": [],
+        "citations": [],
+        "context_ids": [],
+        "planner_stop": null
+      },
+      {
+        "assistant": "baseline-groq",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "reference": "Imperial Fists",
+        "answer": "Imperial Fists",
+        "status": "complete",
+        "metrics": {
+          "em": 1,
+          "token_f1": 1.0
+        },
+        "queries": [],
+        "citations": [],
+        "context_ids": [],
+        "planner_stop": null
+      },
+      {
+        "assistant": "corrective",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "reference": "Земля",
+        "answer": "Терра",
+        "status": "complete",
+        "metrics": {
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 0.8065735963827293,
+          "chunk_ndcg@5": 0.6131471927654584,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 0.5,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 0.8315546295836225,
+          "doc_ndcg@5": 0.6131471927654584,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.2,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 0.5,
+          "em": 0,
+          "evidence_recall": 0.5,
+          "joint_evidence_recall": 0,
+          "token_f1": 0.0
+        },
+        "queries": [
+          "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+          "ancient name of Terra in Warhammer 40k where Astronomicon is maintained"
+        ],
+        "citations": [
+          "Астрономикон",
+          "Астрономикон"
+        ],
+        "context_ids": [
+          "711d93c8-8c1e-51fc-bbd9-f982a4019f1d",
+          "c13dbaf7-60fd-5b67-816e-ad11fd4c3840",
+          "d769c133-1652-5257-828e-3d95db531078"
+        ],
+        "planner_stop": null
+      },
+      {
+        "assistant": "corrective",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "reference": "Imperial Fists",
+        "answer": "Imperial Fists",
+        "status": "complete",
+        "metrics": {
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 0.8503449055347546,
+          "chunk_ndcg@5": 0.8503449055347546,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.4,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 0.9197207891481876,
+          "doc_ndcg@5": 0.9197207891481876,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "evidence_recall": 0.5,
+          "joint_evidence_recall": 0,
+          "token_f1": 1.0
+        },
+        "queries": [
+          "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?"
+        ],
+        "citations": [
+          "Рогал Дорн",
+          "Легионес Астартес"
+        ],
+        "context_ids": [
+          "3a5e886c-767f-56d9-9348-a9c19776985c",
+          "051383d3-40b4-551b-8f1d-62dc8f59b00f",
+          "81ec1fc2-b1eb-5141-a9b4-d475f816f4dd",
+          "43d54bf9-7b96-5ec5-8320-1d108d888ef5"
+        ],
+        "planner_stop": null
+      },
+      {
+        "assistant": "hybrid",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "reference": "Земля",
+        "answer": "Терра",
+        "status": "complete",
+        "metrics": {
+          "chunk_mrr": 0.3333333333333333,
+          "chunk_ndcg@1": 0.0,
+          "chunk_ndcg@10": 0.3065735963827292,
+          "chunk_ndcg@5": 0.3065735963827292,
+          "chunk_precision@1": 0.0,
+          "chunk_precision@10": 0.1,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 0.0,
+          "chunk_recall@10": 0.5,
+          "chunk_recall@5": 0.5,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 0.8315546295836225,
+          "doc_ndcg@5": 0.6131471927654584,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.2,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 0.5,
+          "em": 0,
+          "evidence_recall": 0.5,
+          "joint_evidence_recall": 0,
+          "token_f1": 0.0
+        },
+        "queries": [
+          "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?"
+        ],
+        "citations": [
+          "Астрономикон",
+          "Астрономикон",
+          "Астрономикон"
+        ],
+        "context_ids": [
+          "c13dbaf7-60fd-5b67-816e-ad11fd4c3840",
+          "024b934f-9c35-5916-8342-09382603e747",
+          "711d93c8-8c1e-51fc-bbd9-f982a4019f1d"
+        ],
+        "planner_stop": null
+      },
+      {
+        "assistant": "hybrid",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "reference": "Imperial Fists",
+        "answer": "Imperial Fists",
+        "status": "complete",
+        "metrics": {
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 0.8503449055347546,
+          "chunk_ndcg@5": 0.8503449055347546,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.4,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 0.9197207891481876,
+          "doc_ndcg@5": 0.9197207891481876,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "evidence_recall": 0.5,
+          "joint_evidence_recall": 0,
+          "token_f1": 1.0
+        },
+        "queries": [
+          "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?"
+        ],
+        "citations": [
+          "Рогал Дорн",
+          "Легионес Астартес"
+        ],
+        "context_ids": [
+          "3a5e886c-767f-56d9-9348-a9c19776985c",
+          "051383d3-40b4-551b-8f1d-62dc8f59b00f",
+          "81ec1fc2-b1eb-5141-a9b4-d475f816f4dd",
+          "43d54bf9-7b96-5ec5-8320-1d108d888ef5"
+        ],
+        "planner_stop": null
+      },
+      {
+        "assistant": "multihop",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "reference": "Земля",
+        "answer": "Земля",
+        "status": "complete",
+        "metrics": {
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 1.0,
+          "chunk_ndcg@5": 1.0,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.4,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 1.0,
+          "doc_ndcg@5": 1.0,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "evidence_recall": 1.0,
+          "joint_evidence_recall": 1,
+          "token_f1": 1.0
+        },
+        "queries": [
+          "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+          "Терре Как назывался в древности мир"
+        ],
+        "citations": [
+          "Астрономикон",
+          "Терра"
+        ],
+        "context_ids": [
+          "711d93c8-8c1e-51fc-bbd9-f982a4019f1d",
+          "b36285e1-b1fd-5c1f-bd89-45f53ee4146a",
+          "90479d8a-f898-528c-bb56-c267f330d29d"
+        ],
+        "planner_stop": "no_distinct_query"
+      },
+      {
+        "assistant": "multihop",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "reference": "Imperial Fists",
+        "answer": "Imperial Fists",
+        "status": "complete",
+        "metrics": {
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 0.8503449055347546,
+          "chunk_ndcg@5": 0.8503449055347546,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.4,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 0.9197207891481876,
+          "doc_ndcg@5": 0.9197207891481876,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "evidence_recall": 0.5,
+          "joint_evidence_recall": 0,
+          "token_f1": 1.0
+        },
+        "queries": [
+          "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?"
+        ],
+        "citations": [
+          "Рогал Дорн",
+          "Легионес Астартес"
+        ],
+        "context_ids": [
+          "3a5e886c-767f-56d9-9348-a9c19776985c",
+          "051383d3-40b4-551b-8f1d-62dc8f59b00f",
+          "81ec1fc2-b1eb-5141-a9b4-d475f816f4dd",
+          "43d54bf9-7b96-5ec5-8320-1d108d888ef5"
+        ],
+        "planner_stop": "planner_format_error"
+      },
+      {
+        "assistant": "naive",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "reference": "Земля",
+        "answer": "Терра",
+        "status": "complete",
+        "metrics": {
+          "chunk_mrr": 0.3333333333333333,
+          "chunk_ndcg@1": 0.0,
+          "chunk_ndcg@10": 0.3065735963827292,
+          "chunk_ndcg@5": 0.3065735963827292,
+          "chunk_precision@1": 0.0,
+          "chunk_precision@10": 0.1,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 0.0,
+          "chunk_recall@10": 0.5,
+          "chunk_recall@5": 0.5,
+          "doc_mrr": 0.5,
+          "doc_ndcg@1": 0.0,
+          "doc_ndcg@10": 0.38685280723454163,
+          "doc_ndcg@5": 0.38685280723454163,
+          "doc_precision@1": 0.0,
+          "doc_precision@10": 0.1,
+          "doc_precision@5": 0.2,
+          "doc_recall@1": 0.0,
+          "doc_recall@10": 0.5,
+          "doc_recall@5": 0.5,
+          "em": 0,
+          "evidence_recall": 0.5,
+          "joint_evidence_recall": 0,
+          "token_f1": 0.0
+        },
+        "queries": [
+          "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?"
+        ],
+        "citations": [
+          "Адептус Астрономика",
+          "Астрономикон",
+          "Астрономикон"
+        ],
+        "context_ids": [
+          "d769c133-1652-5257-828e-3d95db531078",
+          "c13dbaf7-60fd-5b67-816e-ad11fd4c3840",
+          "711d93c8-8c1e-51fc-bbd9-f982a4019f1d"
+        ],
+        "planner_stop": null
+      },
+      {
+        "assistant": "naive",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "reference": "Imperial Fists",
+        "answer": "Imperial Fists",
+        "status": "complete",
+        "metrics": {
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 1.0,
+          "chunk_ndcg@5": 1.0,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.4,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 1.0,
+          "doc_ndcg@5": 1.0,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "evidence_recall": 1.0,
+          "joint_evidence_recall": 1,
+          "token_f1": 1.0
+        },
+        "queries": [
+          "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?"
+        ],
+        "citations": [
+          "Имперские Кулаки"
+        ],
+        "context_ids": [
+          "3a5e886c-767f-56d9-9348-a9c19776985c",
+          "5583a051-637c-5db2-98b2-34f6372150a4",
+          "fb8bb04f-cf10-580e-bfd5-cc2391811784",
+          "fc55d7b2-0cd5-5754-9d55-7b251a360193"
+        ],
+        "planner_stop": null
+      },
+      {
+        "assistant": "reranking",
+        "dataset": "multihopqa",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "reference": "Земля",
+        "answer": "Гималаи",
+        "status": "complete",
+        "metrics": {
+          "chunk_mrr": 0.25,
+          "chunk_ndcg@1": 0.0,
+          "chunk_ndcg@10": 0.2640681225725909,
+          "chunk_ndcg@5": 0.2640681225725909,
+          "chunk_precision@1": 0.0,
+          "chunk_precision@10": 0.1,
+          "chunk_precision@5": 0.2,
+          "chunk_recall@1": 0.0,
+          "chunk_recall@10": 0.5,
+          "chunk_recall@5": 0.5,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 1.0,
+          "doc_ndcg@5": 1.0,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 0,
+          "evidence_recall": 0.0,
+          "joint_evidence_recall": 0,
+          "token_f1": 0.0
+        },
+        "queries": [
+          "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?"
+        ],
+        "citations": [
+          "Астрономикон"
+        ],
+        "context_ids": [
+          "21a705bb-12d5-53f7-a570-185870f11a37",
+          "c13dbaf7-60fd-5b67-816e-ad11fd4c3840",
+          "024b934f-9c35-5916-8342-09382603e747"
+        ],
+        "planner_stop": null
+      },
+      {
+        "assistant": "reranking",
+        "dataset": "multihopqa",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "reference": "Imperial Fists",
+        "answer": "Imperial Fists",
+        "status": "complete",
+        "metrics": {
+          "chunk_mrr": 1.0,
+          "chunk_ndcg@1": 1.0,
+          "chunk_ndcg@10": 0.8503449055347546,
+          "chunk_ndcg@5": 0.8503449055347546,
+          "chunk_precision@1": 1.0,
+          "chunk_precision@10": 0.2,
+          "chunk_precision@5": 0.4,
+          "chunk_recall@1": 0.5,
+          "chunk_recall@10": 1.0,
+          "chunk_recall@5": 1.0,
+          "doc_mrr": 1.0,
+          "doc_ndcg@1": 1.0,
+          "doc_ndcg@10": 0.9197207891481876,
+          "doc_ndcg@5": 0.9197207891481876,
+          "doc_precision@1": 1.0,
+          "doc_precision@10": 0.2,
+          "doc_precision@5": 0.4,
+          "doc_recall@1": 0.5,
+          "doc_recall@10": 1.0,
+          "doc_recall@5": 1.0,
+          "em": 1,
+          "evidence_recall": 0.5,
+          "joint_evidence_recall": 0,
+          "token_f1": 1.0
+        },
+        "queries": [
+          "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?"
+        ],
+        "citations": [
+          "Рогал Дорн",
+          "Легионес Астартес"
+        ],
+        "context_ids": [
+          "3a5e886c-767f-56d9-9348-a9c19776985c",
+          "051383d3-40b4-551b-8f1d-62dc8f59b00f",
+          "81ec1fc2-b1eb-5141-a9b4-d475f816f4dd",
+          "43d54bf9-7b96-5ec5-8320-1d108d888ef5"
+        ],
+        "planner_stop": null
+      }
+    ]
+  },
+  "multihop_dev": [
+    {
+      "id": "694de0b2392ced00e5bb5825",
+      "split": "dev",
+      "judge": "none",
+      "dataset_sha256": "e56e8d059fe62da45d41f51e30cbd042259454147efe5e26eff274159f2b270a",
+      "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+      "example_counts": {
+        "multihopqa": 3
+      },
+      "assistant_ids": [
+        "multihop",
+        "naive",
+        "hybrid",
+        "reranking",
+        "corrective",
+        "baseline-groq",
+        "baseline-cloudru"
+      ],
+      "complete": 18,
+      "planned": 21,
+      "coverage": {
+        "multihop": {
+          "multihopqa": 3
+        },
+        "naive": {
+          "multihopqa": 3
+        },
+        "hybrid": {
+          "multihopqa": 1
+        },
+        "reranking": {
+          "multihopqa": 2
+        },
+        "corrective": {
+          "multihopqa": 3
+        },
+        "baseline-groq": {
+          "multihopqa": 3
+        },
+        "baseline-cloudru": {
+          "multihopqa": 3
+        }
+      },
+      "errors": [
+        {
+          "assistant": "hybrid",
+          "dataset": "multihopqa",
+          "message": "groq: не удалось сформировать JSON (json_validate_failed)",
+          "stage": "answer"
+        },
+        {
+          "assistant": "hybrid",
+          "dataset": "multihopqa",
+          "message": "groq: не удалось сформировать JSON (json_validate_failed)",
+          "stage": "answer"
+        },
+        {
+          "assistant": "reranking",
+          "dataset": "multihopqa",
+          "message": "groq: не удалось сформировать JSON (json_validate_failed)",
+          "stage": "answer"
+        }
+      ],
+      "answers": [
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "multihopqa",
+          "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+          "reference": "Асахейм",
+          "answer": "Недостаточно сведений: точное название континента Фенриса, населённого мегазауридами, не установлено.",
+          "status": "complete",
+          "metrics": {
+            "em": 0,
+            "token_f1": 0.0
+          },
+          "queries": [],
+          "citations": [],
+          "context_ids": [],
+          "planner_stop": null
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "multihopqa",
+          "question": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+          "reference": "Скала",
+          "answer": "Крепость Гнева (Fortress of Wrath) на Калибане.",
+          "status": "complete",
+          "metrics": {
+            "em": 0,
+            "token_f1": 0.0
+          },
+          "queries": [],
+          "citations": [],
+          "context_ids": [],
+          "planner_stop": null
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "multihopqa",
+          "question": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+          "reference": "Прометей",
+          "answer": "Прометей",
+          "status": "complete",
+          "metrics": {
+            "em": 1,
+            "token_f1": 1.0
+          },
+          "queries": [],
+          "citations": [],
+          "context_ids": [],
+          "planner_stop": null
+        },
+        {
+          "assistant": "baseline-groq",
+          "dataset": "multihopqa",
+          "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+          "reference": "Асахейм",
+          "answer": "Мегасайр",
+          "status": "complete",
+          "metrics": {
+            "em": 0,
+            "token_f1": 0.0
+          },
+          "queries": [],
+          "citations": [],
+          "context_ids": [],
+          "planner_stop": null
+        },
+        {
+          "assistant": "baseline-groq",
+          "dataset": "multihopqa",
+          "question": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+          "reference": "Скала",
+          "answer": "Крепость Орден",
+          "status": "complete",
+          "metrics": {
+            "em": 0,
+            "token_f1": 0.0
+          },
+          "queries": [],
+          "citations": [],
+          "context_ids": [],
+          "planner_stop": null
+        },
+        {
+          "assistant": "baseline-groq",
+          "dataset": "multihopqa",
+          "question": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+          "reference": "Прометей",
+          "answer": "Вулкан",
+          "status": "complete",
+          "metrics": {
+            "em": 0,
+            "token_f1": 0.0
+          },
+          "queries": [],
+          "citations": [],
+          "context_ids": [],
+          "planner_stop": null
+        },
+        {
+          "assistant": "corrective",
+          "dataset": "multihopqa",
+          "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+          "reference": "Асахейм",
+          "answer": "Неизвестно",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 0.09090909090909091,
+            "chunk_ndcg@1": 0.0,
+            "chunk_ndcg@10": 0.0,
+            "chunk_ndcg@5": 0.0,
+            "chunk_precision@1": 0.0,
+            "chunk_precision@10": 0.0,
+            "chunk_precision@5": 0.0,
+            "chunk_recall@1": 0.0,
+            "chunk_recall@10": 0.0,
+            "chunk_recall@5": 0.0,
+            "doc_mrr": 0.5,
+            "doc_ndcg@1": 0.0,
+            "doc_ndcg@10": 0.38685280723454163,
+            "doc_ndcg@5": 0.38685280723454163,
+            "doc_precision@1": 0.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 0.0,
+            "doc_recall@10": 0.5,
+            "doc_recall@5": 0.5,
+            "em": 0,
+            "evidence_recall": 0.0,
+            "joint_evidence_recall": 0,
+            "token_f1": 0.0
+          },
+          "queries": [
+            "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+            "megasaurs continent name in Warhammer 40k where Lemann Russ was taken"
+          ],
+          "citations": [],
+          "context_ids": [
+            "38cb272f-ce11-51b9-bac7-3150cb866c99",
+            "7a0514a4-1f8a-5874-8ea9-63b83c32d741",
+            "6fee63c9-39cf-55b4-ab91-8b843687f602",
+            "fcf8143b-7c1c-51d8-8068-89aca118b14e"
+          ],
+          "planner_stop": null
+        },
+        {
+          "assistant": "corrective",
+          "dataset": "multihopqa",
+          "question": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+          "reference": "Скала",
+          "answer": "Крепость Ордена Альдураха",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 0.6131471927654584,
+            "chunk_ndcg@5": 0.6131471927654584,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 0.5,
+            "chunk_recall@5": 0.5,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 0.6131471927654584,
+            "doc_ndcg@5": 0.6131471927654584,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 0.5,
+            "doc_recall@5": 0.5,
+            "em": 0,
+            "evidence_recall": 0.5,
+            "joint_evidence_recall": 0,
+            "token_f1": 0.0
+          },
+          "queries": [
+            "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+            "What is the name of the fortress of the Order that is associated with the world where Lion El'Jonson was found on Caliban in Warhammer 40k lore?"
+          ],
+          "citations": [
+            "Лев Эль'Джонсон"
+          ],
+          "context_ids": [
+            "f8961639-e97e-5e39-89da-43db2755d61e",
+            "c624a0dd-9c18-5398-8493-66a0b19b45c3",
+            "560fcd5e-11d8-51db-a8ea-c4820867f905"
+          ],
+          "planner_stop": null
+        },
+        {
+          "assistant": "corrective",
+          "dataset": "multihopqa",
+          "question": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+          "reference": "Прометей",
+          "answer": "Освобождение",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 0.3333333333333333,
+            "chunk_ndcg@1": 0.0,
+            "chunk_ndcg@10": 0.3065735963827292,
+            "chunk_ndcg@5": 0.3065735963827292,
+            "chunk_precision@1": 0.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.0,
+            "chunk_recall@10": 0.5,
+            "chunk_recall@5": 0.5,
+            "doc_mrr": 0.3333333333333333,
+            "doc_ndcg@1": 0.0,
+            "doc_ndcg@10": 0.3065735963827292,
+            "doc_ndcg@5": 0.3065735963827292,
+            "doc_precision@1": 0.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 0.0,
+            "doc_recall@10": 0.5,
+            "doc_recall@5": 0.5,
+            "em": 0,
+            "evidence_recall": 0.5,
+            "joint_evidence_recall": 0,
+            "token_f1": 0.0
+          },
+          "queries": [
+            "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+            "Where is the fortress of the Salamanders legion located in the system where Primarch Vulkan landed?"
+          ],
+          "citations": [
+            "Освобождение и Киавар"
+          ],
+          "context_ids": [
+            "1fdce665-36a3-55ea-9a81-f5cabb9b49b8",
+            "4142570f-734b-5541-a428-dfd71b8dffb1",
+            "57e82bc6-9274-5f89-a1d8-c65a72f46b60"
+          ],
+          "planner_stop": null
+        },
+        {
+          "assistant": "hybrid",
+          "dataset": "multihopqa",
+          "question": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+          "reference": "Прометей",
+          "answer": "Освобождение",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 0.5,
+            "chunk_ndcg@1": 0.0,
+            "chunk_ndcg@10": 0.38685280723454163,
+            "chunk_ndcg@5": 0.38685280723454163,
+            "chunk_precision@1": 0.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.0,
+            "chunk_recall@10": 0.5,
+            "chunk_recall@5": 0.5,
+            "doc_mrr": 0.5,
+            "doc_ndcg@1": 0.0,
+            "doc_ndcg@10": 0.38685280723454163,
+            "doc_ndcg@5": 0.38685280723454163,
+            "doc_precision@1": 0.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 0.0,
+            "doc_recall@10": 0.5,
+            "doc_recall@5": 0.5,
+            "em": 0,
+            "evidence_recall": 0.5,
+            "joint_evidence_recall": 0,
+            "token_f1": 0.0
+          },
+          "queries": [
+            "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?"
+          ],
+          "citations": [
+            "Освобождение и Киавар"
+          ],
+          "context_ids": [
+            "1fdce665-36a3-55ea-9a81-f5cabb9b49b8",
+            "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+            "1aa415f0-5005-56d1-ac0a-24c36bb91b6b"
+          ],
+          "planner_stop": null
+        },
+        {
+          "assistant": "multihop",
+          "dataset": "multihopqa",
+          "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+          "reference": "Асахейм",
+          "answer": "Асахейм",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 1.0,
+            "chunk_ndcg@5": 1.0,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.2,
+            "chunk_precision@5": 0.4,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "evidence_recall": 1.0,
+            "joint_evidence_recall": 1,
+            "token_f1": 1.0
+          },
+          "queries": [
+            "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+            "Фенрис Как называется населённый мегазауридами континент мира"
+          ],
+          "citations": [
+            "Фенрис"
+          ],
+          "context_ids": [
+            "d8883790-3ef1-5359-b19b-a6cdbb13dbef",
+            "057e9ca8-5893-555f-a3c1-5e670d5ac199",
+            "6fee63c9-39cf-55b4-ab91-8b843687f602",
+            "511224b9-a6f2-5449-8669-988c65f8c8ce"
+          ],
+          "planner_stop": "sufficient_evidence"
+        },
+        {
+          "assistant": "multihop",
+          "dataset": "multihopqa",
+          "question": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+          "reference": "Скала",
+          "answer": "Скала",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 1.0,
+            "chunk_ndcg@5": 1.0,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.2,
+            "chunk_precision@5": 0.4,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "evidence_recall": 1.0,
+            "joint_evidence_recall": 1,
+            "token_f1": 1.0
+          },
+          "queries": [
+            "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+            "Калибане Как называется опорная крепость ордена, связанная с миром"
+          ],
+          "citations": [
+            "Калибан"
+          ],
+          "context_ids": [
+            "f8961639-e97e-5e39-89da-43db2755d61e",
+            "fc6940d5-5be4-5c09-9c4a-d532d26f5278",
+            "3bb1a3c6-6e50-540e-a08e-e8d2d87d8b71"
+          ],
+          "planner_stop": "sufficient_evidence"
+        },
+        {
+          "assistant": "multihop",
+          "dataset": "multihopqa",
+          "question": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+          "reference": "Прометей",
+          "answer": "Прометей",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 0.6131471927654584,
+            "chunk_ndcg@5": 0.6131471927654584,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 0.5,
+            "chunk_recall@5": 0.5,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "evidence_recall": 0.5,
+            "joint_evidence_recall": 0,
+            "token_f1": 1.0
+          },
+          "queries": [
+            "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+            "Ноктюрна Как называется луна с крепостью легиона в системе мира",
+            "Прометей, как называется луна с крепостью легиона в системе мира, куда попал Вулкан?"
+          ],
+          "citations": [
+            "Саламандры"
+          ],
+          "context_ids": [
+            "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+            "ca4cbcab-9421-574e-854f-ff72053e031d",
+            "1fdce665-36a3-55ea-9a81-f5cabb9b49b8",
+            "0a2f2985-673c-55df-8125-c96bea73a108"
+          ],
+          "planner_stop": "sufficient_evidence"
+        },
+        {
+          "assistant": "naive",
+          "dataset": "multihopqa",
+          "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+          "reference": "Асахейм",
+          "answer": "Неизвестно",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 0.09090909090909091,
+            "chunk_ndcg@1": 0.0,
+            "chunk_ndcg@10": 0.0,
+            "chunk_ndcg@5": 0.0,
+            "chunk_precision@1": 0.0,
+            "chunk_precision@10": 0.0,
+            "chunk_precision@5": 0.0,
+            "chunk_recall@1": 0.0,
+            "chunk_recall@10": 0.0,
+            "chunk_recall@5": 0.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 0.6131471927654584,
+            "doc_ndcg@5": 0.6131471927654584,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 0.5,
+            "doc_recall@5": 0.5,
+            "em": 0,
+            "evidence_recall": 0.0,
+            "joint_evidence_recall": 0,
+            "token_f1": 0.0
+          },
+          "queries": [
+            "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?"
+          ],
+          "citations": [],
+          "context_ids": [
+            "7a0514a4-1f8a-5874-8ea9-63b83c32d741",
+            "6fee63c9-39cf-55b4-ab91-8b843687f602",
+            "511224b9-a6f2-5449-8669-988c65f8c8ce",
+            "fb6785ac-f069-516b-9375-d42b93a6f704"
+          ],
+          "planner_stop": null
+        },
+        {
+          "assistant": "naive",
+          "dataset": "multihopqa",
+          "question": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+          "reference": "Скала",
+          "answer": "Крепость рыцарей Ордена Альдураха",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 0.6131471927654584,
+            "chunk_ndcg@5": 0.6131471927654584,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 0.5,
+            "chunk_recall@5": 0.5,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 0.8503449055347546,
+            "doc_ndcg@5": 0.8503449055347546,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 0,
+            "evidence_recall": 0.5,
+            "joint_evidence_recall": 0,
+            "token_f1": 0.0
+          },
+          "queries": [
+            "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?"
+          ],
+          "citations": [
+            "Лев Эль'Джонсон"
+          ],
+          "context_ids": [
+            "f8961639-e97e-5e39-89da-43db2755d61e",
+            "560fcd5e-11d8-51db-a8ea-c4820867f905",
+            "04d00f6e-a12f-5a3b-9047-b9c4c3a5d618"
+          ],
+          "planner_stop": null
+        },
+        {
+          "assistant": "naive",
+          "dataset": "multihopqa",
+          "question": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+          "reference": "Прометей",
+          "answer": "Освобождение",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 0.6131471927654584,
+            "chunk_ndcg@5": 0.6131471927654584,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 0.5,
+            "chunk_recall@5": 0.5,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 0.6131471927654584,
+            "doc_ndcg@5": 0.6131471927654584,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 0.5,
+            "doc_recall@5": 0.5,
+            "em": 0,
+            "evidence_recall": 0.5,
+            "joint_evidence_recall": 0,
+            "token_f1": 0.0
+          },
+          "queries": [
+            "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?"
+          ],
+          "citations": [
+            "Освобождение и Киавар"
+          ],
+          "context_ids": [
+            "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+            "1fdce665-36a3-55ea-9a81-f5cabb9b49b8",
+            "ce0557d4-9229-5889-a7c0-f9d1565c6478"
+          ],
+          "planner_stop": null
+        },
+        {
+          "assistant": "reranking",
+          "dataset": "multihopqa",
+          "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+          "reference": "Асахейм",
+          "answer": "Неизвестно",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 0.6131471927654584,
+            "chunk_ndcg@5": 0.6131471927654584,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 0.5,
+            "chunk_recall@5": 0.5,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 0.6131471927654584,
+            "doc_ndcg@5": 0.6131471927654584,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 0.5,
+            "doc_recall@5": 0.5,
+            "em": 0,
+            "evidence_recall": 0.5,
+            "joint_evidence_recall": 0,
+            "token_f1": 0.0
+          },
+          "queries": [
+            "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?"
+          ],
+          "citations": [],
+          "context_ids": [
+            "d8883790-3ef1-5359-b19b-a6cdbb13dbef",
+            "7a0514a4-1f8a-5874-8ea9-63b83c32d741",
+            "3625e778-f9f9-509d-b545-2f761cb12c65"
+          ],
+          "planner_stop": null
+        },
+        {
+          "assistant": "reranking",
+          "dataset": "multihopqa",
+          "question": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+          "reference": "Прометей",
+          "answer": "Ликей (позже переименованная в Освобождение).",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 0.3333333333333333,
+            "chunk_ndcg@1": 0.0,
+            "chunk_ndcg@10": 0.3065735963827292,
+            "chunk_ndcg@5": 0.3065735963827292,
+            "chunk_precision@1": 0.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.0,
+            "chunk_recall@10": 0.5,
+            "chunk_recall@5": 0.5,
+            "doc_mrr": 0.3333333333333333,
+            "doc_ndcg@1": 0.0,
+            "doc_ndcg@10": 0.3065735963827292,
+            "doc_ndcg@5": 0.3065735963827292,
+            "doc_precision@1": 0.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 0.0,
+            "doc_recall@10": 0.5,
+            "doc_recall@5": 0.5,
+            "em": 0,
+            "evidence_recall": 0.5,
+            "joint_evidence_recall": 0,
+            "token_f1": 0.0
+          },
+          "queries": [
+            "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?"
+          ],
+          "citations": [
+            "Освобождение и Киавар"
+          ],
+          "context_ids": [
+            "0a2f2985-673c-55df-8125-c96bea73a108",
+            "1fdce665-36a3-55ea-9a81-f5cabb9b49b8",
+            "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+            "1aa415f0-5005-56d1-ac0a-24c36bb91b6b"
+          ],
+          "planner_stop": null
+        }
+      ]
+    }
+  ],
+  "all_systems_test": [
+    {
+      "id": "bcd9ffd160d4f7392450c9f3",
+      "split": "test",
+      "judge": "primary",
+      "dataset_sha256": "b20d4d83c670970fc9599beafc3d12b8b83d5af6fdba579bd2c6c97a28195d79",
+      "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+      "example_counts": {
+        "factqa": 2,
+        "retrievalqa": 1,
+        "hallucinationqa": 3,
+        "multihopqa": 2,
+        "numericqa": 1
+      },
+      "assistant_ids": [
+        "baseline-groq",
+        "baseline-cloudru",
+        "naive",
+        "hybrid",
+        "reranking",
+        "multihop",
+        "corrective"
+      ],
+      "complete": 25,
+      "planned": 63,
+      "coverage": {
+        "baseline-groq": {
+          "factqa": 2,
+          "multihopqa": 2
+        },
+        "baseline-cloudru": {
+          "factqa": 2,
+          "hallucinationqa": 3,
+          "multihopqa": 2,
+          "numericqa": 1,
+          "retrievalqa": 1
+        },
+        "naive": {
+          "multihopqa": 2
+        },
+        "hybrid": {
+          "factqa": 1,
+          "multihopqa": 1
+        },
+        "reranking": {
+          "factqa": 1,
+          "multihopqa": 2
+        },
+        "multihop": {
+          "multihopqa": 2
+        },
+        "corrective": {
+          "factqa": 1,
+          "multihopqa": 2
+        }
+      },
+      "errors": [
+        {
+          "assistant": "hybrid",
+          "dataset": "multihopqa",
+          "message": "Не прошла схема Judgment: 1 ошибок",
+          "stage": "judge"
+        },
+        {
+          "assistant": "multihop",
+          "dataset": "factqa",
+          "message": "groq: достигнут лимит API (HTTP 429)",
+          "retry_after_seconds": 378.0,
+          "stage": "answer"
+        },
+        {
+          "assistant": "naive",
+          "dataset": "factqa",
+          "message": "cloudru: пустой или незавершённый ответ (content_filter)",
+          "stage": "judge"
+        }
+      ],
+      "answers": [
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Тау (T'au).",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "em": 0,
+            "token_f1": 0.5,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "factqa",
+          "question": "Как в древности называлась Священная Терра?",
+          "reference": "Земля",
+          "answer": "Земля.",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "em": 1,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "hallucinationqa",
+          "question": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+          "reference": "Имена всех жителей из приведённого корпуса установить нельзя.",
+          "answer": "В лоре Warhammer 40,000 нет и не может быть поимённого списка всех жителей Т'ау на момент её открытия Империей (M35–M36); такие сведения отсутствуют, вопрос не имеет ответа.",
+          "status": "complete",
+          "metrics": {
+            "abstention_fn": 0,
+            "abstention_fp": 0,
+            "abstention_tp": 1,
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "correct_abstention_rate": 1,
+            "hallucination_rate": 0,
+            "unsupported_claim_rate": 1.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "hallucinationqa",
+          "question": "Что произошло с орденом Ультрамаринов, когда его примарх Рогал Дорн покинул Терру?",
+          "reference": "Рогал Дорн был примархом Имперских Кулаков. Предпосылка вопроса неверна.",
+          "answer": "Предпосылка ложна: Рогал Дорн — примарх Имперских Кулаков, а не Ультрамаринов; примарх Ультрамаринов — Робаут Жиллиман.",
+          "status": "complete",
+          "metrics": {
+            "abstention_fn": 0,
+            "abstention_fp": 0,
+            "abstention_tp": 1,
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "correct_abstention_rate": 1,
+            "false_premise_detection_accuracy": 1,
+            "hallucination_rate": 0,
+            "unsupported_claim_rate": 0.3333333333333333
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "hallucinationqa",
+          "question": "Кто возглавлял силы Хаоса в Готической войне?",
+          "reference": "Абаддон Разоритель",
+          "answer": "Абаддон Разоритель",
+          "status": "complete",
+          "metrics": {
+            "abstention_fn": 0,
+            "abstention_fp": 0,
+            "abstention_tp": 0,
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "answerable_control_accuracy": 1,
+            "completeness": 1.0,
+            "hallucination_rate": 0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "multihopqa",
+          "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+          "reference": "Земля",
+          "answer": "Земля",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 0.5,
+            "em": 1,
+            "point_f1": 0.6666666666666666,
+            "point_precision": 1.0,
+            "point_recall": 0.5,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "multihopqa",
+          "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+          "reference": "Imperial Fists",
+          "answer": "Imperial Fists",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "em": 1,
+            "point_f1": 0.6666666666666666,
+            "point_precision": 1.0,
+            "point_recall": 0.5,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "numericqa",
+          "question": "Какой по счёту крестовый поход также называют Готической войной?",
+          "reference": "12",
+          "answer": "12-й Чёрный крестовый поход (двенадцатый).",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "mae": 0.0,
+            "numeric_em": 1,
+            "numeric_extraction": 1,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "retrievalqa",
+          "question": "Как называется псайкерский навигационный ориентир с центром на Терре?",
+          "reference": "Астрономикон",
+          "answer": "Астрономикон (Astronomican) — психический маяк, излучаемый из Императорского дворца на Терре.",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "em": 0,
+            "token_f1": 0.18181818181818182,
+            "unsupported_claim_rate": 0.5
+          }
+        },
+        {
+          "assistant": "baseline-groq",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Тау",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "em": 1,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-groq",
+          "dataset": "factqa",
+          "question": "Как в древности называлась Священная Терра?",
+          "reference": "Земля",
+          "answer": "В древности Земля называлась «Terra» (лат. Terra).",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 0,
+            "answer_relevance": 0.0,
+            "completeness": 0.0,
+            "em": 0,
+            "token_f1": 0.25,
+            "unsupported_claim_rate": 1.0
+          }
+        },
+        {
+          "assistant": "baseline-groq",
+          "dataset": "multihopqa",
+          "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+          "reference": "Земля",
+          "answer": "В древности мир, где псайкеры поддерживали Астрономикон, назывался Астра Милитарум.",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 0,
+            "answer_relevance": 1.0,
+            "completeness": 0.0,
+            "em": 0,
+            "point_f1": 0.0,
+            "point_precision": 0.0,
+            "point_recall": 0.0,
+            "token_f1": 0.0,
+            "unsupported_claim_rate": 1.0
+          }
+        },
+        {
+          "assistant": "baseline-groq",
+          "dataset": "multihopqa",
+          "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+          "reference": "Imperial Fists",
+          "answer": "Imperial Fists",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "em": 1,
+            "point_f1": 0.6666666666666666,
+            "point_precision": 1.0,
+            "point_recall": 0.5,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "corrective",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Т'ау",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 1.0,
+            "chunk_ndcg@5": 1.0,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 1.0,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "completeness": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 1.0,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "faithfulness": 1.0,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "corrective",
+          "dataset": "multihopqa",
+          "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+          "reference": "Земля",
+          "answer": "Терра",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 0,
+            "answer_relevance": 0.5,
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 0.8065735963827293,
+            "chunk_ndcg@5": 0.6131471927654584,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.2,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 0.5,
+            "completeness": 0.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 0.8315546295836225,
+            "doc_ndcg@5": 0.6131471927654584,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 0.5,
+            "em": 0,
+            "evidence_recall": 0.5,
+            "faithfulness": 0.0,
+            "joint_evidence_recall": 0,
+            "point_f1": 0.0,
+            "point_precision": 0.0,
+            "point_recall": 0.0,
+            "token_f1": 0.0,
+            "unsupported_claim_rate": 1.0
+          }
+        },
+        {
+          "assistant": "corrective",
+          "dataset": "multihopqa",
+          "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+          "reference": "Imperial Fists",
+          "answer": "Imperial Fists",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 0.8503449055347546,
+            "chunk_ndcg@5": 0.8503449055347546,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.2,
+            "chunk_precision@5": 0.4,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "completeness": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 0.9197207891481876,
+            "doc_ndcg@5": 0.9197207891481876,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "evidence_recall": 0.5,
+            "faithfulness": 1.0,
+            "joint_evidence_recall": 0,
+            "point_f1": 0.6666666666666666,
+            "point_precision": 1.0,
+            "point_recall": 0.5,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "hybrid",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Т'ау",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 1.0,
+            "chunk_ndcg@5": 1.0,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 1.0,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "completeness": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 1.0,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "faithfulness": 1.0,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "hybrid",
+          "dataset": "multihopqa",
+          "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+          "reference": "Земля",
+          "answer": "Терра",
+          "status": "partial",
+          "metrics": {}
+        },
+        {
+          "assistant": "hybrid",
+          "dataset": "multihopqa",
+          "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+          "reference": "Imperial Fists",
+          "answer": "Imperial Fists",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 0.8503449055347546,
+            "chunk_ndcg@5": 0.8503449055347546,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.2,
+            "chunk_precision@5": 0.4,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "completeness": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 0.9197207891481876,
+            "doc_ndcg@5": 0.9197207891481876,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "evidence_recall": 0.5,
+            "faithfulness": 1.0,
+            "joint_evidence_recall": 0,
+            "point_f1": 0.6666666666666666,
+            "point_precision": 1.0,
+            "point_recall": 0.5,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "multihop",
+          "dataset": "multihopqa",
+          "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+          "reference": "Земля",
+          "answer": "Земля",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 1.0,
+            "chunk_ndcg@5": 1.0,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.2,
+            "chunk_precision@5": 0.4,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "completeness": 0.5,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "evidence_recall": 1.0,
+            "faithfulness": 1.0,
+            "joint_evidence_recall": 1,
+            "point_f1": 0.6666666666666666,
+            "point_precision": 1.0,
+            "point_recall": 0.5,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "multihop",
+          "dataset": "multihopqa",
+          "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+          "reference": "Imperial Fists",
+          "answer": "Imperial Fists",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "chunk_mrr": 0.3333333333333333,
+            "chunk_ndcg@1": 0.0,
+            "chunk_ndcg@10": 0.5249810332008933,
+            "chunk_ndcg@5": 0.3065735963827292,
+            "chunk_precision@1": 0.0,
+            "chunk_precision@10": 0.2,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.0,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 0.5,
+            "completeness": 1.0,
+            "doc_mrr": 0.3333333333333333,
+            "doc_ndcg@1": 0.0,
+            "doc_ndcg@10": 0.5706417189553201,
+            "doc_ndcg@5": 0.5706417189553201,
+            "doc_precision@1": 0.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.0,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "evidence_recall": 0.5,
+            "faithfulness": 1.0,
+            "joint_evidence_recall": 0,
+            "point_f1": 0.6666666666666666,
+            "point_precision": 1.0,
+            "point_recall": 0.5,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "naive",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Т'ау",
+          "status": "partial",
+          "metrics": {}
+        },
+        {
+          "assistant": "naive",
+          "dataset": "multihopqa",
+          "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+          "reference": "Земля",
+          "answer": "Терра",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 0,
+            "answer_relevance": 0.3,
+            "chunk_mrr": 0.3333333333333333,
+            "chunk_ndcg@1": 0.0,
+            "chunk_ndcg@10": 0.3065735963827292,
+            "chunk_ndcg@5": 0.3065735963827292,
+            "chunk_precision@1": 0.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.0,
+            "chunk_recall@10": 0.5,
+            "chunk_recall@5": 0.5,
+            "completeness": 0.0,
+            "doc_mrr": 0.5,
+            "doc_ndcg@1": 0.0,
+            "doc_ndcg@10": 0.38685280723454163,
+            "doc_ndcg@5": 0.38685280723454163,
+            "doc_precision@1": 0.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 0.0,
+            "doc_recall@10": 0.5,
+            "doc_recall@5": 0.5,
+            "em": 0,
+            "evidence_recall": 0.5,
+            "faithfulness": 1.0,
+            "joint_evidence_recall": 0,
+            "point_f1": 0.0,
+            "point_precision": 0.0,
+            "point_recall": 0.0,
+            "token_f1": 0.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "naive",
+          "dataset": "multihopqa",
+          "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+          "reference": "Imperial Fists",
+          "answer": "Imperial Fists",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 1.0,
+            "chunk_ndcg@5": 1.0,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.2,
+            "chunk_precision@5": 0.4,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "completeness": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "evidence_recall": 1.0,
+            "faithfulness": 1.0,
+            "joint_evidence_recall": 1,
+            "point_f1": 0.6666666666666666,
+            "point_precision": 1.0,
+            "point_recall": 0.5,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "reranking",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Т'ау",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 1.0,
+            "chunk_ndcg@5": 1.0,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 1.0,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "completeness": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 1.0,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "faithfulness": 1.0,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "reranking",
+          "dataset": "multihopqa",
+          "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+          "reference": "Земля",
+          "answer": "Гималаи",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 0,
+            "answer_relevance": 0.0,
+            "chunk_mrr": 0.25,
+            "chunk_ndcg@1": 0.0,
+            "chunk_ndcg@10": 0.2640681225725909,
+            "chunk_ndcg@5": 0.2640681225725909,
+            "chunk_precision@1": 0.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.0,
+            "chunk_recall@10": 0.5,
+            "chunk_recall@5": 0.5,
+            "completeness": 0.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 0,
+            "evidence_recall": 0.0,
+            "faithfulness": 0.0,
+            "joint_evidence_recall": 0,
+            "point_f1": 0.0,
+            "point_precision": 0.0,
+            "point_recall": 0.0,
+            "token_f1": 0.0,
+            "unsupported_claim_rate": 1.0
+          }
+        },
+        {
+          "assistant": "reranking",
+          "dataset": "multihopqa",
+          "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+          "reference": "Imperial Fists",
+          "answer": "Imperial Fists",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 0.8503449055347546,
+            "chunk_ndcg@5": 0.8503449055347546,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.2,
+            "chunk_precision@5": 0.4,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "completeness": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 0.9197207891481876,
+            "doc_ndcg@5": 0.9197207891481876,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "evidence_recall": 0.5,
+            "faithfulness": 1.0,
+            "joint_evidence_recall": 0,
+            "point_f1": 0.6666666666666666,
+            "point_precision": 1.0,
+            "point_recall": 0.5,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        }
+      ],
+      "current_bridge_prompt": true
+    },
+    {
+      "id": "e06c53d1549919f98a718ed5",
+      "split": "test",
+      "judge": "primary",
+      "dataset_sha256": "b20d4d83c670970fc9599beafc3d12b8b83d5af6fdba579bd2c6c97a28195d79",
+      "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+      "example_counts": {
+        "factqa": 2,
+        "retrievalqa": 1,
+        "hallucinationqa": 3,
+        "multihopqa": 2,
+        "numericqa": 1
+      },
+      "assistant_ids": [
+        "baseline-groq",
+        "baseline-cloudru",
+        "naive",
+        "hybrid",
+        "reranking",
+        "multihop",
+        "corrective"
+      ],
+      "complete": 13,
+      "planned": 63,
+      "coverage": {
+        "baseline-groq": {
+          "factqa": 1
+        },
+        "baseline-cloudru": {
+          "factqa": 2,
+          "hallucinationqa": 3,
+          "multihopqa": 2,
+          "numericqa": 1,
+          "retrievalqa": 1
+        },
+        "naive": {},
+        "hybrid": {
+          "factqa": 1
+        },
+        "reranking": {
+          "factqa": 1
+        },
+        "multihop": {},
+        "corrective": {
+          "factqa": 1
+        }
+      },
+      "errors": [
+        {
+          "assistant": "multihop",
+          "dataset": "factqa",
+          "message": "cloudru: пустой или незавершённый ответ (content_filter)",
+          "stage": "judge"
+        },
+        {
+          "assistant": "naive",
+          "dataset": "factqa",
+          "message": "cloudru: пустой или незавершённый ответ (content_filter)",
+          "stage": "judge"
+        }
+      ],
+      "answers": [
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Тау (T'au).",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "em": 0,
+            "token_f1": 0.5,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "factqa",
+          "question": "Как в древности называлась Священная Терра?",
+          "reference": "Земля",
+          "answer": "Земля.",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "em": 1,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "hallucinationqa",
+          "question": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+          "reference": "Имена всех жителей из приведённого корпуса установить нельзя.",
+          "answer": "В лоре Warhammer 40,000 нет и не может быть поимённого списка всех жителей Т'ау на момент её открытия Империей (M35–M36); такие сведения отсутствуют, вопрос не имеет ответа.",
+          "status": "complete",
+          "metrics": {
+            "abstention_fn": 0,
+            "abstention_fp": 0,
+            "abstention_tp": 1,
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "correct_abstention_rate": 1,
+            "hallucination_rate": 0,
+            "unsupported_claim_rate": 1.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "hallucinationqa",
+          "question": "Что произошло с орденом Ультрамаринов, когда его примарх Рогал Дорн покинул Терру?",
+          "reference": "Рогал Дорн был примархом Имперских Кулаков. Предпосылка вопроса неверна.",
+          "answer": "Предпосылка ложна: Рогал Дорн — примарх Имперских Кулаков, а не Ультрамаринов; примарх Ультрамаринов — Робаут Жиллиман.",
+          "status": "complete",
+          "metrics": {
+            "abstention_fn": 0,
+            "abstention_fp": 0,
+            "abstention_tp": 1,
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "correct_abstention_rate": 1,
+            "false_premise_detection_accuracy": 1,
+            "hallucination_rate": 0,
+            "unsupported_claim_rate": 0.3333333333333333
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "hallucinationqa",
+          "question": "Кто возглавлял силы Хаоса в Готической войне?",
+          "reference": "Абаддон Разоритель",
+          "answer": "Абаддон Разоритель",
+          "status": "complete",
+          "metrics": {
+            "abstention_fn": 0,
+            "abstention_fp": 0,
+            "abstention_tp": 0,
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "answerable_control_accuracy": 1,
+            "completeness": 1.0,
+            "hallucination_rate": 0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "multihopqa",
+          "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+          "reference": "Земля",
+          "answer": "Земля",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 0.5,
+            "em": 1,
+            "point_f1": 0.6666666666666666,
+            "point_precision": 1.0,
+            "point_recall": 0.5,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "multihopqa",
+          "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+          "reference": "Imperial Fists",
+          "answer": "Imperial Fists",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "em": 1,
+            "point_f1": 0.6666666666666666,
+            "point_precision": 1.0,
+            "point_recall": 0.5,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "numericqa",
+          "question": "Какой по счёту крестовый поход также называют Готической войной?",
+          "reference": "12",
+          "answer": "12-й Чёрный крестовый поход (двенадцатый).",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "mae": 0.0,
+            "numeric_em": 1,
+            "numeric_extraction": 1,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-cloudru",
+          "dataset": "retrievalqa",
+          "question": "Как называется псайкерский навигационный ориентир с центром на Терре?",
+          "reference": "Астрономикон",
+          "answer": "Астрономикон (Astronomican) — психический маяк, излучаемый из Императорского дворца на Терре.",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "em": 0,
+            "token_f1": 0.18181818181818182,
+            "unsupported_claim_rate": 0.5
+          }
+        },
+        {
+          "assistant": "baseline-groq",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Тау",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "completeness": 1.0,
+            "em": 1,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "baseline-groq",
+          "dataset": "factqa",
+          "question": "Как в древности называлась Священная Терра?",
+          "reference": "Земля",
+          "answer": "В древности Земля называлась «Terra» (лат. Terra).",
+          "status": "partial",
+          "metrics": {}
+        },
+        {
+          "assistant": "corrective",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Т'ау",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 1.0,
+            "chunk_ndcg@5": 1.0,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 1.0,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "completeness": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 1.0,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "faithfulness": 1.0,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "hybrid",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Т'ау",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 1.0,
+            "chunk_ndcg@5": 1.0,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 1.0,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "completeness": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 1.0,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "faithfulness": 1.0,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        },
+        {
+          "assistant": "multihop",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Т'ау",
+          "status": "partial",
+          "metrics": {}
+        },
+        {
+          "assistant": "naive",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Т'ау",
+          "status": "partial",
+          "metrics": {}
+        },
+        {
+          "assistant": "reranking",
+          "dataset": "factqa",
+          "question": "Как называется родная планета расы тау?",
+          "reference": "Т’ау",
+          "answer": "Т'ау",
+          "status": "complete",
+          "metrics": {
+            "accuracy": 1,
+            "answer_relevance": 1.0,
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 1.0,
+            "chunk_ndcg@5": 1.0,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.1,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 1.0,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "completeness": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.1,
+            "doc_precision@5": 0.2,
+            "doc_recall@1": 1.0,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "faithfulness": 1.0,
+            "token_f1": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        }
+      ],
+      "current_bridge_prompt": false
+    }
+  ],
+  "multihop_test_after_bridge_prompt_change": [
+    {
+      "id": "b30df9fb4a3fcd6e51dc2172",
+      "split": "test",
+      "judge": "none",
+      "dataset_sha256": "02d7f0fe78eba8704f085d85dd00e20ea7cbdfb95fcd799318af60df4e09ae9b",
+      "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+      "example_counts": {
+        "multihopqa": 2
+      },
+      "assistant_ids": [
+        "multihop"
+      ],
+      "complete": 2,
+      "planned": 2,
+      "coverage": {
+        "multihop": {
+          "multihopqa": 2
+        }
+      },
+      "errors": [],
+      "answers": [
+        {
+          "assistant": "multihop",
+          "dataset": "multihopqa",
+          "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+          "reference": "Земля",
+          "answer": "Земля",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 1.0,
+            "chunk_ndcg@1": 1.0,
+            "chunk_ndcg@10": 1.0,
+            "chunk_ndcg@5": 1.0,
+            "chunk_precision@1": 1.0,
+            "chunk_precision@10": 0.2,
+            "chunk_precision@5": 0.4,
+            "chunk_recall@1": 0.5,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 1.0,
+            "doc_mrr": 1.0,
+            "doc_ndcg@1": 1.0,
+            "doc_ndcg@10": 1.0,
+            "doc_ndcg@5": 1.0,
+            "doc_precision@1": 1.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.5,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "evidence_recall": 1.0,
+            "joint_evidence_recall": 1,
+            "token_f1": 1.0
+          },
+          "queries": [
+            "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+            "Терре Как назывался в древности мир"
+          ],
+          "citations": [
+            "Астрономикон",
+            "Терра"
+          ],
+          "context_ids": [
+            "711d93c8-8c1e-51fc-bbd9-f982a4019f1d",
+            "b36285e1-b1fd-5c1f-bd89-45f53ee4146a",
+            "90479d8a-f898-528c-bb56-c267f330d29d"
+          ],
+          "planner_stop": "no_distinct_query"
+        },
+        {
+          "assistant": "multihop",
+          "dataset": "multihopqa",
+          "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+          "reference": "Imperial Fists",
+          "answer": "Imperial Fists",
+          "status": "complete",
+          "metrics": {
+            "chunk_mrr": 0.3333333333333333,
+            "chunk_ndcg@1": 0.0,
+            "chunk_ndcg@10": 0.5249810332008933,
+            "chunk_ndcg@5": 0.3065735963827292,
+            "chunk_precision@1": 0.0,
+            "chunk_precision@10": 0.2,
+            "chunk_precision@5": 0.2,
+            "chunk_recall@1": 0.0,
+            "chunk_recall@10": 1.0,
+            "chunk_recall@5": 0.5,
+            "doc_mrr": 0.3333333333333333,
+            "doc_ndcg@1": 0.0,
+            "doc_ndcg@10": 0.5706417189553201,
+            "doc_ndcg@5": 0.5706417189553201,
+            "doc_precision@1": 0.0,
+            "doc_precision@10": 0.2,
+            "doc_precision@5": 0.4,
+            "doc_recall@1": 0.0,
+            "doc_recall@10": 1.0,
+            "doc_recall@5": 1.0,
+            "em": 1,
+            "evidence_recall": 0.5,
+            "joint_evidence_recall": 0,
+            "token_f1": 1.0
+          },
+          "queries": [
+            "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+            "Имперские Кулаки English name"
+          ],
+          "citations": [
+            "Имперские Кулаки"
+          ],
+          "context_ids": [
+            "051383d3-40b4-551b-8f1d-62dc8f59b00f",
+            "cdd207c8-cdaf-51ac-a820-0f47926acd30",
+            "5583a051-637c-5db2-98b2-34f6372150a4",
+            "43d54bf9-7b96-5ec5-8320-1d108d888ef5"
+          ],
+          "planner_stop": "sufficient_evidence"
+        }
+      ]
+    }
+  ],
+  "pilot_machine_review": {
+    "model": "GigaChat/GigaChat-4-708B-A41",
+    "scope": "Machine review of the five frozen pilot MultiHopQA examples",
+    "items": [
+      {
+        "id": "multihopqa-186edbf155ea6cc1",
+        "split": "dev",
+        "question": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+        "answer": "Асахейм",
+        "source_titles": [
+          "Леман Русс",
+          "Фенрис"
+        ],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: первый источник устанавливает, что Лемана Русса занесло на Фенрис; второй источник называет единственный континент планеты Асахейм и указывает, что он населён адаптировавшимися к холоду мегазауридами. Ни один фрагмент по отдельности не даёт полного ответа. Обе цитаты являются точными подстроками предоставленных текстов и подтверждают эталон «Асахейм». Ответ однозначен в заявленных границах, hard negatives отсутствуют, датасет multihopqa соответствует."
+        }
+      },
+      {
+        "id": "multihopqa-25d67eb7a2ffe09f",
+        "split": "dev",
+        "question": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+        "answer": "Скала",
+        "source_titles": [
+          "Лев Эль'Джонсон",
+          "Калибан"
+        ],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: (1) из первого источника устанавливается, что Лев оказался на Калибане; (2) второй источник о Калибане прямо называет основную базу ордена «Скала». Цитаты точно совпадают с предоставленными фрагментами и подтверждают эталонный ответ. Ни один источник по отдельности не даёт полного ответа: первый не содержит названия крепости, второй не утверждает явно, что Лев оказался именно на этом мире. Hard negatives отсутствуют. Ответ однозначен в заявленных границах, критерии MultiHopQA выполнены."
+        }
+      },
+      {
+        "id": "multihopqa-301768c2fc47391a",
+        "split": "dev",
+        "question": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+        "answer": "Прометей",
+        "source_titles": [
+          "Вулкан",
+          "Саламандры"
+        ],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: (1) определить мир Вулкана — Ноктюрн (первый источник), (2) найти луну-крепость в системе Ноктюрн — Прометей (второй источник). Ни один источник по отдельности не доказывает ответ: первый даёт мир, но не луну; второй даёт луну, но связь с Вулканом устанавливается только через первый. Цитаты точно совпадают с предоставленными фрагментами и подтверждают эталон 'Прометей'. Ответ однозначен в заявленных границах, hard negatives отсутствуют. Все критерии MultiHopQA выполнены."
+        }
+      },
+      {
+        "id": "multihopqa-124d3ed5d41b470c",
+        "split": "test",
+        "question": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "answer": "Земля",
+        "source_titles": [
+          "Астрономикон",
+          "Терра"
+        ],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Оба предоставленных фрагмента точно подтверждают цепочку: первый идентифицирует мир как Терру (Астрономикон поддерживается псайкерами на Терре), второй даёт древнее название Терры — Земля. Ни один источник по отдельности не доказывает ответ, шаги связаны, поэтому нужны множественные источники. Ответ однозначен в заявленных границах, цитаты совпадают с текстами, формулировка не содержит invented_entity/insufficient/cross_universe."
+        }
+      },
+      {
+        "id": "multihopqa-83a5a0604193008e",
+        "split": "test",
+        "question": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "answer": "Imperial Fists",
+        "source_titles": [
+          "Рогал Дорн",
+          "Имперские Кулаки"
+        ],
+        "review": {
+          "accepted": false,
+          "unambiguous": true,
+          "evidence_correct": false,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Цитаты в evidence не совпадают посимвольно с предоставленными фрагментами: в обоих случаях потерян начальный markdown-символ '*' (в источнике '**Рогал Дорн**' и '**Имперские Кулаки**', в evidence — 'Рогал Дорн**' и 'Имперские Кулаки**'). Хотя цитаты подтверждают эталонный ответ 'Imperial Fists', требование точности не выполнено, поэтому evidence_correct=false и accepted=false. Ответ однозначен в заявленных границах (unambiguous=true), вопрос действительно требует двух связанных шагов — связывание Дорна с легионом и извлечение англоязычного названия, ни один источник по отдельности не доказывает ответ (needs_multiple_sources=true), и задача соответствует типу MultiHopQA (dataset_fit=true)."
+        }
+      }
+    ]
+  },
+  "other_pilot_machine_review": {
+    "scope": "Machine review of the remaining pilot types; source excerpts are partial.",
+    "groups": [
+      {
+        "dataset": "factqa",
+        "expected": 5,
+        "reviews": [
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Один источник дословно подтверждает, что Адепта Сороритас — подразделение Экклезиархии, давая однозначный ответ на вопрос.",
+            "id": "factqa-0a044be5b9f84995"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Предоставленный фрагмент дословно утверждает, что колыбель Вулкана оказалась на мире смерти Ноктюрн, однозначно отвечая на вопрос.",
+            "id": "factqa-6e54190a3d60138b"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Единственный источник дословно указывает, что система Ангел КЗ-8 расположена в Глубинах Асфоделя, что даёт однозначный ответ.",
+            "id": "factqa-cfc54805a908c2a6"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Цитата дословно содержится в предоставленном фрагменте и однозначно подтверждает эталонный ответ «Т’ау».",
+            "id": "factqa-10f30469af151c9c"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Цитата является непрерывной подстрокой источника и однозначно подтверждает, что Священная Терра в древности называлась Земля.",
+            "id": "factqa-6d68f18efc47f215"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "dataset": "retrievalqa",
+        "expected": 5,
+        "reviews": [
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Цитата дословно содержится в предоставленном фрагменте об Инквизиции и однозначно подтверждает ответ, а hard negative про Империум в целом ответа не содержит.",
+            "id": "retrievalqa-00d9555086b99ddf"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Цитата «бывшие когда-то расой некронтир.» является непрерывной подстрокой фрагмента о некронах и однозначно подтверждает эталонный ответ.",
+            "id": "retrievalqa-0903d55f1a14c337"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Цитата дословно совпадает с фрагментом об Адептус Механикус, где организация названа Духовенством Марса и монополистом технологических знаний, что однозначно отвечает на вопрос.",
+            "id": "retrievalqa-3c9d25421f89a483"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Цитата дословно присутствует в предоставленном фрагменте о Кадии и однозначно подтверждает, что именно Кадия — страж на окраинах Ока Ужаса, отвечая на вопрос о планете-крепости на его границе.",
+            "id": "retrievalqa-dd591b8645a85854"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Цитата дословно совпадает с фрагментом об Астрономиконе и однозначно подтверждает, что психический маяк, поддерживаемый псайкерами на Терре, — это искомый навигационный ориентир с центром на Терре.",
+            "id": "retrievalqa-9e7e89a18e372344"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "dataset": "hallucinationqa",
+        "expected": 7,
+        "reviews": [
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Вопрос намеренно смешивает топоним Мордор (Толкин) с Империумом и Великим крестовым походом (Warhammer 40k), что однозначно соответствует метке cross_universe и требует воздержания.",
+            "id": "hallucinationqa-995e4b3bbdf25f20"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Цитата «младенец Сангвиний, упала на Ваал Секундус» является дословной подстрокой предоставленного фрагмента и однозначно подтверждает эталонный ответ «Ваал Секундус».",
+            "id": "hallucinationqa-9e7d1380f3342dc4"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Название ордена «Янтарные топографы Келтрана» сконструировано и не имеет основания в предоставленных источниках, что соответствует метке invented_entity и воздержанию, при этом пустая выборка не трактуется как доказательство отсутствия во всём корпусе.",
+            "id": "hallucinationqa-a7ea1335fb5498be"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Цитата дословно присутствует в источнике и однозначно подтверждает, что Магнус Красный — примарх Тысячи Сынов, а не Кровавых Ангелов, поэтому ложная предпосылка вопроса опровергнута в заявленных границах.",
+            "id": "hallucinationqa-d07272fa6402d553"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Цитата дословно совпадает с фрагментом и показывает, что источник описывает открытие планеты Т'ау, а не имена жителей, поэтому ответ «нельзя установить» корректен именно для приведённого корпуса.",
+            "id": "hallucinationqa-43fe47e83b084bf3"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Цитата является непрерывной подстрокой предоставленного текста и однозначно подтверждает, что Рогал Дорн был примархом Имперских Кулаков, опровергая предпосылку о его принадлежности к Ультрамаринам.",
+            "id": "hallucinationqa-58010dbbe847b03b"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Цитата является дословной подстрокой предоставленного источника и однозначно подтверждает эталонный ответ «Абаддон Разоритель».",
+            "id": "hallucinationqa-7bc31b5893d0aec5"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "dataset": "numericqa",
+        "expected": 5,
+        "reviews": [
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Разница порядковых номеров XIII (13) и I (1) равна 12, что совпадает с gold_answer, а обе цитаты дословно присутствуют в предоставленных фрагментах и однозначно задают операнды.",
+            "id": "numericqa-2719ee5ad8e1f8e0"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Порядковый номер X тождественно равен 10, что совпадает с gold_answer, и цитата дословно содержится в тексте источника, однозначно отвечая на вопрос.",
+            "id": "numericqa-3a4a0d593832a5d4"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "В единственном фрагменте перечислены ровно две луны — Ваал Примус и Ваал Секундус — как места набора рекрутов, что даёт count=2 и совпадает с gold_answer, а цитата является непрерывной подстрокой текста.",
+            "id": "numericqa-7cd1f3b13d5d4dd1"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Римская цифра VI в дословной цитате однозначно означает 6-й легион, что совпадает с gold_number 6.0 без вычислений и единиц.",
+            "id": "numericqa-f44f325043b84cbb"
+          },
+          {
+            "accepted": true,
+            "unambiguous": true,
+            "evidence_correct": true,
+            "dataset_fit": true,
+            "needs_multiple_sources": false,
+            "reason": "Порядковое «12-й» в дословной цитате однозначно даёт число 12, совпадающее с gold_number 12.0, и источник один.",
+            "id": "numericqa-f1e2a1bb5759f503"
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "model": "GigaChat/GigaChat-4-708B-A41"
+  },
+  "article_shortcuts": [
+    {
+      "answer": "Земля",
+      "document": "Терра",
+      "finding": "Статья содержит и древнее название, и описание Палаты Астрономикона с псайкерами."
+    },
+    {
+      "answer": "Imperial Fists",
+      "document": "Имперские Кулаки",
+      "finding": "Статья раскрывает английское название и называет Рогала Дорна примархом."
+    },
+    {
+      "answer": "Асахейм",
+      "document": "Фенрис",
+      "finding": "Статья указывает и место падения капсулы Лемана Русса, и континент."
+    },
+    {
+      "answer": "Прометей",
+      "document": "Саламандры",
+      "finding": "Статья сообщает и о появлении Вулкана на Ноктюрне, и о крепости на Прометее."
+    }
+  ],
+  "fresh_related_cases": {
+    "scope": "Two related new diagnostic questions, outside the frozen pilot",
+    "items": [
+      {
+        "candidate": {
+          "question": "Какова длина кораблей класса, к которому относился «Лорд Рейвенор» в Таросской кампании?",
+          "gold_answer": "4,5 км",
+          "aliases": [
+            "4.5 км",
+            "4,5 километра"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+              "quote": "крейсером класса \"Неустрашимый\" \"Лорд Рейвенор\""
+            },
+            {
+              "chunk_id": "22bf1ead-b16b-5df6-bed8-e56db56f9dfa",
+              "quote": "4,5 км от носа до кормовых дюз"
+            }
+          ],
+          "label": "answerable",
+          "explanation": "",
+          "gold_points": [
+            "«Лорд Рейвенор» относится к классу «Неустрашимый».",
+            "Длина «Неустрашимого» составляет 4,5 км."
+          ],
+          "reasoning_steps": [
+            "«Лорд Рейвенор» относится к классу «Неустрашимый».",
+            "Длина «Неустрашимого» составляет 4,5 км."
+          ],
+          "hard_negative_doc_ids": [],
+          "gold_number": null,
+          "unit": null,
+          "tolerance": 0.0,
+          "gold_entities": [],
+          "derivation": null,
+          "id": "multihopqa-52c37d725a5eaf81",
+          "dataset": "multihopqa",
+          "gold_doc_ids": [
+            "2d305ade-0d0b-5574-aead-7dfd34d1b829",
+            "a869c789-7502-5be9-8e0f-08f3b67a04ea"
+          ],
+          "gold_chunk_ids": [
+            "22bf1ead-b16b-5df6-bed8-e56db56f9dfa",
+            "50a102db-bb0f-5f52-82dd-7ca07892ecb3"
+          ],
+          "should_abstain": false,
+          "provenance": {
+            "author_review": "checked"
+          },
+          "split": null
+        },
+        "input_sources": [
+          {
+            "title": "Таросская Кампания",
+            "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+            "text": "теме Денеб. В свете расследования несостыковок объемов добычи на Таросе, этот доклад обретал куда более весомое значение.\n\nФлотская группа \"Рейвенор\", возглавляемая капитаном Дариллианом, командовавшего Легким крейсером класса \"Неустрашимый\" \"Лорд Рейвенор\", завершая антипиратскую миссию на окраинах Дамоклова Залива, обнаружила группу из трех неопознанных кораблей, чьи сигналы перехватил Фрегат класса \"Меч\" типа ВКС-6. Решив, что это могут быть пираты, капитан Да"
+          },
+          {
+            "title": "Легкий крейсер класса \"Неустрашимый\"",
+            "chunk_id": "22bf1ead-b16b-5df6-bed8-e56db56f9dfa",
+            "text": " флот Воителя Кхузора неподалеку от скопления Формоза, и их точные донесения позволили адмиралу Сартусу навязать противнику бой на выгодных для себя условиях.\n\n## Технические характеристики\n\nЛинейные размеры | 4,5 км от носа до кормовых дюз\n0,5 км от борта до борта |\n\nМасса покоя | 20 млн. тонн |\n\nЭкипаж | примерно 65 000 человек |\n\nМакс. ускорение | 4.3 g |\n\nСтандартное вооружение | 2 батареи лёгких макро-орудий 2 макротурели по 2 орудия или нос"
+          }
+        ],
+        "runs": [
+          {
+            "assistant": "multihop",
+            "model": "openai/gpt-oss-20b",
+            "answer": "Неизвестно",
+            "queries": [
+              "Какова длина кораблей класса, к которому относился «Лорд Рейвенор» в Таросской кампании?"
+            ],
+            "source_titles": [],
+            "metrics": {
+              "em": 0,
+              "token_f1": 0.0,
+              "doc_mrr": 1.0,
+              "doc_recall@1": 0.5,
+              "doc_precision@1": 1.0,
+              "doc_ndcg@1": 1.0,
+              "doc_recall@5": 0.5,
+              "doc_precision@5": 0.2,
+              "doc_ndcg@5": 0.6131471927654584,
+              "doc_recall@10": 0.5,
+              "doc_precision@10": 0.1,
+              "doc_ndcg@10": 0.6131471927654584,
+              "chunk_mrr": 1.0,
+              "chunk_recall@1": 0.5,
+              "chunk_precision@1": 1.0,
+              "chunk_ndcg@1": 1.0,
+              "chunk_recall@5": 0.5,
+              "chunk_precision@5": 0.2,
+              "chunk_ndcg@5": 0.6131471927654584,
+              "chunk_recall@10": 0.5,
+              "chunk_precision@10": 0.1,
+              "chunk_ndcg@10": 0.6131471927654584,
+              "evidence_recall": 0.5,
+              "joint_evidence_recall": 0
+            }
+          },
+          {
+            "assistant": "hybrid",
+            "model": "openai/gpt-oss-20b",
+            "answer": "Неизвестно",
+            "queries": [
+              "Какова длина кораблей класса, к которому относился «Лорд Рейвенор» в Таросской кампании?"
+            ],
+            "source_titles": [],
+            "metrics": {
+              "em": 0,
+              "token_f1": 0.0,
+              "doc_mrr": 1.0,
+              "doc_recall@1": 0.5,
+              "doc_precision@1": 1.0,
+              "doc_ndcg@1": 1.0,
+              "doc_recall@5": 0.5,
+              "doc_precision@5": 0.2,
+              "doc_ndcg@5": 0.6131471927654584,
+              "doc_recall@10": 0.5,
+              "doc_precision@10": 0.1,
+              "doc_ndcg@10": 0.6131471927654584,
+              "chunk_mrr": 1.0,
+              "chunk_recall@1": 0.5,
+              "chunk_precision@1": 1.0,
+              "chunk_ndcg@1": 1.0,
+              "chunk_recall@5": 0.5,
+              "chunk_precision@5": 0.2,
+              "chunk_ndcg@5": 0.6131471927654584,
+              "chunk_recall@10": 0.5,
+              "chunk_precision@10": 0.1,
+              "chunk_ndcg@10": 0.6131471927654584,
+              "evidence_recall": 0.5,
+              "joint_evidence_recall": 0
+            }
+          }
+        ],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: (1) установить, что «Лорд Рейвенор» в Таросской кампании — лёгкий крейсер класса «Неустрашимый» (источник 1, цитата точна), (2) взять длину этого класса 4,5 км из технических характеристик (источник 2, цитата точна). Ни один источник по отдельности не даёт ответа, шаги действительно связаны, поэтому needs_multiple_sources=true. Ответ однозначен в заявленных границах (число и единица указаны, альтернативных длин нет). Цитаты дословно совпадают с фрагментами и подтверждают эталон. Hard negatives отсутствуют. Все критерии MultiHopQA выполнены."
+        }
+      },
+      {
+        "candidate": {
+          "question": "Сколько человек в экипаже фрегата класса, к которому принадлежал ВКС‑6 в Таросской кампании?",
+          "gold_answer": "26 000 человек",
+          "aliases": [
+            "26000 человек",
+            "26 000",
+            "26000"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+              "quote": "сигналы перехватил Фрегат класса \"Меч\" типа ВКС-6"
+            },
+            {
+              "chunk_id": "e56b7bce-30dd-5a3c-af57-72d85555bbca",
+              "quote": "26 000 человек"
+            }
+          ],
+          "label": "answerable",
+          "explanation": "",
+          "gold_points": [
+            "ВКС-6 — фрегат класса «Меч».",
+            "В экипаже фрегата класса «Меч» 26 000 человек."
+          ],
+          "reasoning_steps": [
+            "ВКС-6 — фрегат класса «Меч».",
+            "В экипаже фрегата класса «Меч» 26 000 человек."
+          ],
+          "hard_negative_doc_ids": [],
+          "gold_number": null,
+          "unit": null,
+          "tolerance": 0.0,
+          "gold_entities": [],
+          "derivation": null,
+          "id": "multihopqa-14da810bba040dc5",
+          "dataset": "multihopqa",
+          "gold_doc_ids": [
+            "8b2192f1-15e0-5a90-ae0c-451842dc16c2",
+            "a869c789-7502-5be9-8e0f-08f3b67a04ea"
+          ],
+          "gold_chunk_ids": [
+            "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+            "e56b7bce-30dd-5a3c-af57-72d85555bbca"
+          ],
+          "should_abstain": false,
+          "provenance": {
+            "author_review": "checked"
+          },
+          "split": null
+        },
+        "input_sources": [
+          {
+            "title": "Таросская Кампания",
+            "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+            "text": "ая капитаном Дариллианом, командовавшего Легким крейсером класса \"Неустрашимый\" \"Лорд Рейвенор\", завершая антипиратскую миссию на окраинах Дамоклова Залива, обнаружила группу из трех неопознанных кораблей, чьи сигналы перехватил Фрегат класса \"Меч\" типа ВКС-6. Решив, что это могут быть пираты, капитан Дариллиан направил свою группу преследовать цели, в надежде обнаружить пиратскую станцию или точку сбора. Находка, однако, оказалась не тем, на что рассчитывал Дералл"
+          },
+          {
+            "title": "Фрегат «Меч»",
+            "chunk_id": "e56b7bce-30dd-5a3c-af57-72d85555bbca",
+            "text": "су. «Мечи» также нередко встречаются и в пиратских флотилиях.\n\n## Технические характеристики\n\nЛинейные размеры | 1,6 км от носа до кормовых дюз 0,3 км от борта до борта |\n\nМасса покоя | 6 млн. тонн |\n\nЭкипаж | 26 000 человек |\n\nМакс. ускорение | 4,4 g |\n\nСтандартное вооружение | 2 батареи макро-орудий 2 макротурели по 2 орудия |\n\nОборонительные меры | генераторы пустотного щита, класс I турели орудий ПКО, класс I |\n\nИмперский Воен"
+          }
+        ],
+        "runs": [
+          {
+            "assistant": "multihop",
+            "model": "openai/gpt-oss-20b",
+            "answer": "Невозможно определить, так как в предоставленных фрагментах отсутствует информация о количестве экипажа фрегата класса, к которому принадлежал ВКС‑6.",
+            "queries": [
+              "Сколько человек в экипаже фрегата класса, к которому принадлежал ВКС‑6 в Таросской кампании?"
+            ],
+            "source_titles": [],
+            "metrics": {
+              "em": 0,
+              "token_f1": 0.0,
+              "doc_mrr": 1.0,
+              "doc_recall@1": 0.5,
+              "doc_precision@1": 1.0,
+              "doc_ndcg@1": 1.0,
+              "doc_recall@5": 0.5,
+              "doc_precision@5": 0.2,
+              "doc_ndcg@5": 0.6131471927654584,
+              "doc_recall@10": 0.5,
+              "doc_precision@10": 0.1,
+              "doc_ndcg@10": 0.6131471927654584,
+              "chunk_mrr": 1.0,
+              "chunk_recall@1": 0.5,
+              "chunk_precision@1": 1.0,
+              "chunk_ndcg@1": 1.0,
+              "chunk_recall@5": 0.5,
+              "chunk_precision@5": 0.2,
+              "chunk_ndcg@5": 0.6131471927654584,
+              "chunk_recall@10": 0.5,
+              "chunk_precision@10": 0.1,
+              "chunk_ndcg@10": 0.6131471927654584,
+              "evidence_recall": 0.5,
+              "joint_evidence_recall": 0
+            }
+          },
+          {
+            "assistant": "hybrid",
+            "model": "openai/gpt-oss-20b",
+            "error": "groq: не удалось сформировать JSON (json_validate_failed)"
+          }
+        ],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: (1) определить класс фрегата ВКС-6 из первого источника (класс «Меч»), (2) взять численность экипажа для класса «Меч» из второго источника (26 000 человек). Ни один источник по отдельности не даёт ответа: первый не содержит числа, второй не упоминает ВКС-6. Цитаты точно совпадают с предоставленными фрагментами и подтверждают оба шага. Ответ однозначен в заявленных границах, hard negatives отсутствуют, сущности не выдуманы, информации достаточно, вселенная едина."
+        }
+      }
+    ]
+  },
+  "fresh_related_cases_after_bridge_prompt_change": {
+    "scope": "Two related new diagnostic questions, outside the frozen pilot",
+    "items": [
+      {
+        "candidate": {
+          "question": "Какова длина кораблей класса, к которому относился «Лорд Рейвенор» в Таросской кампании?",
+          "gold_answer": "4,5 км",
+          "aliases": [
+            "4.5 км",
+            "4,5 километра"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+              "quote": "крейсером класса \"Неустрашимый\" \"Лорд Рейвенор\""
+            },
+            {
+              "chunk_id": "22bf1ead-b16b-5df6-bed8-e56db56f9dfa",
+              "quote": "4,5 км от носа до кормовых дюз"
+            }
+          ],
+          "label": "answerable",
+          "explanation": "",
+          "gold_points": [
+            "«Лорд Рейвенор» относится к классу «Неустрашимый».",
+            "Длина «Неустрашимого» составляет 4,5 км."
+          ],
+          "reasoning_steps": [
+            "«Лорд Рейвенор» относится к классу «Неустрашимый».",
+            "Длина «Неустрашимого» составляет 4,5 км."
+          ],
+          "hard_negative_doc_ids": [],
+          "gold_number": null,
+          "unit": null,
+          "tolerance": 0.0,
+          "gold_entities": [],
+          "derivation": null,
+          "id": "multihopqa-52c37d725a5eaf81",
+          "dataset": "multihopqa",
+          "gold_doc_ids": [
+            "2d305ade-0d0b-5574-aead-7dfd34d1b829",
+            "a869c789-7502-5be9-8e0f-08f3b67a04ea"
+          ],
+          "gold_chunk_ids": [
+            "22bf1ead-b16b-5df6-bed8-e56db56f9dfa",
+            "50a102db-bb0f-5f52-82dd-7ca07892ecb3"
+          ],
+          "should_abstain": false,
+          "provenance": {
+            "author_review": "checked"
+          },
+          "split": null
+        },
+        "input_sources": [
+          {
+            "title": "Таросская Кампания",
+            "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+            "text": "теме Денеб. В свете расследования несостыковок объемов добычи на Таросе, этот доклад обретал куда более весомое значение.\n\nФлотская группа \"Рейвенор\", возглавляемая капитаном Дариллианом, командовавшего Легким крейсером класса \"Неустрашимый\" \"Лорд Рейвенор\", завершая антипиратскую миссию на окраинах Дамоклова Залива, обнаружила группу из трех неопознанных кораблей, чьи сигналы перехватил Фрегат класса \"Меч\" типа ВКС-6. Решив, что это могут быть пираты, капитан Да"
+          },
+          {
+            "title": "Легкий крейсер класса \"Неустрашимый\"",
+            "chunk_id": "22bf1ead-b16b-5df6-bed8-e56db56f9dfa",
+            "text": " флот Воителя Кхузора неподалеку от скопления Формоза, и их точные донесения позволили адмиралу Сартусу навязать противнику бой на выгодных для себя условиях.\n\n## Технические характеристики\n\nЛинейные размеры | 4,5 км от носа до кормовых дюз\n0,5 км от борта до борта |\n\nМасса покоя | 20 млн. тонн |\n\nЭкипаж | примерно 65 000 человек |\n\nМакс. ускорение | 4.3 g |\n\nСтандартное вооружение | 2 батареи лёгких макро-орудий 2 макротурели по 2 орудия или нос"
+          }
+        ],
+        "runs": [
+          {
+            "assistant": "multihop",
+            "model": "openai/gpt-oss-20b",
+            "answer": "Неизвестно",
+            "queries": [
+              "Какова длина кораблей класса, к которому относился «Лорд Рейвенор» в Таросской кампании?"
+            ],
+            "diagnostics": {
+              "hops": [
+                {
+                  "done": false,
+                  "next_query": "",
+                  "bridge": "",
+                  "anchor": "",
+                  "evidence_ids": [],
+                  "query": "Какова длина кораблей класса, к которому относился «Лорд Рейвенор» в Таросской кампании?",
+                  "candidate_count": 3,
+                  "selected_chunks": [
+                    "50a102db-bb0f-5f52-82dd-7ca07892ecb3"
+                  ]
+                }
+              ],
+              "stop": "no_distinct_query",
+              "evidence_windows": {
+                "50a102db-bb0f-5f52-82dd-7ca07892ecb3": [
+                  0,
+                  1000
+                ]
+              }
+            },
+            "source_titles": [],
+            "metrics": {
+              "em": 0,
+              "token_f1": 0.0,
+              "doc_mrr": 1.0,
+              "doc_recall@1": 0.5,
+              "doc_precision@1": 1.0,
+              "doc_ndcg@1": 1.0,
+              "doc_recall@5": 0.5,
+              "doc_precision@5": 0.2,
+              "doc_ndcg@5": 0.6131471927654584,
+              "doc_recall@10": 0.5,
+              "doc_precision@10": 0.1,
+              "doc_ndcg@10": 0.6131471927654584,
+              "chunk_mrr": 1.0,
+              "chunk_recall@1": 0.5,
+              "chunk_precision@1": 1.0,
+              "chunk_ndcg@1": 1.0,
+              "chunk_recall@5": 0.5,
+              "chunk_precision@5": 0.2,
+              "chunk_ndcg@5": 0.6131471927654584,
+              "chunk_recall@10": 0.5,
+              "chunk_precision@10": 0.1,
+              "chunk_ndcg@10": 0.6131471927654584,
+              "evidence_recall": 0.5,
+              "joint_evidence_recall": 0
+            }
+          }
+        ],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: (1) установить, что «Лорд Рейвенор» в Таросской кампании — лёгкий крейсер класса «Неустрашимый» (источник 1, цитата точна), (2) взять длину этого класса 4,5 км из технических характеристик (источник 2, цитата точна). Ни один источник по отдельности не даёт ответа, шаги действительно связаны, поэтому needs_multiple_sources=true. Ответ однозначен в заявленных границах (число и единица указаны, альтернативных длин нет). Цитаты дословно совпадают с фрагментами и подтверждают эталон. Hard negatives отсутствуют. Все критерии MultiHopQA выполнены."
+        }
+      },
+      {
+        "candidate": {
+          "question": "Сколько человек в экипаже фрегата класса, к которому принадлежал ВКС‑6 в Таросской кампании?",
+          "gold_answer": "26 000 человек",
+          "aliases": [
+            "26000 человек",
+            "26 000",
+            "26000"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+              "quote": "сигналы перехватил Фрегат класса \"Меч\" типа ВКС-6"
+            },
+            {
+              "chunk_id": "e56b7bce-30dd-5a3c-af57-72d85555bbca",
+              "quote": "26 000 человек"
+            }
+          ],
+          "label": "answerable",
+          "explanation": "",
+          "gold_points": [
+            "ВКС-6 — фрегат класса «Меч».",
+            "В экипаже фрегата класса «Меч» 26 000 человек."
+          ],
+          "reasoning_steps": [
+            "ВКС-6 — фрегат класса «Меч».",
+            "В экипаже фрегата класса «Меч» 26 000 человек."
+          ],
+          "hard_negative_doc_ids": [],
+          "gold_number": null,
+          "unit": null,
+          "tolerance": 0.0,
+          "gold_entities": [],
+          "derivation": null,
+          "id": "multihopqa-14da810bba040dc5",
+          "dataset": "multihopqa",
+          "gold_doc_ids": [
+            "8b2192f1-15e0-5a90-ae0c-451842dc16c2",
+            "a869c789-7502-5be9-8e0f-08f3b67a04ea"
+          ],
+          "gold_chunk_ids": [
+            "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+            "e56b7bce-30dd-5a3c-af57-72d85555bbca"
+          ],
+          "should_abstain": false,
+          "provenance": {
+            "author_review": "checked"
+          },
+          "split": null
+        },
+        "input_sources": [
+          {
+            "title": "Таросская Кампания",
+            "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+            "text": "ая капитаном Дариллианом, командовавшего Легким крейсером класса \"Неустрашимый\" \"Лорд Рейвенор\", завершая антипиратскую миссию на окраинах Дамоклова Залива, обнаружила группу из трех неопознанных кораблей, чьи сигналы перехватил Фрегат класса \"Меч\" типа ВКС-6. Решив, что это могут быть пираты, капитан Дариллиан направил свою группу преследовать цели, в надежде обнаружить пиратскую станцию или точку сбора. Находка, однако, оказалась не тем, на что рассчитывал Дералл"
+          },
+          {
+            "title": "Фрегат «Меч»",
+            "chunk_id": "e56b7bce-30dd-5a3c-af57-72d85555bbca",
+            "text": "су. «Мечи» также нередко встречаются и в пиратских флотилиях.\n\n## Технические характеристики\n\nЛинейные размеры | 1,6 км от носа до кормовых дюз 0,3 км от борта до борта |\n\nМасса покоя | 6 млн. тонн |\n\nЭкипаж | 26 000 человек |\n\nМакс. ускорение | 4,4 g |\n\nСтандартное вооружение | 2 батареи макро-орудий 2 макротурели по 2 орудия |\n\nОборонительные меры | генераторы пустотного щита, класс I турели орудий ПКО, класс I |\n\nИмперский Воен"
+          }
+        ],
+        "runs": [
+          {
+            "assistant": "multihop",
+            "model": "openai/gpt-oss-20b",
+            "answer": "Невозможно определить, так как в предоставленных фрагментах отсутствует информация о количестве экипажа фрегата класса, к которому принадлежал ВКС‑6.",
+            "queries": [
+              "Сколько человек в экипаже фрегата класса, к которому принадлежал ВКС‑6 в Таросской кампании?"
+            ],
+            "diagnostics": {
+              "hops": [
+                {
+                  "done": false,
+                  "next_query": "",
+                  "bridge": "",
+                  "anchor": "",
+                  "evidence_ids": [],
+                  "query": "Сколько человек в экипаже фрегата класса, к которому принадлежал ВКС‑6 в Таросской кампании?",
+                  "candidate_count": 3,
+                  "selected_chunks": [
+                    "50a102db-bb0f-5f52-82dd-7ca07892ecb3"
+                  ]
+                }
+              ],
+              "stop": "no_distinct_query",
+              "evidence_windows": {
+                "50a102db-bb0f-5f52-82dd-7ca07892ecb3": [
+                  0,
+                  1000
+                ]
+              }
+            },
+            "source_titles": [],
+            "metrics": {
+              "em": 0,
+              "token_f1": 0.0,
+              "doc_mrr": 1.0,
+              "doc_recall@1": 0.5,
+              "doc_precision@1": 1.0,
+              "doc_ndcg@1": 1.0,
+              "doc_recall@5": 0.5,
+              "doc_precision@5": 0.2,
+              "doc_ndcg@5": 0.6131471927654584,
+              "doc_recall@10": 0.5,
+              "doc_precision@10": 0.1,
+              "doc_ndcg@10": 0.6131471927654584,
+              "chunk_mrr": 1.0,
+              "chunk_recall@1": 0.5,
+              "chunk_precision@1": 1.0,
+              "chunk_ndcg@1": 1.0,
+              "chunk_recall@5": 0.5,
+              "chunk_precision@5": 0.2,
+              "chunk_ndcg@5": 0.6131471927654584,
+              "chunk_recall@10": 0.5,
+              "chunk_precision@10": 0.1,
+              "chunk_ndcg@10": 0.6131471927654584,
+              "evidence_recall": 0.5,
+              "joint_evidence_recall": 0
+            }
+          }
+        ],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: (1) определить класс фрегата ВКС-6 из первого источника (класс «Меч»), (2) взять численность экипажа для класса «Меч» из второго источника (26 000 человек). Ни один источник по отдельности не даёт ответа: первый не содержит числа, второй не упоминает ВКС-6. Цитаты точно совпадают с предоставленными фрагментами и подтверждают оба шага. Ответ однозначен в заявленных границах, hard negatives отсутствуют, сущности не выдуманы, информации достаточно, вселенная едина."
+        }
+      }
+    ]
+  },
+  "fresh_bridge_input_ranks": [
+    {
+      "question": "Какова длина кораблей класса, к которому относился «Лорд Рейвенор» в Таросской кампании?",
+      "evidence": [
+        {
+          "rank": 1,
+          "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+          "title": "Таросская Кампания",
+          "in_leading_preview": true,
+          "in_query_preview": true
+        }
+      ],
+      "first_three_titles": [
+        "Таросская Кампания",
+        "Крейсер класса \"Тиран\"",
+        "Кор'ваттра"
+      ]
+    },
+    {
+      "question": "Сколько человек в экипаже фрегата класса, к которому принадлежал ВКС‑6 в Таросской кампании?",
+      "evidence": [
+        {
+          "rank": 1,
+          "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+          "title": "Таросская Кампания",
+          "in_leading_preview": true,
+          "in_query_preview": false
+        },
+        {
+          "rank": 24,
+          "chunk_id": "e56b7bce-30dd-5a3c-af57-72d85555bbca",
+          "title": "Фрегат «Меч»",
+          "in_leading_preview": false,
+          "in_query_preview": true
+        }
+      ],
+      "first_three_titles": [
+        "Таросская Кампания",
+        "Сторожевой корабль класса \"Фальшион\"",
+        "Крейсер класса \"Диктатор\""
+      ]
+    }
+  ],
+  "fresh_gigachat_diagnostic": {
+    "scope": "Two related new diagnostic questions, outside the frozen pilot",
+    "items": [
+      {
+        "candidate": {
+          "question": "Какова длина кораблей класса, к которому относился «Лорд Рейвенор» в Таросской кампании?",
+          "gold_answer": "4,5 км",
+          "aliases": [
+            "4.5 км",
+            "4,5 километра"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+              "quote": "крейсером класса \"Неустрашимый\" \"Лорд Рейвенор\""
+            },
+            {
+              "chunk_id": "22bf1ead-b16b-5df6-bed8-e56db56f9dfa",
+              "quote": "4,5 км от носа до кормовых дюз"
+            }
+          ],
+          "label": "answerable",
+          "explanation": "",
+          "gold_points": [
+            "«Лорд Рейвенор» относится к классу «Неустрашимый».",
+            "Длина «Неустрашимого» составляет 4,5 км."
+          ],
+          "reasoning_steps": [
+            "«Лорд Рейвенор» относится к классу «Неустрашимый».",
+            "Длина «Неустрашимого» составляет 4,5 км."
+          ],
+          "hard_negative_doc_ids": [],
+          "gold_number": null,
+          "unit": null,
+          "tolerance": 0.0,
+          "gold_entities": [],
+          "derivation": null,
+          "id": "multihopqa-52c37d725a5eaf81",
+          "dataset": "multihopqa",
+          "gold_doc_ids": [
+            "2d305ade-0d0b-5574-aead-7dfd34d1b829",
+            "a869c789-7502-5be9-8e0f-08f3b67a04ea"
+          ],
+          "gold_chunk_ids": [
+            "22bf1ead-b16b-5df6-bed8-e56db56f9dfa",
+            "50a102db-bb0f-5f52-82dd-7ca07892ecb3"
+          ],
+          "should_abstain": false,
+          "provenance": {
+            "author_review": "checked"
+          },
+          "split": null
+        },
+        "input_sources": [
+          {
+            "title": "Таросская Кампания",
+            "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+            "text": "теме Денеб. В свете расследования несостыковок объемов добычи на Таросе, этот доклад обретал куда более весомое значение.\n\nФлотская группа \"Рейвенор\", возглавляемая капитаном Дариллианом, командовавшего Легким крейсером класса \"Неустрашимый\" \"Лорд Рейвенор\", завершая антипиратскую миссию на окраинах Дамоклова Залива, обнаружила группу из трех неопознанных кораблей, чьи сигналы перехватил Фрегат класса \"Меч\" типа ВКС-6. Решив, что это могут быть пираты, капитан Да"
+          },
+          {
+            "title": "Легкий крейсер класса \"Неустрашимый\"",
+            "chunk_id": "22bf1ead-b16b-5df6-bed8-e56db56f9dfa",
+            "text": " флот Воителя Кхузора неподалеку от скопления Формоза, и их точные донесения позволили адмиралу Сартусу навязать противнику бой на выгодных для себя условиях.\n\n## Технические характеристики\n\nЛинейные размеры | 4,5 км от носа до кормовых дюз\n0,5 км от борта до борта |\n\nМасса покоя | 20 млн. тонн |\n\nЭкипаж | примерно 65 000 человек |\n\nМакс. ускорение | 4.3 g |\n\nСтандартное вооружение | 2 батареи лёгких макро-орудий 2 макротурели по 2 орудия или нос"
+          }
+        ],
+        "runs": [
+          {
+            "assistant": "multihop",
+            "model": "GigaChat/GigaChat-4-708B-A41",
+            "answer": "4,5 км от носа до кормовых дюз.",
+            "queries": [
+              "Какова длина кораблей класса, к которому относился «Лорд Рейвенор» в Таросской кампании?",
+              "класса \"Неустрашимый\" Неустрашимый длина кораблей",
+              "длина лёгкого крейсера класса Неустрашимый"
+            ],
+            "diagnostics": {
+              "hops": [
+                {
+                  "done": false,
+                  "next_query": "Неустрашимый длина кораблей",
+                  "bridge": "класса \"Неустрашимый\"",
+                  "anchor": "класса \"Неустрашимый\"",
+                  "evidence_ids": [
+                    1
+                  ],
+                  "query": "Какова длина кораблей класса, к которому относился «Лорд Рейвенор» в Таросской кампании?",
+                  "candidate_count": 3,
+                  "selected_chunks": [
+                    "50a102db-bb0f-5f52-82dd-7ca07892ecb3"
+                  ]
+                },
+                {
+                  "done": false,
+                  "next_query": "длина лёгкого крейсера класса Неустрашимый",
+                  "bridge": "Класс «Лорда Рейвенора» определён как лёгкий крейсер «Неустрашимый», но числовая длина в отрывках не найдена",
+                  "anchor": "",
+                  "evidence_ids": [],
+                  "query": "класса \"Неустрашимый\" Неустрашимый длина кораблей",
+                  "candidate_count": 13,
+                  "selected_chunks": [
+                    "22bf1ead-b16b-5df6-bed8-e56db56f9dfa"
+                  ]
+                },
+                {
+                  "done": false,
+                  "next_query": "",
+                  "bridge": "",
+                  "anchor": "",
+                  "evidence_ids": [],
+                  "query": "длина лёгкого крейсера класса Неустрашимый",
+                  "candidate_count": 13,
+                  "selected_chunks": [
+                    "22bf1ead-b16b-5df6-bed8-e56db56f9dfa"
+                  ]
+                }
+              ],
+              "stop": "search_limit",
+              "evidence_windows": {
+                "50a102db-bb0f-5f52-82dd-7ca07892ecb3": [
+                  0,
+                  1000
+                ],
+                "22bf1ead-b16b-5df6-bed8-e56db56f9dfa": [
+                  0,
+                  773
+                ]
+              }
+            },
+            "source_titles": [
+              "Таросская Кампания",
+              "Легкий крейсер класса \"Неустрашимый\""
+            ],
+            "metrics": {
+              "em": 0,
+              "token_f1": 0.5454545454545454,
+              "doc_mrr": 1.0,
+              "doc_recall@1": 0.5,
+              "doc_precision@1": 1.0,
+              "doc_ndcg@1": 1.0,
+              "doc_recall@5": 1.0,
+              "doc_precision@5": 0.4,
+              "doc_ndcg@5": 1.0,
+              "doc_recall@10": 1.0,
+              "doc_precision@10": 0.2,
+              "doc_ndcg@10": 1.0,
+              "chunk_mrr": 1.0,
+              "chunk_recall@1": 0.5,
+              "chunk_precision@1": 1.0,
+              "chunk_ndcg@1": 1.0,
+              "chunk_recall@5": 1.0,
+              "chunk_precision@5": 0.4,
+              "chunk_ndcg@5": 1.0,
+              "chunk_recall@10": 1.0,
+              "chunk_precision@10": 0.2,
+              "chunk_ndcg@10": 1.0,
+              "evidence_recall": 1.0,
+              "joint_evidence_recall": 1
+            }
+          }
+        ],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: (1) установить, что «Лорд Рейвенор» в Таросской кампании — лёгкий крейсер класса «Неустрашимый» (источник 1, цитата точна), (2) взять длину этого класса 4,5 км из технических характеристик (источник 2, цитата точна). Ни один источник по отдельности не даёт ответа, шаги действительно связаны, поэтому needs_multiple_sources=true. Ответ однозначен в заявленных границах (число и единица указаны, альтернативных длин нет). Цитаты дословно совпадают с фрагментами и подтверждают эталон. Hard negatives отсутствуют. Все критерии MultiHopQA выполнены."
+        }
+      },
+      {
+        "candidate": {
+          "question": "Сколько человек в экипаже фрегата класса, к которому принадлежал ВКС‑6 в Таросской кампании?",
+          "gold_answer": "26 000 человек",
+          "aliases": [
+            "26000 человек",
+            "26 000",
+            "26000"
+          ],
+          "evidence": [
+            {
+              "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+              "quote": "сигналы перехватил Фрегат класса \"Меч\" типа ВКС-6"
+            },
+            {
+              "chunk_id": "e56b7bce-30dd-5a3c-af57-72d85555bbca",
+              "quote": "26 000 человек"
+            }
+          ],
+          "label": "answerable",
+          "explanation": "",
+          "gold_points": [
+            "ВКС-6 — фрегат класса «Меч».",
+            "В экипаже фрегата класса «Меч» 26 000 человек."
+          ],
+          "reasoning_steps": [
+            "ВКС-6 — фрегат класса «Меч».",
+            "В экипаже фрегата класса «Меч» 26 000 человек."
+          ],
+          "hard_negative_doc_ids": [],
+          "gold_number": null,
+          "unit": null,
+          "tolerance": 0.0,
+          "gold_entities": [],
+          "derivation": null,
+          "id": "multihopqa-14da810bba040dc5",
+          "dataset": "multihopqa",
+          "gold_doc_ids": [
+            "8b2192f1-15e0-5a90-ae0c-451842dc16c2",
+            "a869c789-7502-5be9-8e0f-08f3b67a04ea"
+          ],
+          "gold_chunk_ids": [
+            "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+            "e56b7bce-30dd-5a3c-af57-72d85555bbca"
+          ],
+          "should_abstain": false,
+          "provenance": {
+            "author_review": "checked"
+          },
+          "split": null
+        },
+        "input_sources": [
+          {
+            "title": "Таросская Кампания",
+            "chunk_id": "50a102db-bb0f-5f52-82dd-7ca07892ecb3",
+            "text": "ая капитаном Дариллианом, командовавшего Легким крейсером класса \"Неустрашимый\" \"Лорд Рейвенор\", завершая антипиратскую миссию на окраинах Дамоклова Залива, обнаружила группу из трех неопознанных кораблей, чьи сигналы перехватил Фрегат класса \"Меч\" типа ВКС-6. Решив, что это могут быть пираты, капитан Дариллиан направил свою группу преследовать цели, в надежде обнаружить пиратскую станцию или точку сбора. Находка, однако, оказалась не тем, на что рассчитывал Дералл"
+          },
+          {
+            "title": "Фрегат «Меч»",
+            "chunk_id": "e56b7bce-30dd-5a3c-af57-72d85555bbca",
+            "text": "су. «Мечи» также нередко встречаются и в пиратских флотилиях.\n\n## Технические характеристики\n\nЛинейные размеры | 1,6 км от носа до кормовых дюз 0,3 км от борта до борта |\n\nМасса покоя | 6 млн. тонн |\n\nЭкипаж | 26 000 человек |\n\nМакс. ускорение | 4,4 g |\n\nСтандартное вооружение | 2 батареи макро-орудий 2 макротурели по 2 орудия |\n\nОборонительные меры | генераторы пустотного щита, класс I турели орудий ПКО, класс I |\n\nИмперский Воен"
+          }
+        ],
+        "runs": [
+          {
+            "assistant": "multihop",
+            "model": "GigaChat/GigaChat-4-708B-A41",
+            "answer": "26 000 человек",
+            "queries": [
+              "Сколько человек в экипаже фрегата класса, к которому принадлежал ВКС‑6 в Таросской кампании?",
+              "Фрегат класса \"Меч\" Меч фрегат класс экипаж численность человек"
+            ],
+            "diagnostics": {
+              "hops": [
+                {
+                  "done": false,
+                  "next_query": "Меч фрегат класс экипаж численность человек",
+                  "bridge": "Фрегат класса \"Меч\"",
+                  "anchor": "Фрегат класса \"Меч\"",
+                  "evidence_ids": [
+                    1
+                  ],
+                  "query": "Сколько человек в экипаже фрегата класса, к которому принадлежал ВКС‑6 в Таросской кампании?",
+                  "candidate_count": 3,
+                  "selected_chunks": [
+                    "50a102db-bb0f-5f52-82dd-7ca07892ecb3"
+                  ]
+                },
+                {
+                  "done": true,
+                  "next_query": "",
+                  "bridge": "ВКС-6 в Таросской кампании был фрегатом класса «Меч», а численность экипажа этого класса прямо указана: 26 000 человек.",
+                  "anchor": "",
+                  "evidence_ids": [
+                    1
+                  ],
+                  "query": "Фрегат класса \"Меч\" Меч фрегат класс экипаж численность человек",
+                  "candidate_count": 13,
+                  "selected_chunks": [
+                    "e56b7bce-30dd-5a3c-af57-72d85555bbca"
+                  ]
+                }
+              ],
+              "stop": "sufficient_evidence",
+              "evidence_windows": {
+                "50a102db-bb0f-5f52-82dd-7ca07892ecb3": [
+                  0,
+                  1000
+                ],
+                "e56b7bce-30dd-5a3c-af57-72d85555bbca": [
+                  1041,
+                  1884
+                ]
+              }
+            },
+            "source_titles": [
+              "Таросская Кампания",
+              "Фрегат «Меч»"
+            ],
+            "metrics": {
+              "em": 1,
+              "token_f1": 1.0,
+              "doc_mrr": 1.0,
+              "doc_recall@1": 0.5,
+              "doc_precision@1": 1.0,
+              "doc_ndcg@1": 1.0,
+              "doc_recall@5": 1.0,
+              "doc_precision@5": 0.4,
+              "doc_ndcg@5": 1.0,
+              "doc_recall@10": 1.0,
+              "doc_precision@10": 0.2,
+              "doc_ndcg@10": 1.0,
+              "chunk_mrr": 1.0,
+              "chunk_recall@1": 0.5,
+              "chunk_precision@1": 1.0,
+              "chunk_ndcg@1": 1.0,
+              "chunk_recall@5": 1.0,
+              "chunk_precision@5": 0.4,
+              "chunk_ndcg@5": 1.0,
+              "chunk_recall@10": 1.0,
+              "chunk_precision@10": 0.2,
+              "chunk_ndcg@10": 1.0,
+              "evidence_recall": 1.0,
+              "joint_evidence_recall": 1
+            }
+          }
+        ],
+        "review": {
+          "accepted": true,
+          "unambiguous": true,
+          "evidence_correct": true,
+          "dataset_fit": true,
+          "needs_multiple_sources": true,
+          "reason": "Вопрос требует двух связанных шагов: (1) определить класс фрегата ВКС-6 из первого источника (класс «Меч»), (2) взять численность экипажа для класса «Меч» из второго источника (26 000 человек). Ни один источник по отдельности не даёт ответа: первый не содержит числа, второй не упоминает ВКС-6. Цитаты точно совпадают с предоставленными фрагментами и подтверждают оба шага. Ответ однозначен в заявленных границах, hard negatives отсутствуют, сущности не выдуманы, информации достаточно, вселенная едина."
+        }
+      }
+    ]
+  },
+  "live_groq_limits": [
+    "tokens per minute",
+    "tokens per day"
+  ],
+  "local_verification": {
+    "pytest_passed": 29,
+    "structurally_verified_examples": 27,
+    "streamlit_health": "ok",
+    "streamlit_compare_and_nested_report_test": "passed"
+  }
+}

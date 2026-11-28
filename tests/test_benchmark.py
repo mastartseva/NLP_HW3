@@ -7,7 +7,7 @@ from warhammer.assistants import REGISTRY, Assistant, Ranking
 from warhammer.core import Answer, Chunk, Hit, Response, settings
 from warhammer.datasets import Draft, Evidence, NumericOperation, as_example, deduplicate, split_examples
 from warhammer.experiment import Run, evaluate, report
-from warhammer.llm import Cache, InvalidLLMOutput, Model, ProviderUnavailable, parse
+from warhammer.llm import Cache, InvalidLLMOutput, Model, ProviderUnavailable, RetryLater, parse
 from warhammer.metrics import exact_match, has_unit, numeric_value, retrieval_metrics, score, token_f1
 
 CHUNK = Chunk(doc_id="d1", chunk_id="c1", title="Фенрис", position=0, char_start=0, char_end=27,
@@ -303,12 +303,18 @@ def test_runner_resumes_and_reports(tmp_path):
 
 def test_streamlit_starts_without_cloud(monkeypatch, tmp_path):
     from streamlit.testing.v1 import AppTest
+    from warhammer.core import write_json
 
     monkeypatch.setattr("warhammer.__main__.DATA", tmp_path)
+    write_json(tmp_path / "results/nested/run/summary.json",
+               [{"assistant": "multihop", "dataset": "multihopqa", "em": 1.0}])
     app = AppTest.from_file("app.py").run()
     assert not app.exception
     assert app.title[0].value == "Warhammer 40K — RAG Research Platform"
     assert len(app.selectbox[0].options) == 7
+    assert [tab.label for tab in app.tabs] == ["QA Assistant", "Compare", "Benchmark Results", "Debug"]
+    assert "nested/run" in next(box for box in app.selectbox if box.label == "Прогон").options
+    assert "em" in next(box for box in app.selectbox if box.label == "Показатель").options
     app.button[0].click().run()
     assert not app.exception
     assert "Введите вопрос" in app.info[0].value
@@ -317,7 +323,6 @@ def test_streamlit_starts_without_cloud(monkeypatch, tmp_path):
 def test_resume_from_judge_quota(tmp_path):
     from warhammer.experiment import blind_reviews, human_agreement
     from warhammer.core import write_json, write_jsonl
-    from warhammer.llm import RetryLater
 
     class OneQuotaFailure(MockLLM):
         async def complete(self, alias, system, payload, usage, schema, **kwargs):
@@ -332,8 +337,7 @@ def test_resume_from_judge_quota(tmp_path):
             "example_counts": {"factqa": 1}, "calibration_fraction": 0}
     write_json(tmp_path / "manifest.json", info)
     store = Run(tmp_path / "observations.sqlite3")
-    with pytest.raises(RetryLater):
-        asyncio.run(evaluate(llm, cfg, MockRetrieval(), store, info, [FACT]))
+    asyncio.run(evaluate(llm, cfg, MockRetrieval(), store, info, [FACT]))
     assert store.get("quota", "naive", FACT.id)["response"]["answer"] == "Фенрис"
     asyncio.run(evaluate(llm, cfg, MockRetrieval(), store, info, [FACT]))
     assert llm.schemas == ["Answer", "429", "Judgment"]
@@ -344,6 +348,30 @@ def test_resume_from_judge_quota(tmp_path):
     write_jsonl(labels, reviews)
     result = human_agreement(tmp_path, labels, 1)
     assert result["n"] == 1 and result["agreement"] == 0.
+
+
+def test_groq_quota_does_not_stop_cloudru(tmp_path):
+    class GroqBlocked(MockLLM):
+        async def complete(self, alias, system, payload, usage, schema, **kwargs):
+            if alias == "groq":
+                raise RetryLater("quota", retry_after=90)
+            return await super().complete(alias, system, payload, usage, schema, **kwargs)
+
+    info = {"id": "quota", "judge": "none", "assistant_ids": ["baseline-groq", "baseline-cloudru"],
+            "example_counts": {"factqa": 1}, "calibration_fraction": 0}
+    store = Run(tmp_path / "quota.sqlite3")
+    asyncio.run(evaluate(GroqBlocked(), settings(), MockRetrieval(), store, info, [FACT]))
+    assert store.get("quota", "baseline-groq", FACT.id)["error"]["retry_after_seconds"] == 90
+    assert store.get("quota", "baseline-cloudru", FACT.id)["status"] == "complete"
+
+
+def test_multihop_preview_does_not_clip_selected_evidence():
+    proof = "Земля — древнее название этого мира."
+    passage = proof + " Другие сведения." * 30
+    second = Hit(chunk=CHUNK.model_copy(update={"chunk_id": "c2", "text": passage}))
+    assistant = Assistant("multihop", MockLLM(), MockRetrieval(), settings().retrieval)
+    chosen = assistant.fit_context([Hit(chunk=CHUNK), second], {"c1": (0, 27), "c2": (45, 100)})
+    assert chosen[1].chunk.text.startswith(proof)
 
 
 def test_semantic_deduplication():

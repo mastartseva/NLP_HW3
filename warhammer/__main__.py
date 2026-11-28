@@ -151,7 +151,7 @@ async def benchmark(cfg, args):
     if json.loads((args.dataset / "manifest.json").read_text())["corpus_sha256"] != corpus:
         raise ValueError("Датасет относится к другой версии чанков")
     retrieval = None
-    async with LLM(Cache(CACHE), namespace=f"benchmark/{corpus}") as llm:
+    async with LLM(Cache(CACHE), namespace=f"benchmark/{corpus}", max_retry_wait=60) as llm:
         spec = REGISTRY | OPTIONAL
         required = {spec[name].model for name in args.assistants}
         if args.judge == "primary":
@@ -174,8 +174,10 @@ async def benchmark(cfg, args):
             try:
                 await evaluate(llm, cfg, retrieval, store, info, examples)
             finally:
-                report(store.rows(info["id"]), info, out)
-            show({"run": info["id"], "path": str(out)})
+                summary = report(store.rows(info["id"]), info, out)
+            show({"run": info["id"], "path": str(out),
+                  "complete": sum(row["complete"] for row in summary),
+                  "pending": sum(row["pending"] for row in summary)})
         finally:
             if retrieval:
                 retrieval.close()

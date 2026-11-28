@@ -165,7 +165,13 @@ class Assistant:
         chosen = []
         remaining = self.cfg.context_chars
         windows = windows or {}
-        for hit in hits[:self.cfg.top_k]:
+        top_hits = hits[:self.cfg.top_k]
+        selected_size = sum(len(hit.chunk.text) + len(hit.chunk.title) + 24 for hit in top_hits
+                            if hit.chunk.chunk_id in windows)
+        # Planner previews guide selection. Preserve the full chosen passages when they fit together.
+        if selected_size <= remaining:
+            windows = {}
+        for hit in top_hits:
             remaining -= len(hit.chunk.title) + 24
             if remaining <= 0:
                 break

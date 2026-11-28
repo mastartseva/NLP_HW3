@@ -23,7 +23,9 @@ class ProviderUnavailable(LLMError):
 
 
 class RetryLater(LLMError):
-    pass
+    def __init__(self, message, retry_after=None):
+        super().__init__(message)
+        self.retry_after = retry_after
 
 
 class InvalidLLMOutput(LLMError):
@@ -108,12 +110,14 @@ def prompt(name):
 
 
 class LLM:
-    def __init__(self, cache: Cache, aliases=None, namespace="interactive", concurrency=1, retries=1):
+    def __init__(self, cache: Cache, aliases=None, namespace="interactive", concurrency=1, retries=1,
+                 max_retry_wait=20):
         self.aliases = models() if aliases is None else aliases
         self.namespace = namespace
         self.cache = cache
         self.semaphore = asyncio.Semaphore(concurrency)
         self.retries = retries
+        self.max_retry_wait = max_retry_wait
         self.clients = {}
         self.last_request = {}
         self.rate_headers = {}
@@ -233,11 +237,11 @@ class LLM:
                     value = decode(content)
                 except APIStatusError as exc:
                     if exc.status_code == 429:
-                        last_error = RetryLater(f"{alias}: достигнут лимит API (HTTP 429)")
                         try:
                             retry_after = max(2.0, float(exc.response.headers.get("retry-after", "2")))
                         except ValueError:
                             retry_after = 2.0
+                        last_error = RetryLater(f"{alias}: достигнут лимит API (HTTP 429)", retry_after)
                     elif exc.status_code >= 500:
                         last_error = RetryLater(f"{alias}: временная ошибка API (HTTP {exc.status_code})")
                     elif (exc.status_code == 400 and schema is not None
@@ -257,6 +261,6 @@ class LLM:
                                          "output_tokens": output_tokens,
                                          "latency": time.perf_counter() - started})
                     return value
-                if attempt == self.retries or retry_after > 20:
+                if attempt == self.retries or retry_after > self.max_retry_wait:
                     raise last_error from None
                 await asyncio.sleep(retry_after)
