@@ -91,3 +91,32 @@ def test_real_qdrant_index_resume(tmp_path):
     write_jsonl(chunks, [chunk("Иная версия", "Текст", 3)])
     with pytest.raises(ValueError, match="устарел"):
         Retrieval(index, chunks, cfg.embedding, cfg.retrieval, embedder=embed)
+
+
+def test_index_at_exact_limit_and_duplicate_ids(tmp_path):
+    cfg = settings().embedding
+    cfg.dimension = 2
+    chunks = tmp_path / "chunks.jsonl"
+    item = chunk("Фенрис", "Снег", 1)
+    write_jsonl(chunks, [item])
+    assert build_index(tmp_path / "index", chunks, cfg, ToyEmbedder(), limit=1)["complete"]
+    write_jsonl(chunks, [item, item])
+    with pytest.raises(ValueError, match="уникальных"):
+        build_index(tmp_path / "duplicates", chunks, cfg, ToyEmbedder())
+
+
+def test_pinned_download_is_checked_before_processing(tmp_path, monkeypatch):
+    from warhammer.corpus import prepare
+
+    cfg = settings().corpus
+    local = tmp_path / "unexpected.parquet"
+    local.write_bytes(b"incorrect snapshot")
+
+    def download(repo, name, *, repo_type, revision):
+        assert (repo, name, repo_type, revision) == (cfg.repo, cfg.parquet_file, "dataset", cfg.revision)
+        return str(local)
+
+    monkeypatch.setattr("huggingface_hub.hf_hub_download", download)
+    with pytest.raises(ValueError, match="SHA-256"):
+        prepare(cfg, tmp_path / "processed", None)
+    assert not (tmp_path / "processed").exists()

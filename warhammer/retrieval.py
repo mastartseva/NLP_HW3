@@ -154,6 +154,8 @@ def build_index(path: Path, chunks_file: Path, cfg, embedder, limit=None, resume
         existing = client.count(COLLECTION, exact=True).count
         if existing < state["processed"] or (state["complete"] and existing != state["processed"]):
             raise ValueError("Счётчик индекса не согласуется с контрольной точкой")
+        if limit is not None and limit < state["processed"]:
+            raise ValueError("В индексе уже больше чанков, чем указано в --limit")
         if state["complete"]:
             return state
         rows = itertools.islice(read_jsonl(chunks_file, Chunk), state["processed"], None)
@@ -164,7 +166,6 @@ def build_index(path: Path, chunks_file: Path, cfg, embedder, limit=None, resume
             size = cfg.batch_size if ceiling is None else min(cfg.batch_size, ceiling)
             batch = list(itertools.islice(rows, size))
             if not batch:
-                state["complete"] = True
                 break
             vectors = embedder.encode([chunk.passage() for chunk in batch], "search_document")
             client.upsert(COLLECTION, points=[
@@ -180,6 +181,11 @@ def build_index(path: Path, chunks_file: Path, cfg, embedder, limit=None, resume
                 write_json(checkpoint, state)
             if batch_no % 25 == 0:
                 LOG.info("Индексировано %s чанков за %.1f с", current, time.perf_counter() - started)
+        if current == 0:
+            raise ValueError("Нельзя завершить индекс для пустого корпуса")
+        if client.count(COLLECTION, exact=True).count != current:
+            raise ValueError("Число уникальных точек Qdrant не совпадает с числом чанков")
+        state["complete"] = next(rows, None) is None
         write_json(checkpoint, state)
         return state
     finally:

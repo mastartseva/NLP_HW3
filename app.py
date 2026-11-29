@@ -14,12 +14,17 @@ st.title("Warhammer 40K — RAG Research Platform")
 cfg = settings()
 stats_file = DATA / "processed/statistics.json"
 if stats_file.exists():
-    stats = json.loads(stats_file.read_text())
-    columns = st.columns(3)
-    for column, label, value in zip(columns, ["Статьи", "Чанки", "Страницы PDF"],
-                                    [stats.get("documents"), stats.get("chunks"), stats.get("pdf_pages")]):
-        if value is not None:
-            column.metric(label, f"{value:,}".replace(",", "\u202f"))
+    try:
+        stats = json.loads(stats_file.read_text(encoding="utf-8"))
+        values = [stats.get(key) for key in ("documents", "chunks", "pdf_pages")]
+        if any(value is not None and type(value) is not int for value in values):
+            raise ValueError("Некорректные счётчики корпуса")
+    except (OSError, ValueError, AttributeError):
+        st.warning("Статистика корпуса недоступна. Проверьте processed/statistics.json.")
+    else:
+        for column, label, value in zip(st.columns(3), ["Статьи", "Чанки", "Страницы PDF"], values):
+            if value is not None:
+                column.metric(label, f"{value:,}".replace(",", "\u202f"))
 
 qa, compare, results, debug = st.tabs(["QA Assistant", "Compare", "Benchmark Results", "Debug"])
 
@@ -114,7 +119,8 @@ with compare:
                     for source in result.sources:
                         st.text(source.title)
 
-with results:
+
+def render_results():
     reports_dir = DATA / "results"
     paths = sorted(reports_dir.rglob("summary.json"))
     search = DATA / "results/retrieval-only.json"
@@ -143,11 +149,11 @@ with results:
         filtered = [row for row in entries if row["dataset"] in subset]
         if filtered:
             frame = pd.DataFrame(filtered).drop(columns="metric_counts", errors="ignore")
-            st.dataframe(frame, use_container_width=True, hide_index=True)
+            st.dataframe(frame, width="stretch", hide_index=True)
             from warhammer.experiment import SUMMARY_FIELDS
             selected_dataset = st.selectbox("Метрика по датасету", subset)
             dataset_rows = frame.loc[frame.dataset == selected_dataset]
-            metrics = [SUMMARY_FIELDS[selected_dataset], "em", "joint_evidence_recall", "abstention_f1"]
+            metrics = [SUMMARY_FIELDS[selected_dataset], "em", "joint_evidence_recall", "all_context_quotes", "abstention_f1"]
             available = list(dict.fromkeys(metric for metric in metrics
                                           if metric in dataset_rows and dataset_rows[metric].notna().any()))
             if available:
@@ -159,7 +165,13 @@ with results:
             if error_file.exists():
                 with st.expander("Примеры ошибок"):
                     st.dataframe([row for row in json.loads(error_file.read_text()) if row["dataset"] in subset],
-                                 use_container_width=True, hide_index=True)
+                                 width="stretch", hide_index=True)
+
+with results:
+    try:
+        render_results()
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        st.warning("Не удалось прочитать отчёт. Проверьте JSON-файлы выбранного прогона.")
 
 with debug:
     response = st.session_state.get("response")
@@ -171,7 +183,7 @@ with debug:
             st.text(query)
         if response.retrieved:
             st.dataframe([{"title": hit.chunk.title, "chunk_id": hit.chunk.chunk_id, **hit.scores}
-                          for hit in response.retrieved], hide_index=True, use_container_width=True)
+                          for hit in response.retrieved], hide_index=True, width="stretch")
         with st.expander("Контекст, переданный модели"):
             for hit in response.context:
                 st.markdown(f"**{hit.chunk.title}**")

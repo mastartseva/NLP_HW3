@@ -134,8 +134,11 @@ def score(example, response, verdict=None, has_retrieval=False):
     if example.dataset == "multihopqa" and has_retrieval:
         retrieved = {hit.chunk.chunk_id: hit.chunk.text for hit in response.context}
         covered = sum(item.quote in retrieved.get(item.chunk_id, "") for item in example.evidence)
+        quote_hits = sum(any(item.quote in text for text in retrieved.values()) for item in example.evidence)
         result.update(evidence_recall=covered / len(example.evidence),
-                      joint_evidence_recall=int(covered == len(example.evidence)))
+                      joint_evidence_recall=int(covered == len(example.evidence)),
+                      context_quote_recall=quote_hits / len(example.evidence),
+                      all_context_quotes=int(quote_hits == len(example.evidence)))
     if example.dataset == "numericqa":
         number, suffix = numeric_value(response.answer) if not response.abstained else (None, "")
         error = abs(number - example.gold_number) if number is not None else None

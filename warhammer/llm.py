@@ -1,10 +1,13 @@
 import asyncio
 import json
+import math
 import os
 import re
 import sqlite3
 import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import yaml
@@ -26,6 +29,20 @@ class RetryLater(LLMError):
     def __init__(self, message, retry_after=None):
         super().__init__(message)
         self.retry_after = retry_after
+
+
+def retry_delay(header):
+    if not header:
+        return 2.0
+    try:
+        seconds = float(header)
+    except ValueError:
+        try:
+            deadline = parsedate_to_datetime(header)
+            seconds = (deadline - datetime.now(timezone.utc)).total_seconds()
+        except (TypeError, ValueError, OverflowError):
+            return 2.0
+    return max(2.0, seconds) if math.isfinite(seconds) else 2.0
 
 
 class InvalidLLMOutput(LLMError):
@@ -237,13 +254,11 @@ class LLM:
                     value = decode(content)
                 except APIStatusError as exc:
                     if exc.status_code == 429:
-                        try:
-                            retry_after = max(2.0, float(exc.response.headers.get("retry-after", "2")))
-                        except ValueError:
-                            retry_after = 2.0
+                        retry_after = retry_delay(exc.response.headers.get("retry-after"))
                         last_error = RetryLater(f"{alias}: достигнут лимит API (HTTP 429)", retry_after)
                     elif exc.status_code >= 500:
-                        last_error = RetryLater(f"{alias}: временная ошибка API (HTTP {exc.status_code})")
+                        retry_after = retry_delay(exc.response.headers.get("retry-after"))
+                        last_error = RetryLater(f"{alias}: временная ошибка API (HTTP {exc.status_code})", retry_after)
                     elif (exc.status_code == 400 and schema is not None
                           and alias in {"groq", "groq120"}
                           and exc.code in {"tool_use_failed", "json_validate_failed"}):

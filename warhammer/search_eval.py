@@ -1,23 +1,18 @@
-import json
 import time
 from collections import defaultdict
 
 import numpy as np
 
 from .core import Chunk, file_hash, read_jsonl
-from .experiment import dataset_rows
+from .experiment import load_dataset_snapshot, select_examples
 from .metrics import retrieval_metrics
 from .retrieval import BM25
 
 
 def run_search_eval(dataset, chunks_file, split, limit, k, retriever=None):
     corpus_sha = file_hash(chunks_file)
-    dataset_meta = json.loads((dataset / "manifest.json").read_text())
-    if dataset_meta["corpus_sha256"] != corpus_sha:
-        raise ValueError("Датасет относится к другой версии чанков")
-    examples = [example for example in dataset_rows(dataset, split, limit) if example.dataset == "retrievalqa"]
-    if not examples:
-        raise ValueError("Нет вопросов RetrievalQA для указанного разбиения")
+    dataset_meta, rows = load_dataset_snapshot(dataset, corpus_sha)
+    examples = select_examples(rows, split, limit, ("retrievalqa",))
     bm25 = retriever.bm25 if retriever else BM25(list(read_jsonl(chunks_file, Chunk)))
     searches = {"bm25": bm25.search}
     if retriever:

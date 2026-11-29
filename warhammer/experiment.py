@@ -48,20 +48,50 @@ class Run:
         return [json.loads(row[0]) for row in rows]
 
 
-def dataset_rows(path, split, maximum):
-    examples = []
+def load_dataset_snapshot(path, corpus_sha):
+    metadata = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if not isinstance(metadata, dict) or not {"corpus_sha256", "counts", "version"} <= metadata.keys():
+        raise ValueError("Неверный формат манифеста датасета")
+    if metadata["corpus_sha256"] != corpus_sha:
+        raise ValueError("Датасет относится к другой версии чанков")
+    rows = []
+    counts = {kind: {} for kind in KINDS}
+    doc_splits = {}
+    ids = set()
     for kind in KINDS:
-        rows = list(read_jsonl(path.joinpath(kind, f"{split}.jsonl"), Example))
-        if any(item.dataset != kind or item.split != split for item in rows):
-            raise ValueError(f"В {kind}/{split} найдены чужие записи")
-        examples.extend(rows[:maximum])
-    if not examples or len({item.id for item in examples}) != len(examples):
-        raise ValueError("Пустая выборка или повторяющиеся идентификаторы")
-    return examples
+        for split in ("dev", "test"):
+            partition = list(read_jsonl(path / kind / f"{split}.jsonl", Example))
+            counts[kind][split] = len(partition)
+            for item in partition:
+                if item.dataset != kind or item.split != split:
+                    raise ValueError(f"В {kind}/{split} найдены чужие записи")
+                if item.id in ids:
+                    raise ValueError(f"Повторный идентификатор вопроса {item.id}")
+                ids.add(item.id)
+                for doc in item.gold_doc_ids:
+                    if doc_splits.setdefault(doc, split) != split:
+                        raise ValueError("Есть пересечение исходных документов dev и test")
+            rows.extend(partition)
+    ordered = sorted(rows, key=lambda item: (item.dataset, item.split, item.id))
+    if metadata["version"] != fingerprint([x.model_dump(mode="json") for x in ordered]):
+        raise ValueError("Контрольная сумма набора примеров изменилась")
+    if counts != metadata["counts"]:
+        raise ValueError("Число примеров не совпадает с манифестом")
+    return metadata, rows
+
+
+def select_examples(rows, split, maximum, kinds=KINDS):
+    selected = []
+    for kind in kinds:
+        partition = [item for item in rows if item.dataset == kind and item.split == split]
+        selected.extend(partition[:maximum])
+    if not selected:
+        raise ValueError("В выбранной части датасета нет вопросов указанных типов")
+    return selected
 
 
 def manifest(cfg, examples, split, corpus_sha, indexes, llm, assistants, judge_mode, calibration):
-    assets = sorted([*ROOT.glob("prompts/*.txt"), *ROOT.glob("warhammer/*.py")])
+    assets = sorted([ROOT / "requirements.txt", *ROOT.glob("prompts/*.txt"), *ROOT.glob("warhammer/*.py")])
     result = {"config": cfg.model_dump(mode="json"), "split": split, "examples": [x.id for x in examples],
               "dataset_sha256": fingerprint([x.model_dump(mode="json") for x in examples]),
               "corpus_sha256": corpus_sha, "index": indexes, "assistant_ids": assistants,
