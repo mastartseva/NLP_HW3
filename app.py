@@ -7,6 +7,7 @@ import streamlit as st
 from warhammer.__main__ import CACHE, DATA, setup_retrieval
 from warhammer.assistants import REGISTRY, Assistant
 from warhammer.core import ROOT, settings
+from warhammer.e5 import encoder_profile, retrieval_settings
 from warhammer.llm import Cache, LLM, LLMError, ProviderUnavailable, models
 
 st.set_page_config(page_title="Warhammer 40K — RAG Research Platform", layout="wide")
@@ -14,7 +15,7 @@ st.html("""<style>
 button[data-testid="stBaseButton-primaryFormSubmit"] { color: #171b22; }
 </style>""")
 st.title("Warhammer 40K — RAG Research Platform")
-cfg = settings()
+cfg = retrieval_settings(settings())
 stats_file = DATA / "processed/statistics.json"
 if stats_file.exists():
     try:
@@ -76,7 +77,7 @@ with qa:
         response = st.session_state.get("response")
         local_search = st.session_state.get("local_search")
         if local_search:
-            st.caption(f"Гибридный поиск · {local_search[0]}")
+            st.caption(f"{cfg.embedding.model} · гибридный поиск · {local_search[0]}")
             st.write(f"Найдено фрагментов: {len(local_search[1])}")
         if response:
             st.divider()
@@ -99,7 +100,7 @@ with qa:
                         st.link_button("Открыть источник", source.source_url)
                     st.text(source.text)
         else:
-            st.caption("Здесь появятся цитаты ответа.")
+            st.caption("Здесь появятся найденные фрагменты и источники ответа.")
 
 with compare:
     with st.form("compare", border=False):
@@ -143,7 +144,9 @@ def render_results():
     paths = sorted(reports_dir.rglob("summary.json"))
     available_splits = {}
     for split in ("dev", "test"):
-        for name in (f"retrieval-full-{split}.json", f"retrieval-{split}-local.json"):
+        names = ([f"retrieval-e5-{split}.json"] if encoder_profile() == "e5" else
+                 [f"retrieval-full-{split}.json", f"retrieval-{split}-local.json"])
+        for name in names:
             candidate = ROOT / "results" / name
             if candidate.exists():
                 available_splits[split] = candidate
@@ -157,6 +160,9 @@ def render_results():
         run = json.loads(search.read_text())
         st.subheader("Поиск · RetrievalQA")
         st.caption(f"{run['split']} · {run['examples']} вопросов · глубина {run['depth']}")
+        embed = run.get("embedding")
+        if embed:
+            st.caption(f"Векторная модель · {embed['model']}")
         rows = []
         for method, values in run["summary"].items():
             for namespace, level in [("doc", "Документы"), ("chunk", "Чанки")]:

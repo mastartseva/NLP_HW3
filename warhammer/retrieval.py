@@ -80,6 +80,12 @@ class Frida:
             return vectors.numpy()
 
 
+def create_embedder(cfg):
+    from .e5 import E5, MODEL
+
+    return E5(cfg) if cfg.model == MODEL else Frida(cfg)
+
+
 def terms(text: str):
     return re.findall(r"[^\W_]+", text.casefold().replace("ё", "е"))
 
@@ -210,7 +216,7 @@ class Retrieval:
             raise ValueError("Индекс устарел. Пересоберите его под новой версией корпуса.")
         if not state["complete"] and not allow_partial:
             raise ValueError("Индекс ещё не завершён")
-        self.embedder = embedder if embedder is not None else Frida(vectors_cfg)
+        self.embedder = embedder if embedder is not None else create_embedder(vectors_cfg)
         self.client = QdrantClient(path=str(path))
         try:
             if self.client.count(COLLECTION, exact=True).count != state["processed"]:

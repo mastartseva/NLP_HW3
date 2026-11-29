@@ -20,12 +20,13 @@ from .experiment import (
     Run, blind_reviews, evaluate, human_agreement, load_dataset_snapshot, manifest, report, select_examples,
 )
 from .llm import Cache, LLM, LLMError, Usage, prompt
-from .retrieval import Frida, Retrieval, build_index, tokenizer_for
+from .e5 import encoder_profile, retrieval_settings
+from .retrieval import Retrieval, build_index, create_embedder, tokenizer_for
 from .search_eval import run_search_eval
 
 PROCESSED = DATA / "processed"
 CHUNKS = PROCESSED / "chunks.jsonl"
-INDEX = DATA / "index"
+INDEX = DATA / ("index-e5" if encoder_profile() == "e5" else "index")
 CACHE = DATA / "cache/llm.sqlite3"
 BENCHMARKS = DATA / "benchmark"
 PILOT = ROOT / "benchmarks/pilot"
@@ -57,6 +58,9 @@ def arguments():
     index = commands.add_parser("index", help="Продолжить или собрать индекс Qdrant")
     index.add_argument("--path", type=Path, default=INDEX)
     index.add_argument("--limit", type=positive, help="Максимум чанков в указанном индексе")
+    verify = commands.add_parser("verify-index", help="Сверить все точки Qdrant с корпусом")
+    verify.add_argument("--index", type=Path, default=INDEX)
+    verify.add_argument("--out", type=Path)
     api = commands.add_parser("smoke-api", help="Проверить модель и один структурированный ответ")
     api.add_argument("provider", choices=["groq", "groq120", "cloudru", "ollama"])
     qa = commands.add_parser("ask", help="Запросить ответ ассистента")
@@ -138,7 +142,7 @@ async def generation(cfg, args):
     async with LLM(Cache(CACHE), namespace=f"generation/{file_hash(CHUNKS)}") as llm:
         for alias in {cfg.benchmark.generator, cfg.benchmark.validator}:
             llm.aliases[alias].credentials()
-        embedder = None if args.skip_semantic_dedup else lambda: Frida(cfg.embedding)
+        embedder = None if args.skip_semantic_dedup else lambda: create_embedder(cfg.embedding)
         show(await generate(llm, CHUNKS, args.out, cfg.benchmark, args.per_kind,
                             file_hash(CHUNKS), load_embedder=embedder))
 
@@ -207,6 +211,8 @@ def main():
     args = arguments()
     try:
         cfg = settings(args.config)
+        if args.command in {"index", "verify-index", "ask", "generate", "search-eval", "benchmark"}:
+            cfg = retrieval_settings(cfg)
         if args.command == "prepare":
             path = args.parquet or DATA / "raw/warhammer40k.parquet"
             show(prepare(cfg.corpus, PROCESSED, path if path.exists() or args.parquet else None))
@@ -226,11 +232,18 @@ def main():
             if not CHUNKS.exists():
                 raise FileNotFoundError(CHUNKS)
             started = time.perf_counter()
-            frida = Frida(cfg.embedding)
-            logging.info("FRIDA device=%s", frida.device)
-            state = build_index(args.path, CHUNKS, cfg.embedding, frida, limit=args.limit)
-            show({**state, "device": frida.device, "elapsed_seconds": time.perf_counter() - started,
+            encoder = create_embedder(cfg.embedding)
+            logging.info("%s device=%s", cfg.embedding.model, encoder.device)
+            state = build_index(args.path, CHUNKS, cfg.embedding, encoder, limit=args.limit)
+            show({**state, "device": encoder.device, "elapsed_seconds": time.perf_counter() - started,
                   "max_rss_platform_units": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss})
+        elif args.command == "verify-index":
+            from .index_check import verify_index
+
+            result = verify_index(args.index, CHUNKS, cfg.embedding)
+            if args.out:
+                write_json(args.out, result)
+            show(result)
         elif args.command == "smoke-api":
             asyncio.run(api_smoke(args.provider))
         elif args.command == "ask":
@@ -242,6 +255,7 @@ def main():
             try:
                 result = run_search_eval(args.dataset, CHUNKS, args.split, args.per_kind,
                                          cfg.retrieval.rank_depth, retriever)
+                result["embedding"] = cfg.embedding.model_dump() if retriever else None
                 write_json(args.out, result)
                 show(result["summary"])
             finally:

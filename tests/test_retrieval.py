@@ -5,6 +5,7 @@ import pytest
 
 from warhammer.core import Chunk, Document, Hit, settings, write_jsonl
 from warhammer.corpus import chunks_for, clean, clean_rows
+from warhammer.index_check import verify_index
 from warhammer.retrieval import BM25, Retrieval, build_index, fuse
 
 
@@ -82,12 +83,20 @@ def test_real_qdrant_index_resume(tmp_path):
         Retrieval(index, chunks, cfg.embedding, cfg.retrieval, embedder=embed)
     assert build_index(index, chunks, cfg.embedding, embed)["complete"]
     assert build_index(index, chunks, cfg.embedding, embed)["processed"] == 2
+    assert verify_index(index, chunks, cfg.embedding)["verified_ids_payloads_vectors"] == 2
     lookup = Retrieval(index, chunks, cfg.embedding, cfg.retrieval, embedder=embed)
     try:
         assert lookup.dense("Фенрис", 2)[0].chunk.title == "Фенрис"
         assert lookup.hybrid("Фенрис", 2)[0].chunk.title == "Фенрис"
     finally:
         lookup.close()
+    from contextlib import closing
+    from qdrant_client import QdrantClient
+
+    with closing(QdrantClient(path=str(index))) as client:
+        client.set_payload("passages", {"title": "ошибка хранения"}, [chunk("Фенрис", "Волки", 1).chunk_id])
+    with pytest.raises(ValueError, match="содержимое"):
+        verify_index(index, chunks, cfg.embedding)
     write_jsonl(chunks, [chunk("Иная версия", "Текст", 3)])
     with pytest.raises(ValueError, match="устарел"):
         Retrieval(index, chunks, cfg.embedding, cfg.retrieval, embedder=embed)
@@ -120,3 +129,17 @@ def test_pinned_download_is_checked_before_processing(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="SHA-256"):
         prepare(cfg, tmp_path / "processed", None)
     assert not (tmp_path / "processed").exists()
+
+
+def test_e5_profile_keeps_frida_corpus_and_index_separate(monkeypatch, tmp_path):
+    from warhammer.e5 import MODEL, retrieval_settings
+    from warhammer.retrieval import index_identity
+
+    monkeypatch.setenv("WARHAMMER_ENCODER", "e5")
+    cfg = settings()
+    alt = retrieval_settings(cfg)
+    assert (alt.embedding.model, alt.embedding.dimension) == (MODEL, 384)
+    assert cfg.embedding.model == "ai-forever/FRIDA"
+    chunks = tmp_path / "chunks.jsonl"
+    write_jsonl(chunks, [chunk("Фенрис", "Волки", 1)])
+    assert index_identity(chunks, cfg.embedding) != index_identity(chunks, alt.embedding)
