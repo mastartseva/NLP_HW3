@@ -45,7 +45,9 @@ class Frida:
         self.lock = threading.Lock()
         self.tokenizer = tokenizer_for(cfg)
         name, kwargs = model_location(cfg)
-        self.model = T5EncoderModel.from_pretrained(name, use_safetensors=True, **kwargs).eval()
+        # Load half-sized weights before moving them to unified GPU memory.
+        dtype = torch.float16 if self.device == "mps" else torch.float32
+        self.model = T5EncoderModel.from_pretrained(name, dtype=dtype, use_safetensors=True, **kwargs).eval()
         try:
             self.model.to(self.device)
         except (RuntimeError, NotImplementedError):
@@ -58,7 +60,7 @@ class Frida:
     def _fallback(self):
         LOG.warning("FRIDA не смогла продолжить на MPS. Использую CPU.")
         self.device = "cpu"
-        self.model.to("cpu")
+        self.model.to(device="cpu", dtype=self.torch.float32)
 
     def encode(self, texts: list[str], task: str):
         torch = self.torch
@@ -72,7 +74,10 @@ class Frida:
                     raise
                 self._fallback()
                 output = self.model(**inputs.to("cpu")).last_hidden_state[:, 0]
-            return torch.nn.functional.normalize(output.float(), p=2, dim=1).cpu().numpy()
+            vectors = torch.nn.functional.normalize(output.float(), p=2, dim=1).cpu()
+            if not torch.isfinite(vectors).all():
+                raise ValueError("Энкодер вернул неконечный вектор")
+            return vectors.numpy()
 
 
 def terms(text: str):

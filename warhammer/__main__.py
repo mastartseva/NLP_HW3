@@ -105,6 +105,8 @@ class Smoke(BaseModel):
 
 
 def setup_retrieval(cfg, path=INDEX, allow_partial=False):
+    if not (path / "checkpoint.json").is_file():
+        raise FileNotFoundError("Индекс отсутствует. Для сборки выполните python -m warhammer index.")
     return Retrieval(path, CHUNKS, cfg.embedding, cfg.retrieval, allow_partial=allow_partial)
 
 

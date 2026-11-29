@@ -7,9 +7,12 @@ import streamlit as st
 from warhammer.__main__ import CACHE, DATA, setup_retrieval
 from warhammer.assistants import REGISTRY, Assistant
 from warhammer.core import ROOT, settings
-from warhammer.llm import Cache, LLM, LLMError, models
+from warhammer.llm import Cache, LLM, LLMError, ProviderUnavailable, models
 
 st.set_page_config(page_title="Warhammer 40K — RAG Research Platform", layout="wide")
+st.html("""<style>
+button[data-testid="stBaseButton-primaryFormSubmit"] { color: #171b22; }
+</style>""")
 st.title("Warhammer 40K — RAG Research Platform")
 cfg = settings()
 stats_file = DATA / "processed/statistics.json"
@@ -51,17 +54,30 @@ with qa:
         with st.form("qa", border=False):
             question = st.text_area("Вопрос", placeholder="Кто такой Робут Жиллиман?", max_chars=600)
             submitted = st.form_submit_button("Получить ответ", type="primary")
-        if submitted:
+            search_only = st.form_submit_button("Найти источники без LLM")
+        if submitted or search_only:
             st.session_state.pop("response", None)
+            st.session_state.pop("local_search", None)
             if not question.strip():
                 st.info("Введите вопрос по вселенной Warhammer 40,000.")
             else:
                 try:
                     with st.spinner("Выполняю запрос…"):
-                        st.session_state.response = asyncio.run(run_answer(selected, question))
+                        if search_only:
+                            search = retrieval_session(cfg.model_dump_json())
+                            hits = search.hybrid(question.strip(), cfg.retrieval.rank_depth)[:cfg.retrieval.top_k]
+                            st.session_state.local_search = (question.strip(), [hit.chunk for hit in hits])
+                        else:
+                            st.session_state.response = asyncio.run(run_answer(selected, question))
+                except ProviderUnavailable as error:
+                    st.warning(f"{error}. Для локального поиска выберите «Найти источники без LLM».")
                 except (LLMError, OSError, ValueError, RuntimeError) as error:
                     st.error(str(error))
         response = st.session_state.get("response")
+        local_search = st.session_state.get("local_search")
+        if local_search:
+            st.caption(f"Гибридный поиск · {local_search[0]}")
+            st.write(f"Найдено фрагментов: {len(local_search[1])}")
         if response:
             st.divider()
             st.subheader(REGISTRY[response.assistant_id].name)
@@ -71,10 +87,12 @@ with qa:
                        f"{response.cache_hits} из кеша")
     with right:
         st.subheader("Источники")
-        if response:
-            if not response.sources:
-                st.caption("Для этого ответа цитат нет.")
-            for source in response.sources:
+        if response or local_search:
+            sources = response.sources if response else local_search[1]
+            if not sources:
+                st.caption("Совпадений нет. Попробуйте другую формулировку." if local_search
+                           else "Для этого ответа цитат нет.")
+            for source in sources:
                 with st.expander(source.title):
                     st.caption(source.chunk_id)
                     if source.source_url:
@@ -123,10 +141,19 @@ with compare:
 def render_results():
     reports_dir = DATA / "results"
     paths = sorted(reports_dir.rglob("summary.json"))
-    search = DATA / "results/retrieval-only.json"
-    if not search.exists():
-        search = ROOT / "results/retrieval-dev-local.json"
-    if search.exists():
+    available_splits = {}
+    for split in ("dev", "test"):
+        for name in (f"retrieval-full-{split}.json", f"retrieval-{split}-local.json"):
+            candidate = ROOT / "results" / name
+            if candidate.exists():
+                available_splits[split] = candidate
+                break
+    local_report = reports_dir / "retrieval-only.json"
+    if local_report.exists():
+        available_splits = {"Локальный прогон": local_report, **available_splits}
+    selected_split = st.selectbox("Выборка RetrievalQA", list(available_splits)) if available_splits else None
+    search = available_splits.get(selected_split)
+    if search:
         run = json.loads(search.read_text())
         st.subheader("Поиск · RetrievalQA")
         st.caption(f"{run['split']} · {run['examples']} вопросов · глубина {run['depth']}")

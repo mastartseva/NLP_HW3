@@ -417,3 +417,36 @@ def test_multihop_quote_in_overlapping_chunk():
     response.context.pop()
     result = score(example, response, has_retrieval=True)
     assert result["context_quote_recall"] == .5 and result["all_context_quotes"] == 0
+
+
+def test_streamlit_search_answer_debug_and_compare(monkeypatch, tmp_path):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setattr("warhammer.__main__.DATA", tmp_path)
+    monkeypatch.setattr("warhammer.__main__.CACHE", tmp_path / "ui.sqlite3")
+    monkeypatch.setattr("warhammer.__main__.setup_retrieval", lambda _: MockRetrieval())
+    monkeypatch.setattr("warhammer.llm.Model.credentials", lambda _: "fixture")
+    monkeypatch.setattr("warhammer.llm.LLM.complete", MockLLM().complete)
+    app = AppTest.from_file(ROOT / "app.py", default_timeout=15).run()
+
+    def click(label):
+        next(b for b in app.button if b.label == label).click().run()
+        assert not app.exception
+
+    app.text_area[0].input("Где живут волки?")
+    click("Найти источники без LLM")
+    assert app.session_state["local_search"][1] == [CHUNK]
+    assert CHUNK.text in [item.value for item in app.text]
+    click("Получить ответ")
+    assert app.session_state["response"].answer == "Фенрис"
+    assert app.session_state["response"].sources == [CHUNK]
+    assert "Контекст, переданный модели" in [item.label for item in app.expander]
+    assert "local_search" not in app.session_state
+    app.text_area[1].input("Где живут волки?")
+    click("Сравнить")
+    compared = app.session_state["comparison"]
+    assert set(compared) == {"naive", "multihop"}
+    assert all(item.answer == "Фенрис" for item in compared.values())
+    app.text_area[0].input(" ")
+    click("Получить ответ")
+    assert "response" not in app.session_state
