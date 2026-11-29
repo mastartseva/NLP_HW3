@@ -1,0 +1,70 @@
+{
+  "verified_utc": "2026-11-29T13:06:34.374403+00:00",
+  "index_report": "index-e5-full.json",
+  "hardware": "Apple M1 / 8 GiB",
+  "embedding_files_sha256": {
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+  },
+  "onnxruntime": "1.31.0",
+  "qdrant_client": "1.15.1",
+  "index_wall_seconds": 1574.5905590420007,
+  "resource_sampling": {
+    "interval_seconds": 8,
+    "samples": 194,
+    "minimum_system_free_percent": 33,
+    "maximum_system_pressure_level": 2,
+    "minimum_disk_free_mib": 7357,
+    "maximum_system_swap_used_mib": 3318.38
+  },
+  "frida_local": {
+    "processed": 976,
+    "complete": false,
+    "cpu_vs_mps_fp16_min_cosine_first_eight": 0.9999997954414238
+  },
+  "brute_force_cosine": {
+    "candidates_per_query": 16559,
+    "queries": [
+      {
+        "split": "dev",
+        "query_id": "retrievalqa-00d9555086b99ddf",
+        "k": 10,
+        "matching_ids": 10,
+        "max_rank_score_difference": 0.0,
+        "max_reported_score_difference": 1.38435238938861e-07
+      },
+      {
+        "split": "dev",
+        "query_id": "retrievalqa-0903d55f1a14c337",
+        "k": 10,
+        "matching_ids": 10,
+        "max_rank_score_difference": 0.0,
+        "max_reported_score_difference": 9.745295503904572e-08
+      },
+      {
+        "split": "dev",
+        "query_id": "retrievalqa-3c9d25421f89a483",
+        "k": 10,
+        "matching_ids": 10,
+        "max_rank_score_difference": 0.0,
+        "max_reported_score_difference": 1.8547815039404725e-07
+      },
+      {
+        "split": "dev",
+        "query_id": "retrievalqa-dd591b8645a85854",
+        "k": 10,
+        "matching_ids": 10,
+        "max_rank_score_difference": 0.0,
+        "max_reported_score_difference": 6.18273070518427e-08
+      },
+      {
+        "split": "test",
+        "query_id": "retrievalqa-9e7e89a18e372344",
+        "k": 10,
+        "matching_ids": 10,
+        "max_rank_score_difference": 0.0,
+        "max_reported_score_difference": 8.936489526156777e-08
+      }
+    ]
+  }
+}

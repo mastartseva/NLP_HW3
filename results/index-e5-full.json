@@ -1,0 +1,10 @@
+{
+  "complete": true,
+  "verified_ids_payloads_vectors": 16559,
+  "dimension": 384,
+  "model": "Xenova/multilingual-e5-small",
+  "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "chunks_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "index_identity": "b6d8e750890b2de806a43a715580e5c11c2f4a2d3ccffff0e8796403d11bb32d",
+  "maximum_unit_norm_error": 1.7881393432617188e-07
+}
