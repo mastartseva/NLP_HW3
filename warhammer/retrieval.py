@@ -45,7 +45,9 @@ class Frida:
         self.lock = threading.Lock()
         self.tokenizer = tokenizer_for(cfg)
         name, kwargs = model_location(cfg)
-        self.model = T5EncoderModel.from_pretrained(name, use_safetensors=True, **kwargs).eval()
+        # Load half-sized weights before moving them to unified GPU memory.
+        dtype = torch.float16 if self.device == "mps" else torch.float32
+        self.model = T5EncoderModel.from_pretrained(name, dtype=dtype, use_safetensors=True, **kwargs).eval()
         try:
             self.model.to(self.device)
         except (RuntimeError, NotImplementedError):
@@ -58,7 +60,7 @@ class Frida:
     def _fallback(self):
         LOG.warning("FRIDA не смогла продолжить на MPS. Использую CPU.")
         self.device = "cpu"
-        self.model.to("cpu")
+        self.model.to(device="cpu", dtype=self.torch.float32)
 
     def encode(self, texts: list[str], task: str):
         torch = self.torch
@@ -72,7 +74,16 @@ class Frida:
                     raise
                 self._fallback()
                 output = self.model(**inputs.to("cpu")).last_hidden_state[:, 0]
-            return torch.nn.functional.normalize(output.float(), p=2, dim=1).cpu().numpy()
+            vectors = torch.nn.functional.normalize(output.float(), p=2, dim=1).cpu()
+            if not torch.isfinite(vectors).all():
+                raise ValueError("Энкодер вернул неконечный вектор")
+            return vectors.numpy()
+
+
+def create_embedder(cfg):
+    from .e5 import E5, MODEL
+
+    return E5(cfg) if cfg.model == MODEL else Frida(cfg)
 
 
 def terms(text: str):
@@ -154,6 +165,8 @@ def build_index(path: Path, chunks_file: Path, cfg, embedder, limit=None, resume
         existing = client.count(COLLECTION, exact=True).count
         if existing < state["processed"] or (state["complete"] and existing != state["processed"]):
             raise ValueError("Счётчик индекса не согласуется с контрольной точкой")
+        if limit is not None and limit < state["processed"]:
+            raise ValueError("В индексе уже больше чанков, чем указано в --limit")
         if state["complete"]:
             return state
         rows = itertools.islice(read_jsonl(chunks_file, Chunk), state["processed"], None)
@@ -164,7 +177,6 @@ def build_index(path: Path, chunks_file: Path, cfg, embedder, limit=None, resume
             size = cfg.batch_size if ceiling is None else min(cfg.batch_size, ceiling)
             batch = list(itertools.islice(rows, size))
             if not batch:
-                state["complete"] = True
                 break
             vectors = embedder.encode([chunk.passage() for chunk in batch], "search_document")
             client.upsert(COLLECTION, points=[
@@ -180,6 +192,11 @@ def build_index(path: Path, chunks_file: Path, cfg, embedder, limit=None, resume
                 write_json(checkpoint, state)
             if batch_no % 25 == 0:
                 LOG.info("Индексировано %s чанков за %.1f с", current, time.perf_counter() - started)
+        if current == 0:
+            raise ValueError("Нельзя завершить индекс для пустого корпуса")
+        if client.count(COLLECTION, exact=True).count != current:
+            raise ValueError("Число уникальных точек Qdrant не совпадает с числом чанков")
+        state["complete"] = next(rows, None) is None
         write_json(checkpoint, state)
         return state
     finally:
@@ -199,7 +216,7 @@ class Retrieval:
             raise ValueError("Индекс устарел. Пересоберите его под новой версией корпуса.")
         if not state["complete"] and not allow_partial:
             raise ValueError("Индекс ещё не завершён")
-        self.embedder = embedder if embedder is not None else Frida(vectors_cfg)
+        self.embedder = embedder if embedder is not None else create_embedder(vectors_cfg)
         self.client = QdrantClient(path=str(path))
         try:
             if self.client.count(COLLECTION, exact=True).count != state["processed"]:

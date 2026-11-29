@@ -1,0 +1,449 @@
+{
+  "schema": "retrieval-eval-v1",
+  "split": "test",
+  "dataset": "RetrievalQA",
+  "depth": 30,
+  "dataset_version": "031cf700ba51803b6f6945a16f6d5258d092ab26a6b3f7e4f318455e0dbcba81",
+  "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "examples": 1,
+  "summary": {
+    "bm25": {
+      "doc_mrr": 1.0,
+      "doc_recall@1": 1.0,
+      "doc_precision@1": 1.0,
+      "doc_ndcg@1": 1.0,
+      "doc_recall@5": 1.0,
+      "doc_precision@5": 0.2,
+      "doc_ndcg@5": 1.0,
+      "doc_recall@10": 1.0,
+      "doc_precision@10": 0.1,
+      "doc_ndcg@10": 1.0,
+      "chunk_mrr": 1.0,
+      "chunk_recall@1": 1.0,
+      "chunk_precision@1": 1.0,
+      "chunk_ndcg@1": 1.0,
+      "chunk_recall@5": 1.0,
+      "chunk_precision@5": 0.2,
+      "chunk_ndcg@5": 1.0,
+      "chunk_recall@10": 1.0,
+      "chunk_precision@10": 0.1,
+      "chunk_ndcg@10": 1.0,
+      "latency_seconds": 0.027528250007890165
+    },
+    "dense": {
+      "doc_mrr": 0.5,
+      "doc_recall@1": 0.0,
+      "doc_precision@1": 0.0,
+      "doc_ndcg@1": 0.0,
+      "doc_recall@5": 1.0,
+      "doc_precision@5": 0.2,
+      "doc_ndcg@5": 0.6309297535714575,
+      "doc_recall@10": 1.0,
+      "doc_precision@10": 0.1,
+      "doc_ndcg@10": 0.6309297535714575,
+      "chunk_mrr": 0.0,
+      "chunk_recall@1": 0.0,
+      "chunk_precision@1": 0.0,
+      "chunk_ndcg@1": 0.0,
+      "chunk_recall@5": 0.0,
+      "chunk_precision@5": 0.0,
+      "chunk_ndcg@5": 0.0,
+      "chunk_recall@10": 0.0,
+      "chunk_precision@10": 0.0,
+      "chunk_ndcg@10": 0.0,
+      "latency_seconds": 0.08417250000638887
+    },
+    "hybrid": {
+      "doc_mrr": 1.0,
+      "doc_recall@1": 1.0,
+      "doc_precision@1": 1.0,
+      "doc_ndcg@1": 1.0,
+      "doc_recall@5": 1.0,
+      "doc_precision@5": 0.2,
+      "doc_ndcg@5": 1.0,
+      "doc_recall@10": 1.0,
+      "doc_precision@10": 0.1,
+      "doc_ndcg@10": 1.0,
+      "chunk_mrr": 1.0,
+      "chunk_recall@1": 1.0,
+      "chunk_precision@1": 1.0,
+      "chunk_ndcg@1": 1.0,
+      "chunk_recall@5": 1.0,
+      "chunk_precision@5": 0.2,
+      "chunk_ndcg@5": 1.0,
+      "chunk_recall@10": 1.0,
+      "chunk_precision@10": 0.1,
+      "chunk_ndcg@10": 1.0,
+      "latency_seconds": 0.03733337495941669
+    }
+  },
+  "observations": [
+    {
+      "query_id": "retrievalqa-9e7e89a18e372344",
+      "question": "Как называется псайкерский навигационный ориентир с центром на Терре?",
+      "retriever": "bm25",
+      "gold_doc_ids": [
+        "63e54493-88c5-5bb4-a148-989172479f04"
+      ],
+      "gold_chunk_ids": [
+        "711d93c8-8c1e-51fc-bbd9-f982a4019f1d"
+      ],
+      "latency_seconds": 0.027528250007890165,
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "top_results": [
+        {
+          "chunk_id": "711d93c8-8c1e-51fc-bbd9-f982a4019f1d",
+          "doc_id": "63e54493-88c5-5bb4-a148-989172479f04",
+          "title": "Астрономикон",
+          "scores": {
+            "bm25": 13.247499018545394
+          }
+        },
+        {
+          "chunk_id": "d3aecc69-d848-564d-9d81-91d66a104206",
+          "doc_id": "f6d1cfa4-cae5-5124-bc68-996566ce887a",
+          "title": "Кризос Мортург",
+          "scores": {
+            "bm25": 11.39186190492251
+          }
+        },
+        {
+          "chunk_id": "0bfcb3d2-5e9b-5bea-89e7-dc86060f89f0",
+          "doc_id": "573474ef-53a3-50d7-9aed-4621801b82f9",
+          "title": "Анкху Анен",
+          "scores": {
+            "bm25": 11.309545879224778
+          }
+        },
+        {
+          "chunk_id": "df77998f-f2c0-57a3-b8c3-61aee38a5906",
+          "doc_id": "3c8c562c-18fc-57b4-8f15-98a4ff1270b8",
+          "title": "Манахейское Содружество",
+          "scores": {
+            "bm25": 10.596780805869344
+          }
+        },
+        {
+          "chunk_id": "d74b45f8-c0c7-5a20-88a8-a6473b9c8064",
+          "doc_id": "8044c367-bc73-5f47-adbf-038096f1aba1",
+          "title": "Ньял",
+          "scores": {
+            "bm25": 10.537127705145428
+          }
+        },
+        {
+          "chunk_id": "33a65882-dd36-5c2d-8253-f9e2668ed2d4",
+          "doc_id": "5d6e15c3-a394-5fc2-8c05-3640429b1afb",
+          "title": "Экзорцисты",
+          "scores": {
+            "bm25": 10.488179323941976
+          }
+        },
+        {
+          "chunk_id": "4c41bd7f-2337-597f-8b11-32f35f882993",
+          "doc_id": "9f43070a-803f-5b27-98fa-05dd72f1bd75",
+          "title": "Калибан",
+          "scores": {
+            "bm25": 10.417897099262063
+          }
+        },
+        {
+          "chunk_id": "c26f1f2d-2983-5772-b9e0-54556f614781",
+          "doc_id": "b40bd30e-53d3-5e10-a2ef-c3de4f9682d7",
+          "title": "Дом Делак",
+          "scores": {
+            "bm25": 9.967102858378775
+          }
+        },
+        {
+          "chunk_id": "16a779d9-5594-5e81-ae2d-df022b417611",
+          "doc_id": "3c296f86-36ee-5839-8768-fb3d487f5675",
+          "title": "Объединительные войны",
+          "scores": {
+            "bm25": 9.801824735570808
+          }
+        },
+        {
+          "chunk_id": "e3c2d77e-d54d-5891-bcb8-0e25ff270903",
+          "doc_id": "c44179fd-228f-5a5f-b1b2-c22774d59ee2",
+          "title": "Адептус Астра Телепатика",
+          "scores": {
+            "bm25": 9.724402803817355
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-9e7e89a18e372344",
+      "question": "Как называется псайкерский навигационный ориентир с центром на Терре?",
+      "retriever": "dense",
+      "gold_doc_ids": [
+        "63e54493-88c5-5bb4-a148-989172479f04"
+      ],
+      "gold_chunk_ids": [
+        "711d93c8-8c1e-51fc-bbd9-f982a4019f1d"
+      ],
+      "latency_seconds": 0.08417250000638887,
+      "metrics": {
+        "doc_mrr": 0.5,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6309297535714575,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6309297535714575,
+        "chunk_mrr": 0.0,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 0.0,
+        "chunk_precision@10": 0.0,
+        "chunk_ndcg@10": 0.0
+      },
+      "top_results": [
+        {
+          "chunk_id": "b437b351-e930-5588-872d-05a48fac70fb",
+          "doc_id": "01131f1d-aee6-59a3-95b7-26db3343edc1",
+          "title": "Сёстры Безмолвия",
+          "scores": {
+            "dense": 0.8391405430693409
+          }
+        },
+        {
+          "chunk_id": "c13dbaf7-60fd-5b67-816e-ad11fd4c3840",
+          "doc_id": "63e54493-88c5-5bb4-a148-989172479f04",
+          "title": "Астрономикон",
+          "scores": {
+            "dense": 0.8386934594558046
+          }
+        },
+        {
+          "chunk_id": "21a705bb-12d5-53f7-a570-185870f11a37",
+          "doc_id": "d97bd658-6500-517d-a5c4-7877c942a873",
+          "title": "Терра",
+          "scores": {
+            "dense": 0.8377492608009414
+          }
+        },
+        {
+          "chunk_id": "570e0700-0c52-5adb-a658-8e7ab4a72322",
+          "doc_id": "390dc5e3-65cd-5b59-a19a-8a88b5dcb9d7",
+          "title": "Сангва Терра",
+          "scores": {
+            "dense": 0.8325195996000392
+          }
+        },
+        {
+          "chunk_id": "85c80d71-c0aa-5063-8586-c869ad84d42e",
+          "doc_id": "6fe2d1d7-4cd5-5a56-88aa-5feac0c739cb",
+          "title": "Навигатор",
+          "scores": {
+            "dense": 0.8293818177252895
+          }
+        },
+        {
+          "chunk_id": "9b3e6b53-25b6-5222-abc5-fed850b303f8",
+          "doc_id": "4e3fcb62-f11c-5c23-9cb3-6ff422d0494a",
+          "title": "Пустоши",
+          "scores": {
+            "dense": 0.82935344962815
+          }
+        },
+        {
+          "chunk_id": "6230c48f-8109-5b25-81d7-3f943a820318",
+          "doc_id": "c0b603c9-d812-593b-8ca1-7c3192cd1ba2",
+          "title": "Легио Ордо Синистер",
+          "scores": {
+            "dense": 0.8289978429911252
+          }
+        },
+        {
+          "chunk_id": "1c86e672-f3dc-5567-a708-71d031022530",
+          "doc_id": "9f19c653-d852-59a5-b388-004f6b1fab0d",
+          "title": "Имперский Культ",
+          "scores": {
+            "dense": 0.8281005247254938
+          }
+        },
+        {
+          "chunk_id": "fd38be58-8ce5-5657-b261-8082850cfca9",
+          "doc_id": "5597d750-9ddf-5311-81c4-a319179c88b7",
+          "title": "Сожжение Просперо",
+          "scores": {
+            "dense": 0.8276273310605198
+          }
+        },
+        {
+          "chunk_id": "52802974-4835-5a7b-9e5c-c51b6920141a",
+          "doc_id": "5597d750-9ddf-5311-81c4-a319179c88b7",
+          "title": "Сожжение Просперо",
+          "scores": {
+            "dense": 0.8271208631302598
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "retrievalqa-9e7e89a18e372344",
+      "question": "Как называется псайкерский навигационный ориентир с центром на Терре?",
+      "retriever": "hybrid",
+      "gold_doc_ids": [
+        "63e54493-88c5-5bb4-a148-989172479f04"
+      ],
+      "gold_chunk_ids": [
+        "711d93c8-8c1e-51fc-bbd9-f982a4019f1d"
+      ],
+      "latency_seconds": 0.03733337495941669,
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "top_results": [
+        {
+          "chunk_id": "711d93c8-8c1e-51fc-bbd9-f982a4019f1d",
+          "doc_id": "63e54493-88c5-5bb4-a148-989172479f04",
+          "title": "Астрономикон",
+          "scores": {
+            "bm25": 13.247499018545394,
+            "rrf": 0.01639344262295082
+          }
+        },
+        {
+          "chunk_id": "b437b351-e930-5588-872d-05a48fac70fb",
+          "doc_id": "01131f1d-aee6-59a3-95b7-26db3343edc1",
+          "title": "Сёстры Безмолвия",
+          "scores": {
+            "dense": 0.839140543069341,
+            "rrf": 0.01639344262295082
+          }
+        },
+        {
+          "chunk_id": "c13dbaf7-60fd-5b67-816e-ad11fd4c3840",
+          "doc_id": "63e54493-88c5-5bb4-a148-989172479f04",
+          "title": "Астрономикон",
+          "scores": {
+            "dense": 0.8386934594558048,
+            "rrf": 0.016129032258064516
+          }
+        },
+        {
+          "chunk_id": "d3aecc69-d848-564d-9d81-91d66a104206",
+          "doc_id": "f6d1cfa4-cae5-5124-bc68-996566ce887a",
+          "title": "Кризос Мортург",
+          "scores": {
+            "bm25": 11.39186190492251,
+            "rrf": 0.016129032258064516
+          }
+        },
+        {
+          "chunk_id": "0bfcb3d2-5e9b-5bea-89e7-dc86060f89f0",
+          "doc_id": "573474ef-53a3-50d7-9aed-4621801b82f9",
+          "title": "Анкху Анен",
+          "scores": {
+            "bm25": 11.309545879224778,
+            "rrf": 0.015873015873015872
+          }
+        },
+        {
+          "chunk_id": "21a705bb-12d5-53f7-a570-185870f11a37",
+          "doc_id": "d97bd658-6500-517d-a5c4-7877c942a873",
+          "title": "Терра",
+          "scores": {
+            "dense": 0.8377492608009414,
+            "rrf": 0.015873015873015872
+          }
+        },
+        {
+          "chunk_id": "570e0700-0c52-5adb-a658-8e7ab4a72322",
+          "doc_id": "390dc5e3-65cd-5b59-a19a-8a88b5dcb9d7",
+          "title": "Сангва Терра",
+          "scores": {
+            "dense": 0.8325195996000392,
+            "rrf": 0.015625
+          }
+        },
+        {
+          "chunk_id": "df77998f-f2c0-57a3-b8c3-61aee38a5906",
+          "doc_id": "3c8c562c-18fc-57b4-8f15-98a4ff1270b8",
+          "title": "Манахейское Содружество",
+          "scores": {
+            "bm25": 10.596780805869344,
+            "rrf": 0.015625
+          }
+        },
+        {
+          "chunk_id": "85c80d71-c0aa-5063-8586-c869ad84d42e",
+          "doc_id": "6fe2d1d7-4cd5-5a56-88aa-5feac0c739cb",
+          "title": "Навигатор",
+          "scores": {
+            "dense": 0.8293818177252895,
+            "rrf": 0.015384615384615385
+          }
+        },
+        {
+          "chunk_id": "d74b45f8-c0c7-5a20-88a8-a6473b9c8064",
+          "doc_id": "8044c367-bc73-5f47-adbf-038096f1aba1",
+          "title": "Ньял",
+          "scores": {
+            "bm25": 10.537127705145428,
+            "rrf": 0.015384615384615385
+          }
+        }
+      ]
+    }
+  ],
+  "embedding": {
+    "model": "Xenova/multilingual-e5-small",
+    "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "max_tokens": 512,
+    "overlap": 64,
+    "dimension": 384,
+    "batch_size": 4,
+    "device": "cpu"
+  }
+}

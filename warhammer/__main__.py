@@ -8,20 +8,25 @@ import time
 from collections import Counter
 from pathlib import Path
 
+import yaml
+from filelock import FileLock, Timeout
 from pydantic import BaseModel, Field
 
 from .assistants import OPTIONAL, REGISTRY, Assistant
-from .core import DATA, ROOT, Chunk, file_hash, fingerprint, read_jsonl, settings, write_json, write_jsonl
+from .core import DATA, ROOT, Chunk, file_hash, read_jsonl, settings, write_json, write_jsonl
 from .corpus import chunk_corpus, corpus_pdf, prepare
 from .datasets import KINDS, deduplicate, generate, verify_against_corpus
-from .experiment import Run, blind_reviews, dataset_rows, evaluate, human_agreement, manifest, report
+from .experiment import (
+    Run, blind_reviews, evaluate, human_agreement, load_dataset_snapshot, manifest, report, select_examples,
+)
 from .llm import Cache, LLM, LLMError, Usage, prompt
-from .retrieval import Frida, Retrieval, build_index, tokenizer_for
+from .e5 import encoder_profile, retrieval_settings
+from .retrieval import Retrieval, build_index, create_embedder, tokenizer_for
 from .search_eval import run_search_eval
 
 PROCESSED = DATA / "processed"
 CHUNKS = PROCESSED / "chunks.jsonl"
-INDEX = DATA / "index"
+INDEX = DATA / ("index-e5" if encoder_profile() == "e5" else "index")
 CACHE = DATA / "cache/llm.sqlite3"
 BENCHMARKS = DATA / "benchmark"
 PILOT = ROOT / "benchmarks/pilot"
@@ -53,6 +58,9 @@ def arguments():
     index = commands.add_parser("index", help="Продолжить или собрать индекс Qdrant")
     index.add_argument("--path", type=Path, default=INDEX)
     index.add_argument("--limit", type=positive, help="Максимум чанков в указанном индексе")
+    verify = commands.add_parser("verify-index", help="Сверить все точки Qdrant с корпусом")
+    verify.add_argument("--index", type=Path, default=INDEX)
+    verify.add_argument("--out", type=Path)
     api = commands.add_parser("smoke-api", help="Проверить модель и один структурированный ответ")
     api.add_argument("provider", choices=["groq", "groq120", "cloudru", "ollama"])
     qa = commands.add_parser("ask", help="Запросить ответ ассистента")
@@ -101,6 +109,8 @@ class Smoke(BaseModel):
 
 
 def setup_retrieval(cfg, path=INDEX, allow_partial=False):
+    if not (path / "checkpoint.json").is_file():
+        raise FileNotFoundError("Индекс отсутствует. Для сборки выполните python -m warhammer index.")
     return Retrieval(path, CHUNKS, cfg.embedding, cfg.retrieval, allow_partial=allow_partial)
 
 
@@ -132,7 +142,7 @@ async def generation(cfg, args):
     async with LLM(Cache(CACHE), namespace=f"generation/{file_hash(CHUNKS)}") as llm:
         for alias in {cfg.benchmark.generator, cfg.benchmark.validator}:
             llm.aliases[alias].credentials()
-        embedder = None if args.skip_semantic_dedup else lambda: Frida(cfg.embedding)
+        embedder = None if args.skip_semantic_dedup else lambda: create_embedder(cfg.embedding)
         show(await generate(llm, CHUNKS, args.out, cfg.benchmark, args.per_kind,
                             file_hash(CHUNKS), load_embedder=embedder))
 
@@ -142,14 +152,10 @@ async def benchmark(cfg, args):
         raise ValueError("Список ассистентов содержит дубликаты")
     if args.calibration and args.judge == "none":
         raise ValueError("Калибровка требует основного судью")
-    examples = dataset_rows(args.dataset, args.split, args.per_kind)
-    if args.kind:
-        examples = [example for example in examples if example.dataset in args.kind]
-        if not examples:
-            raise ValueError("В выбранной части датасета нет вопросов указанных типов")
     corpus = file_hash(CHUNKS)
-    if json.loads((args.dataset / "manifest.json").read_text())["corpus_sha256"] != corpus:
-        raise ValueError("Датасет относится к другой версии чанков")
+    _, rows = load_dataset_snapshot(args.dataset, corpus)
+    kinds = [kind for kind in KINDS if not args.kind or kind in args.kind]
+    examples = select_examples(rows, args.split, args.per_kind, kinds)
     retrieval = None
     async with LLM(Cache(CACHE), namespace=f"benchmark/{corpus}", max_retry_wait=60) as llm:
         spec = REGISTRY | OPTIONAL
@@ -169,15 +175,20 @@ async def benchmark(cfg, args):
             info["example_counts"] = dict(Counter(item.dataset for item in examples))
             out = args.out / info["id"]
             logging.info("Run %s", out)
-            write_json(out / "manifest.json", info)
-            store = Run(out / "observations.sqlite3")
-            try:
-                await evaluate(llm, cfg, retrieval, store, info, examples)
-            finally:
-                summary = report(store.rows(info["id"]), info, out)
+            out.mkdir(parents=True, exist_ok=True)
+            with FileLock(out / ".benchmark.lock", timeout=0):
+                write_json(out / "manifest.json", info)
+                store = Run(out / "observations.sqlite3")
+                try:
+                    await evaluate(llm, cfg, retrieval, store, info, examples)
+                finally:
+                    summary = report(store.rows(info["id"]), info, out)
+            pending = sum(row["pending"] for row in summary)
             show({"run": info["id"], "path": str(out),
-                  "complete": sum(row["complete"] for row in summary),
-                  "pending": sum(row["pending"] for row in summary)})
+                  "complete": sum(row["complete"] for row in summary), "pending": pending})
+            return 3 if pending else 0
+        except Timeout as exc:
+            raise ValueError(f"Этот прогон уже выполняется: {exc.lock_file}") from exc
         finally:
             if retrieval:
                 retrieval.close()
@@ -185,34 +196,23 @@ async def benchmark(cfg, args):
 
 def verify_dataset(path):
     chunks = {chunk.chunk_id: chunk for chunk in read_jsonl(CHUNKS, Chunk)}
-    metadata = json.loads((path / "manifest.json").read_text())
-    if metadata["corpus_sha256"] != file_hash(CHUNKS):
-        raise ValueError("Датасет относится к другой версии чанков")
-    doc_splits = {}
+    _, examples = load_dataset_snapshot(path, file_hash(CHUNKS))
+    if not examples or deduplicate(examples)[1]:
+        raise ValueError("Пустая выборка или повторяющиеся вопросы dev и test")
     counts = Counter()
-    examples = []
-    for split in ("dev", "test"):
-        for item in dataset_rows(path, split, None):
-            verify_against_corpus(item, chunks)
-            examples.append(item)
-            for doc in item.gold_doc_ids:
-                if doc_splits.setdefault(doc, split) != split:
-                    raise ValueError("Есть пересечение исходных документов dev и test")
-            counts[f"{item.dataset}/{split}"] += 1
-    ids = [item.id for item in examples]
-    if len(ids) != len(set(ids)) or deduplicate(examples)[1]:
-        raise ValueError("Найдены повторяющиеся вопросы dev и test")
-    rows = sorted(examples, key=lambda item: (item.dataset, item.split, item.id))
-    if metadata["version"] != fingerprint([x.model_dump(mode="json") for x in rows]):
-        raise ValueError("Контрольная сумма набора примеров изменилась")
+    for item in examples:
+        verify_against_corpus(item, chunks)
+        counts[f"{item.dataset}/{item.split}"] += 1
     show(counts)
 
 
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     args = arguments()
-    cfg = settings(args.config)
     try:
+        cfg = settings(args.config)
+        if args.command in {"index", "verify-index", "ask", "generate", "search-eval", "benchmark"}:
+            cfg = retrieval_settings(cfg)
         if args.command == "prepare":
             path = args.parquet or DATA / "raw/warhammer40k.parquet"
             show(prepare(cfg.corpus, PROCESSED, path if path.exists() or args.parquet else None))
@@ -232,11 +232,18 @@ def main():
             if not CHUNKS.exists():
                 raise FileNotFoundError(CHUNKS)
             started = time.perf_counter()
-            frida = Frida(cfg.embedding)
-            logging.info("FRIDA device=%s", frida.device)
-            state = build_index(args.path, CHUNKS, cfg.embedding, frida, limit=args.limit)
-            show({**state, "device": frida.device, "elapsed_seconds": time.perf_counter() - started,
+            encoder = create_embedder(cfg.embedding)
+            logging.info("%s device=%s", cfg.embedding.model, encoder.device)
+            state = build_index(args.path, CHUNKS, cfg.embedding, encoder, limit=args.limit)
+            show({**state, "device": encoder.device, "elapsed_seconds": time.perf_counter() - started,
                   "max_rss_platform_units": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss})
+        elif args.command == "verify-index":
+            from .index_check import verify_index
+
+            result = verify_index(args.index, CHUNKS, cfg.embedding)
+            if args.out:
+                write_json(args.out, result)
+            show(result)
         elif args.command == "smoke-api":
             asyncio.run(api_smoke(args.provider))
         elif args.command == "ask":
@@ -248,13 +255,14 @@ def main():
             try:
                 result = run_search_eval(args.dataset, CHUNKS, args.split, args.per_kind,
                                          cfg.retrieval.rank_depth, retriever)
+                result["embedding"] = cfg.embedding.model_dump() if retriever else None
                 write_json(args.out, result)
                 show(result["summary"])
             finally:
                 if retriever:
                     retriever.close()
         elif args.command == "benchmark":
-            asyncio.run(benchmark(cfg, args))
+            return asyncio.run(benchmark(cfg, args))
         elif args.command == "human-review":
             if args.labels:
                 agreement = human_agreement(args.run, args.labels, args.per_group)
@@ -270,7 +278,7 @@ def main():
                 show({"exported": len(rows), "path": str(args.out)})
         elif args.command == "verify-data":
             verify_dataset(args.dataset)
-    except (LLMError, OSError, ValueError, RuntimeError) as exc:
+    except (LLMError, OSError, ValueError, RuntimeError, yaml.YAMLError) as exc:
         logging.error("%s", exc)
         return 1
     except KeyboardInterrupt:

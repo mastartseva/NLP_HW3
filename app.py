@@ -7,19 +7,28 @@ import streamlit as st
 from warhammer.__main__ import CACHE, DATA, setup_retrieval
 from warhammer.assistants import REGISTRY, Assistant
 from warhammer.core import ROOT, settings
-from warhammer.llm import Cache, LLM, LLMError, models
+from warhammer.e5 import encoder_profile, retrieval_settings
+from warhammer.llm import Cache, LLM, LLMError, ProviderUnavailable, models
 
 st.set_page_config(page_title="Warhammer 40K — RAG Research Platform", layout="wide")
+st.html("""<style>
+button[data-testid="stBaseButton-primaryFormSubmit"] { color: #171b22; }
+</style>""")
 st.title("Warhammer 40K — RAG Research Platform")
-cfg = settings()
+cfg = retrieval_settings(settings())
 stats_file = DATA / "processed/statistics.json"
 if stats_file.exists():
-    stats = json.loads(stats_file.read_text())
-    columns = st.columns(3)
-    for column, label, value in zip(columns, ["Статьи", "Чанки", "Страницы PDF"],
-                                    [stats.get("documents"), stats.get("chunks"), stats.get("pdf_pages")]):
-        if value is not None:
-            column.metric(label, f"{value:,}".replace(",", "\u202f"))
+    try:
+        stats = json.loads(stats_file.read_text(encoding="utf-8"))
+        values = [stats.get(key) for key in ("documents", "chunks", "pdf_pages")]
+        if any(value is not None and type(value) is not int for value in values):
+            raise ValueError("Некорректные счётчики корпуса")
+    except (OSError, ValueError, AttributeError):
+        st.warning("Статистика корпуса недоступна. Проверьте processed/statistics.json.")
+    else:
+        for column, label, value in zip(st.columns(3), ["Статьи", "Чанки", "Страницы PDF"], values):
+            if value is not None:
+                column.metric(label, f"{value:,}".replace(",", "\u202f"))
 
 qa, compare, results, debug = st.tabs(["QA Assistant", "Compare", "Benchmark Results", "Debug"])
 
@@ -46,17 +55,30 @@ with qa:
         with st.form("qa", border=False):
             question = st.text_area("Вопрос", placeholder="Кто такой Робут Жиллиман?", max_chars=600)
             submitted = st.form_submit_button("Получить ответ", type="primary")
-        if submitted:
+            search_only = st.form_submit_button("Найти источники без LLM")
+        if submitted or search_only:
             st.session_state.pop("response", None)
+            st.session_state.pop("local_search", None)
             if not question.strip():
                 st.info("Введите вопрос по вселенной Warhammer 40,000.")
             else:
                 try:
                     with st.spinner("Выполняю запрос…"):
-                        st.session_state.response = asyncio.run(run_answer(selected, question))
+                        if search_only:
+                            search = retrieval_session(cfg.model_dump_json())
+                            hits = search.hybrid(question.strip(), cfg.retrieval.rank_depth)[:cfg.retrieval.top_k]
+                            st.session_state.local_search = (question.strip(), [hit.chunk for hit in hits])
+                        else:
+                            st.session_state.response = asyncio.run(run_answer(selected, question))
+                except ProviderUnavailable as error:
+                    st.warning(f"{error}. Для локального поиска выберите «Найти источники без LLM».")
                 except (LLMError, OSError, ValueError, RuntimeError) as error:
                     st.error(str(error))
         response = st.session_state.get("response")
+        local_search = st.session_state.get("local_search")
+        if local_search:
+            st.caption(f"{cfg.embedding.model} · гибридный поиск · {local_search[0]}")
+            st.write(f"Найдено фрагментов: {len(local_search[1])}")
         if response:
             st.divider()
             st.subheader(REGISTRY[response.assistant_id].name)
@@ -66,17 +88,19 @@ with qa:
                        f"{response.cache_hits} из кеша")
     with right:
         st.subheader("Источники")
-        if response:
-            if not response.sources:
-                st.caption("Для этого ответа цитат нет.")
-            for source in response.sources:
+        if response or local_search:
+            sources = response.sources if response else local_search[1]
+            if not sources:
+                st.caption("Совпадений нет. Попробуйте другую формулировку." if local_search
+                           else "Для этого ответа цитат нет.")
+            for source in sources:
                 with st.expander(source.title):
                     st.caption(source.chunk_id)
                     if source.source_url:
                         st.link_button("Открыть источник", source.source_url)
                     st.text(source.text)
         else:
-            st.caption("Здесь появятся цитаты ответа.")
+            st.caption("Здесь появятся найденные фрагменты и источники ответа.")
 
 with compare:
     with st.form("compare", border=False):
@@ -114,16 +138,31 @@ with compare:
                     for source in result.sources:
                         st.text(source.title)
 
-with results:
+
+def render_results():
     reports_dir = DATA / "results"
     paths = sorted(reports_dir.rglob("summary.json"))
-    search = DATA / "results/retrieval-only.json"
-    if not search.exists():
-        search = ROOT / "results/retrieval-dev-local.json"
-    if search.exists():
+    available_splits = {}
+    for split in ("dev", "test"):
+        names = ([f"retrieval-e5-{split}.json"] if encoder_profile() == "e5" else
+                 [f"retrieval-full-{split}.json", f"retrieval-{split}-local.json"])
+        for name in names:
+            candidate = ROOT / "results" / name
+            if candidate.exists():
+                available_splits[split] = candidate
+                break
+    local_report = reports_dir / "retrieval-only.json"
+    if local_report.exists():
+        available_splits = {"Локальный прогон": local_report, **available_splits}
+    selected_split = st.selectbox("Выборка RetrievalQA", list(available_splits)) if available_splits else None
+    search = available_splits.get(selected_split)
+    if search:
         run = json.loads(search.read_text())
         st.subheader("Поиск · RetrievalQA")
         st.caption(f"{run['split']} · {run['examples']} вопросов · глубина {run['depth']}")
+        embed = run.get("embedding")
+        if embed:
+            st.caption(f"Векторная модель · {embed['model']}")
         rows = []
         for method, values in run["summary"].items():
             for namespace, level in [("doc", "Документы"), ("chunk", "Чанки")]:
@@ -143,11 +182,11 @@ with results:
         filtered = [row for row in entries if row["dataset"] in subset]
         if filtered:
             frame = pd.DataFrame(filtered).drop(columns="metric_counts", errors="ignore")
-            st.dataframe(frame, use_container_width=True, hide_index=True)
+            st.dataframe(frame, width="stretch", hide_index=True)
             from warhammer.experiment import SUMMARY_FIELDS
             selected_dataset = st.selectbox("Метрика по датасету", subset)
             dataset_rows = frame.loc[frame.dataset == selected_dataset]
-            metrics = [SUMMARY_FIELDS[selected_dataset], "em", "joint_evidence_recall", "abstention_f1"]
+            metrics = [SUMMARY_FIELDS[selected_dataset], "em", "joint_evidence_recall", "all_context_quotes", "abstention_f1"]
             available = list(dict.fromkeys(metric for metric in metrics
                                           if metric in dataset_rows and dataset_rows[metric].notna().any()))
             if available:
@@ -159,7 +198,13 @@ with results:
             if error_file.exists():
                 with st.expander("Примеры ошибок"):
                     st.dataframe([row for row in json.loads(error_file.read_text()) if row["dataset"] in subset],
-                                 use_container_width=True, hide_index=True)
+                                 width="stretch", hide_index=True)
+
+with results:
+    try:
+        render_results()
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        st.warning("Не удалось прочитать отчёт. Проверьте JSON-файлы выбранного прогона.")
 
 with debug:
     response = st.session_state.get("response")
@@ -171,7 +216,7 @@ with debug:
             st.text(query)
         if response.retrieved:
             st.dataframe([{"title": hit.chunk.title, "chunk_id": hit.chunk.chunk_id, **hit.scores}
-                          for hit in response.retrieved], hide_index=True, use_container_width=True)
+                          for hit in response.retrieved], hide_index=True, width="stretch")
         with st.expander("Контекст, переданный модели"):
             for hit in response.context:
                 st.markdown(f"**{hit.chunk.title}**")

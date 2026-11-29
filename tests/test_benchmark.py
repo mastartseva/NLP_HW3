@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 from warhammer.assistants import REGISTRY, Assistant, Ranking
-from warhammer.core import Answer, Chunk, Hit, Response, settings
+from warhammer.core import ROOT, Answer, Chunk, Hit, Response, settings
 from warhammer.datasets import Draft, Evidence, NumericOperation, as_example, deduplicate, split_examples
 from warhammer.experiment import Run, evaluate, report
 from warhammer.llm import Cache, InvalidLLMOutput, Model, ProviderUnavailable, RetryLater, parse
@@ -308,7 +308,7 @@ def test_streamlit_starts_without_cloud(monkeypatch, tmp_path):
     monkeypatch.setattr("warhammer.__main__.DATA", tmp_path)
     write_json(tmp_path / "results/nested/run/summary.json",
                [{"assistant": "multihop", "dataset": "multihopqa", "em": 1.0}])
-    app = AppTest.from_file("app.py").run()
+    app = AppTest.from_file(ROOT / "app.py", default_timeout=15).run()
     assert not app.exception
     assert app.title[0].value == "Warhammer 40K — RAG Research Platform"
     assert len(app.selectbox[0].options) == 7
@@ -318,6 +318,14 @@ def test_streamlit_starts_without_cloud(monkeypatch, tmp_path):
     app.button[0].click().run()
     assert not app.exception
     assert "Введите вопрос" in app.info[0].value
+
+    (tmp_path / "results/nested/run/summary.json").write_text("{")
+    (tmp_path / "processed").mkdir()
+    (tmp_path / "processed/statistics.json").write_text("[]")
+    app.run()
+    assert not app.exception
+    assert any("Статистика корпуса" in warning.value for warning in app.warning)
+    assert any("прочитать отчёт" in warning.value for warning in app.warning)
 
 
 def test_resume_from_judge_quota(tmp_path):
@@ -392,3 +400,53 @@ def test_semantic_deduplication():
     paraphrase = FACT.model_copy(update={"question": "Совсем другой синтаксис, тот же смысл.", "id": "b"})
     unique = FACT.model_copy(update={"question": "Отличие другой сути вопроса.", "id": "c"})
     assert semantic_deduplicate([FACT, paraphrase, unique], Encode(), batch_size=1) == ([FACT, unique], [paraphrase])
+
+
+def test_multihop_quote_in_overlapping_chunk():
+    second = CHUNK.model_copy(update={"doc_id": "d2", "chunk_id": "c2", "text": "Волки охраняют горы."})
+    draft = Draft(question="Что охраняют обитатели Фенриса?", gold_answer="Горы", gold_points=["Волки", "Горы"],
+                  reasoning_steps=["Найти обитателей", "Проверить, что они охраняют"],
+                  evidence=[*FACT.evidence, Evidence(chunk_id="c2", quote=second.text)])
+    example = as_example("multihopqa", draft, {"c1": CHUNK, "c2": second}, {})
+    duplicate = second.model_copy(update={"chunk_id": "adjacent"})
+    response = Response(assistant_id="mock", question=example.question, answer="Горы", abstained=False,
+                        context=[Hit(chunk=CHUNK), Hit(chunk=duplicate)])
+    result = score(example, response, has_retrieval=True)
+    assert result["evidence_recall"] == .5 and result["joint_evidence_recall"] == 0
+    assert result["context_quote_recall"] == result["all_context_quotes"] == 1
+    response.context.pop()
+    result = score(example, response, has_retrieval=True)
+    assert result["context_quote_recall"] == .5 and result["all_context_quotes"] == 0
+
+
+def test_streamlit_search_answer_debug_and_compare(monkeypatch, tmp_path):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setattr("warhammer.__main__.DATA", tmp_path)
+    monkeypatch.setattr("warhammer.__main__.CACHE", tmp_path / "ui.sqlite3")
+    monkeypatch.setattr("warhammer.__main__.setup_retrieval", lambda _: MockRetrieval())
+    monkeypatch.setattr("warhammer.llm.Model.credentials", lambda _: "fixture")
+    monkeypatch.setattr("warhammer.llm.LLM.complete", MockLLM().complete)
+    app = AppTest.from_file(ROOT / "app.py", default_timeout=15).run()
+
+    def click(label):
+        next(b for b in app.button if b.label == label).click().run()
+        assert not app.exception
+
+    app.text_area[0].input("Где живут волки?")
+    click("Найти источники без LLM")
+    assert app.session_state["local_search"][1] == [CHUNK]
+    assert CHUNK.text in [item.value for item in app.text]
+    click("Получить ответ")
+    assert app.session_state["response"].answer == "Фенрис"
+    assert app.session_state["response"].sources == [CHUNK]
+    assert "Контекст, переданный модели" in [item.label for item in app.expander]
+    assert "local_search" not in app.session_state
+    app.text_area[1].input("Где живут волки?")
+    click("Сравнить")
+    compared = app.session_state["comparison"]
+    assert set(compared) == {"naive", "multihop"}
+    assert all(item.answer == "Фенрис" for item in compared.values())
+    app.text_area[0].input(" ")
+    click("Получить ответ")
+    assert "response" not in app.session_state

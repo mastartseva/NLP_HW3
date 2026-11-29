@@ -49,6 +49,10 @@ def clean_rows(rows, source: dict):
 
 
 def prepare(cfg, out: Path, parquet: Path | None):
+    if parquet is None and cfg.parquet_file:
+        from huggingface_hub import hf_hub_download
+
+        parquet = Path(hf_hub_download(cfg.repo, cfg.parquet_file, repo_type="dataset", revision=cfg.revision))
     if parquet:
         import pyarrow.parquet as pq
 

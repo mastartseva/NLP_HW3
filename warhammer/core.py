@@ -20,6 +20,7 @@ class CorpusConfig(BaseModel):
     subset: str
     revision: str
     parquet_sha256: str
+    parquet_file: str | None = None
 
 
 class EmbeddingConfig(BaseModel):
