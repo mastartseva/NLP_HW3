@@ -112,6 +112,7 @@ def test_filtered_answer_is_unscored_and_skipped_on_resume(status, body, pilot, 
     assert cli.main() == 3 and len(requests) == 1
     row, = json.loads((folder / "summary.json").read_text())
     assert row["content_filtered"] == row["pending"] == 1 and row["complete"] == 0
+    assert row["retryable_pending"] == 0 and row["calls"] == 1
     assert row["metric_counts"] == {}
     error, = json.loads((folder / "errors.json").read_text())
     assert error["error"]["category"] == "content_filter"
@@ -125,3 +126,23 @@ def test_final_run_rejects_unreleased_candidate_before_api(monkeypatch, caplog):
     monkeypatch.setattr(sys, "argv", ["warhammer", "benchmark", "--final", "--dataset", str(folder), "--split", "test"])
     assert cli.main() == 1
     assert "status=released" in caplog.text
+
+
+def test_final_requires_second_judge_and_defaults_to_twenty_percent(monkeypatch):
+    import asyncio
+    from warhammer.core import settings
+
+    monkeypatch.setattr(sys, "argv", ["warhammer", "benchmark", "--final", "--split", "test"])
+    args = cli.arguments()
+    monkeypatch.setattr(cli, "file_hash", lambda path: "fixture")
+
+    def stop_before_reading_any_data(*args):
+        raise RuntimeError("end of configuration check")
+
+    monkeypatch.setattr(cli, "load_dataset_snapshot", stop_before_reading_any_data)
+    with pytest.raises(RuntimeError, match="configuration check"):
+        asyncio.run(cli.benchmark(settings(), args))
+    assert args.calibration == .2
+    args.calibration = 0
+    with pytest.raises(ValueError, match="второго судьи"):
+        asyncio.run(cli.benchmark(settings(), args))

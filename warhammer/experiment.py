@@ -128,6 +128,7 @@ async def evaluate(llm, cfg, retrieval, store, metadata, examples):
                     continue
                 row.update(assistant_id=name, dataset=dataset, example=example.id,
                            question=example.question, gold_answer=example.gold_answer, status="partial")
+                usage = Usage()
                 stage = "answer"
                 spec = (REGISTRY | OPTIONAL)[name]
                 alias = spec.model
@@ -137,8 +138,9 @@ async def evaluate(llm, cfg, retrieval, store, metadata, examples):
                     else:
                         if alias in blocked:
                             continue
-                        response = await Assistant(name, llm, retrieval, cfg.retrieval).answer(example.question)
+                        response = await Assistant(name, llm, retrieval, cfg.retrieval).answer(example.question, usage=usage)
                         row["response"] = response.model_dump(mode="json")
+                        row["metrics"] = score(example, response, has_retrieval=spec.search is not None)
                         store.save(run_id, name, example.id, row)
                     stage = "judge"
                     verdict = Judgment.model_validate(row["judge"]) if "judge" in row else None
@@ -148,7 +150,8 @@ async def evaluate(llm, cfg, retrieval, store, metadata, examples):
                             continue
                         usage = Usage()
                         verdict = await judge(llm, alias, example, response, usage)
-                        row.update(judge=verdict.model_dump(mode="json"), judge_usage=vars(usage))
+                        row.update(judge=verdict.model_dump(mode="json"), judge_usage=vars(usage),
+                                   metrics=score(example, response, verdict, spec.search is not None))
                         store.save(run_id, name, example.id, row)
                     stage = "alternate_judge"
                     if example.id in calibration and verdict and "alternate_judge" not in row:
@@ -165,6 +168,9 @@ async def evaluate(llm, cfg, retrieval, store, metadata, examples):
                     row.update(status="complete", metrics=score(example, response, verdict, spec.search is not None))
                     row.pop("error", None)
                 except LLMError as exc:
+                    failed = row.setdefault("failed_usage", {}).setdefault(stage, {})
+                    for key, value in vars(usage).items():
+                        failed[key] = failed.get(key, 0) + value
                     row["error"] = {"stage": stage, "category": exc.category, "message": str(exc)}
                     if isinstance(exc, ContentFiltered):
                         row["status"] = "content_filtered"
@@ -199,37 +205,42 @@ def report(rows, metadata, out: Path):
             completed = [r for r in entries if r["status"] == "complete"]
             responses = [r["response"] for r in entries if "response" in r]
             metrics = defaultdict(list)
-            for row in completed:
-                for key, value in row["metrics"].items():
+            for row in entries:
+                for key, value in row.get("metrics", {}).items():
                     metrics[key].append(value)
 
             counts = {key: len(values) for key, values in metrics.items()}
             averages = {key: float(np.mean(values)) for key, values in metrics.items()
                         if not key.startswith("abstention_")}
-            if dataset == "hallucinationqa" and completed:
+            if dataset == "hallucinationqa" and "abstention_tp" in metrics:
                 tp, fp, fn = (sum(metrics[key]) for key in ("abstention_tp", "abstention_fp", "abstention_fn"))
                 precision = ratio(tp, tp + fp)
                 recall = ratio(tp, tp + fn)
                 averages.update(abstention_precision=precision, abstention_recall=recall,
                                 abstention_f1=ratio(2 * tp, 2 * tp + fp + fn))
-            calibration = [r for r in completed if "alternate_judge" in r]
+            calibration = [r for r in entries if "alternate_judge" in r]
+            filtered = sum(r["status"] == "content_filtered" for r in entries)
             latencies = [r["latency"] for r in responses]
             total = expected.get(dataset, len(tested[dataset]))
             summary.append({"assistant": name, "dataset": dataset, "mode": metadata["judge"], "expected": total,
                             "complete": len(completed), "answered": len(responses),
                             "pending": total - len(completed), "success_ratio": ratio(len(completed), total),
-                            "judged": sum("judge" in r for r in completed),
-                            "judge_incorrect": sum(r.get("judge", {}).get("correctness") == 0 for r in completed),
+                            "retryable_pending": total - len(completed) - filtered,
+                            "judged": sum("judge" in r for r in entries),
+                            "judge_incorrect": sum(r.get("judge", {}).get("correctness") == 0 for r in entries),
                             "error_categories": dict(Counter(r["error"].get("category", "unclassified")
                                                              for r in entries if r.get("error"))),
-                            "content_filtered": sum(r["status"] == "content_filtered" for r in entries),
+                            "content_filtered": filtered,
                             "errors": sum(bool(r.get("error")) for r in entries),
                             "latency_mean": float(np.mean(latencies)) if latencies else None,
                             "latency_median": float(np.median(latencies)) if latencies else None,
-                            **{key: sum(r[key] for r in responses)
+                            **{key: (sum(r[key] for r in responses)
+                                     + sum(r.get("failed_usage", {}).get("answer", {}).get(key, 0) for r in entries))
                                for key in ("calls", "cache_hits", "input_tokens", "output_tokens")},
                             **{f"judge_{key}": sum(row.get("judge_usage", {}).get(key, 0)
                                                    + row.get("alternate_usage", {}).get(key, 0)
+                                                   + row.get("failed_usage", {}).get("judge", {}).get(key, 0)
+                                                   + row.get("failed_usage", {}).get("alternate_judge", {}).get(key, 0)
                                                    for row in entries)
                                for key in ("calls", "cache_hits", "input_tokens", "output_tokens")},
                             "calibration_n": len(calibration),

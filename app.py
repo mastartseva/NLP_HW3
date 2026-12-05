@@ -74,9 +74,12 @@ with qa:
                     st.warning(f"{error}. Для локального поиска выберите «Найти источники без LLM».")
                 except (LLMError, OSError, ValueError, RuntimeError) as error:
                     st.error(str(error))
-                    if encoder_profile() == "e5" and not (DATA / "index-e5/checkpoint.json").is_file():
+                    if (search_only and encoder_profile() == "frida"
+                            or encoder_profile() == "e5" and not (DATA / "index-e5/checkpoint.json").is_file()):
                         st.link_button("Скачать готовый индекс E5 и корпус",
                                        "https://github.com/mastartseva/NLP_HW3/releases/tag/e5-index-v1")
+                        st.caption("После распаковки укажите WARHAMMER_DATA по инструкции к релизу "
+                                   "и запустите Streamlit с WARHAMMER_ENCODER=e5.")
         response = st.session_state.get("response")
         local_search = st.session_state.get("local_search")
         if local_search:
@@ -216,6 +219,8 @@ def render_results():
     agentic_path = ROOT / "results/reviewed-v2-agentic-comparison.json"
     if agentic_path.is_file():
         with st.expander("MultiHop и Corrective · до и после"):
+            st.caption("MultiHop дал пять точных ответов. Для каждого из пяти dev-вопросов "
+                       "нашлась одна статья с обоими фактами.")
             groups = json.loads(agentic_path.read_text())["groups"]
             config = st.selectbox("Конфигурация dev-прогона", list(groups))
             pairs = groups[config]["pairs"]

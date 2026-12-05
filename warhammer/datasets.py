@@ -302,7 +302,7 @@ async def generate(llm, chunks_path, out, cfg, count, corpus_sha, load_embedder=
             validation_prompt = prompt("validate")
             attempt_id = str(uuid.uuid5(uuid.NAMESPACE_URL, fingerprint([
                 corpus_sha, kind, i, list(pool), generator, validator, generation_prompt, validation_prompt,
-                "dataset-protocol-v1"
+                "dataset-protocol-v2"
             ])))
             if attempt_id in seen:
                 row = seen[attempt_id]
@@ -323,6 +323,7 @@ async def generate(llm, chunks_path, out, cfg, count, corpus_sha, load_embedder=
                 )[i % 5]:
                     raise ValueError("Категория HallucinationQA не соответствует запрошенной")
                 provenance = {"generator": generator, "validator": validator,
+                              "expected_behavior": expected_behavior(draft.label),
                               "generation_prompt_sha256": fingerprint(generation_prompt),
                               "validation_prompt_sha256": fingerprint(validation_prompt),
                               "date": datetime.now(timezone.utc).date().isoformat(),
