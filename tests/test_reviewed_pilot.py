@@ -81,6 +81,10 @@ def test_streamlit_local_comparison_matches_saved_run():
     table, = [item.value for item in app.dataframe if "Конфигурация" in item.value.columns]
     hybrid = table.loc[table["Конфигурация"] == "hybrid"].iloc[0]
     assert (len(table), hybrid["Попыток"], hybrid["Верных ответов"], hybrid["Ошибок формата"]) == (5, 5, 5, 0)
+    paired = next(item for item in app.selectbox if item.label == "Конфигурация dev-прогона")
+    paired.set_value("corrective").run()
+    answers, = [item.value for item in app.dataframe if "После" in item.value.columns]
+    assert len(answers) == 5 and "Ваал Секундус" in set(answers["После"])
 
 
 def test_checked_in_dev_results_cover_the_declared_design():
@@ -108,3 +112,18 @@ def test_checked_in_dev_results_cover_the_declared_design():
     with (store / "reviewed-v2-dev-comparison.csv").open() as stream:
         saved = list(csv.DictReader(stream))
     assert [{k: "" if v is None else str(v) for k, v in r.items()} for r in actual] == saved
+
+
+def test_agentic_comparison_reproduces_from_identical_dev_questions():
+    from benchmarks.compare_agentic_dev import compare
+    from warhammer.core import file_hash
+
+    store = ROOT / "results"
+    before = json.loads((store / "reviewed-v2-dev-local.json").read_text())
+    after = json.loads((store / "reviewed-v2-agentic-dev.json").read_text())
+    saved = json.loads((store / "reviewed-v2-agentic-comparison.json").read_text())
+    assert saved == compare(before, after)
+    assert after["manifest"]["dev_file_sha256"] == {
+        kind: file_hash(ROOT / "benchmarks/reviewed-v2" / kind / "dev.jsonl")
+        for kind in ("multihopqa", "hallucinationqa")
+    }
