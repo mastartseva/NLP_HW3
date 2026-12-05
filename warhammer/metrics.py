@@ -60,11 +60,16 @@ ROMAN_ANSWER = re.compile(
     r"^\s*(?:(?i:ответ)\s*[:—-]\s*)?(?P<number>[IVXLCDM]+)"
     r"(?=\s*[.!]?\s*$|[-‑](?i:й|ый|ой)\b|\s+(?i:легион|поход|век|номер)\b)"
 )
+ANSWER_MARKER = re.compile(r"\b(?i:ответ)\s*[:—–-]\s*(?=[+−-]?\d|[IVXLCDM]+\b)")
 
 
 def numeric_value(answer):
-    # Take the first numeric value; prompts put the result before explanations.
+    # Prefer an explicit answer over numbers in the preamble.
     clean = answer.replace("**", "").replace("`", "")
+    start = 0
+    for marker in ANSWER_MARKER.finditer(clean):
+        start = marker.end()
+    clean = clean[start:]
     roman = ROMAN_ANSWER.match(clean)
     if roman:
         try:

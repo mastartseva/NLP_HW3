@@ -11,7 +11,7 @@ from filelock import FileLock
 
 from warhammer.__main__ import CHUNKS, setup_retrieval
 from warhammer.assistants import Assistant
-from warhammer.core import ROOT, file_hash, fingerprint, read_jsonl, settings, write_json
+from warhammer.core import ROOT, Chunk, Hit, file_hash, fingerprint, read_jsonl, settings, write_json
 from warhammer.datasets import Example, KINDS
 from warhammer.e5 import retrieval_settings
 from warhammer.experiment import load_dataset_snapshot, select_examples
@@ -27,6 +27,7 @@ CONFIGS = {
     "rerank15": ("reranking", {}), "hops3": ("multihop", {}), "corrective": ("corrective", {}),
     "rerank5": ("reranking", {"rerank_candidates": 5}), "rerank10": ("reranking", {"rerank_candidates": 10}),
     "single-article": ("hybrid", {}),
+    "gold-first": ("hybrid", {}), "gold-second": ("hybrid", {}), "gold-pair": ("hybrid", {}),
     "hops1": ("multihop", {"max_hops": 1}), "hops2": ("multihop", {"max_hops": 2}),
     "hops3-small": ("multihop", {"context_chars": 3000}),
     "corrective-no-retry": ("corrective", {"corrective_retry": False}),
@@ -71,10 +72,25 @@ class SingleArticleAssistant(Assistant):
         return [hit for hit in hits if hit.chunk.doc_id == hits[0].chunk.doc_id]
 
 
+class FixedPassages:
+    """Diagnostic context supplied directly to the standard grounded generator."""
+
+    def __init__(self, chunks):
+        self.hits = [Hit(chunk=c, scores={}) for c in chunks]
+
+    def hybrid(self, question, k):
+        return self.hits[:k]
+
+
 def dev_design(args, metadata):
     if metadata["corpus_sha256"] != file_hash(CHUNKS):
         raise ValueError("Dataset and local corpus differ")
-    if args.fact_numeric_dev:
+    if args.controls_dev:
+        paths = {"numericqa": ROOT / "benchmarks/dev-numeric-units.jsonl",
+                 "multihopqa": ROOT / "benchmarks/dev-cross-article/dev.jsonl"}
+        profiles = {"numericqa": ("hybrid",), "multihopqa": ("gold-first", "gold-second", "gold-pair")}
+        scope = "dev-controls"
+    elif args.fact_numeric_dev:
         paths = {kind: args.dataset / kind / "dev.jsonl" for kind in ("factqa", "numericqa")}
         profiles = {kind: ("baseline", "hybrid") for kind in paths}
         scope = "fact-numeric-dev"
@@ -90,11 +106,12 @@ def dev_design(args, metadata):
     examples, jobs, hashes = [], {}, {}
     for kind, path in paths.items():
         partition = list(read_jsonl(path, Example))
-        if len({e.id for e in partition}) != 5 or len(partition) != 5 or any(
+        expected = 2 if args.controls_dev and kind == "numericqa" else 5
+        if len({e.id for e in partition}) != expected or len(partition) != expected or any(
             e.dataset != kind or e.split != "dev" or e.provenance["corpus_sha256"] != metadata["corpus_sha256"]
             for e in partition
         ):
-            raise ValueError(f"Expected five unique dev questions from this corpus in {path}")
+            raise ValueError(f"Expected {expected} unique dev questions from this corpus in {path}")
         hashes[kind] = file_hash(path)
         examples.extend(partition)
         for name in profiles[kind]:
@@ -105,7 +122,7 @@ def dev_design(args, metadata):
 async def pilot(args):
     cfg = retrieval_settings(settings())
     extra = {}
-    if args.agentic_dev or args.fact_numeric_dev or args.bridge_dev:
+    if args.agentic_dev or args.fact_numeric_dev or args.bridge_dev or args.controls_dev:
         metadata = json.loads((args.dataset / "manifest.json").read_text())
         examples, jobs, extra = dev_design(args, metadata)
     else:
@@ -143,6 +160,11 @@ async def pilot(args):
         if result["run_id"] != run_id:
             raise ValueError("Use a separate output file for this model, code or configuration")
         done = {(r["config"], r["id"]) for r in result["rows"]}
+        gold = {}
+        if args.controls_dev:
+            gold_ids = {key for e in examples for key in e.gold_chunk_ids}
+            gold = {row["chunk_id"]: Chunk.model_validate(row) for row in read_jsonl(CHUNKS)
+                    if row["chunk_id"] in gold_ids}
         async with MeasuredLLM(Cache(ROOT / ".cache/local-dev-llm.sqlite"), {"local": model}, retries=1) as llm:
             await llm.inspect_model("local")
             retrieval = None if args.baseline_only else setup_retrieval(cfg, args.index)
@@ -152,7 +174,11 @@ async def pilot(args):
                         continue
                     mode, changes = CONFIGS[name]
                     cls = SingleArticleAssistant if name == "single-article" else Assistant
-                    assistant = cls(mode, llm, retrieval, cfg.retrieval.model_copy(update=changes), model="local")
+                    backend = retrieval
+                    if name.startswith("gold-"):
+                        indices = {"gold-first": (0,), "gold-second": (1,), "gold-pair": (0, 1)}[name]
+                        backend = FixedPassages([gold[item.evidence[i].chunk_id] for i in indices])
+                    assistant = cls(mode, llm, backend, cfg.retrieval.model_copy(update=changes), model="local")
                     row = {"id": identity, "config": name, "dataset": item.dataset}
                     llm.trace = []
                     start = time.monotonic()
@@ -190,6 +216,7 @@ if __name__ == "__main__":
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--agentic-dev", action="store_true", help="Repeat the multi-hop and corrective ablations on dev only")
     scope.add_argument("--fact-numeric-dev", action="store_true", help="Compare baseline and Hybrid on ten dev questions")
+    scope.add_argument("--controls-dev", action="store_true", help="Run unit questions and controlled gold passages on dev")
     scope.add_argument("--bridge-dev", type=Path, metavar="JSONL", help="Compare single-article, hybrid and agentic retrieval on five new dev chains")
     scope.add_argument("--baseline-only", action="store_true", help="Run one question of each dev kind without retrieval")
     parser.add_argument("--server-build", required=True)

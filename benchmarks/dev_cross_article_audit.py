@@ -41,10 +41,12 @@ def audit(dataset):
             if start and end:
                 row["candidates"].append({"doc_id": doc["doc_id"], "title": doc["title"],
                                           "start_mention": start[0], "answer_mention": end[0]})
-            for evidence in item.evidence:
+            for evidence, endpoint in zip(item.evidence, (start, end), strict=True):
                 chunk = chunks[evidence.chunk_id]
                 if doc["doc_id"] != chunk.doc_id:
                     continue
+                if endpoint is None:
+                    raise ValueError(f"Endpoint pattern misses its gold article for {item.id}")
                 offset = chunk.char_start + chunk.text.index(evidence.quote)
                 stop = offset + len(evidence.quote)
                 if doc["text"][offset:stop] != evidence.quote:

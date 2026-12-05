@@ -1,0 +1,3951 @@
+{
+  "run_id": "290d8cec6285c114d4890045dd8276bf813636cffddd67db33ef935cc6d557d2",
+  "manifest": {
+    "dataset_version": "65ea592b06e4a1388a7a90b61adf82f44213a1e52ab45a559219410f879935d4",
+    "split": "dev",
+    "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+    "model": {
+      "endpoint": "http://127.0.0.1:18084/v1",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "json_mode": true,
+      "json_schema": true
+    },
+    "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "server_build": "b13007-8f50b1db9",
+    "context_tokens": 8192,
+    "slots": 1,
+    "seed": 42,
+    "temperature": 0,
+    "judge": null,
+    "index": {
+      "identity": "b6d8e750890b2de806a43a715580e5c11c2f4a2d3ccffff0e8796403d11bb32d",
+      "processed": 16559,
+      "complete": true
+    },
+    "embedding": {
+      "model": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "max_tokens": 512,
+      "overlap": 64,
+      "dimension": 384,
+      "batch_size": 4,
+      "device": "cpu"
+    },
+    "baseline_only": false,
+    "retrieval_defaults": {
+      "top_k": 5,
+      "rank_depth": 30,
+      "rrf_c": 60,
+      "rerank_candidates": 15,
+      "rerank_excerpt_chars": 520,
+      "context_chars": 6000,
+      "corrective_retry": true,
+      "max_hops": 3
+    },
+    "overrides": {
+      "baseline": [
+        "baseline-ollama",
+        {}
+      ],
+      "naive": [
+        "naive",
+        {}
+      ],
+      "hybrid": [
+        "hybrid",
+        {}
+      ],
+      "rerank15": [
+        "reranking",
+        {}
+      ],
+      "hops3": [
+        "multihop",
+        {}
+      ],
+      "corrective": [
+        "corrective",
+        {}
+      ],
+      "rerank5": [
+        "reranking",
+        {
+          "rerank_candidates": 5
+        }
+      ],
+      "rerank10": [
+        "reranking",
+        {
+          "rerank_candidates": 10
+        }
+      ],
+      "single-article": [
+        "hybrid",
+        {}
+      ],
+      "hops1": [
+        "multihop",
+        {
+          "max_hops": 1
+        }
+      ],
+      "hops2": [
+        "multihop",
+        {
+          "max_hops": 2
+        }
+      ],
+      "hops3-small": [
+        "multihop",
+        {
+          "context_chars": 3000
+        }
+      ],
+      "corrective-no-retry": [
+        "corrective",
+        {
+          "corrective_retry": false
+        }
+      ]
+    },
+    "prompt_response_cache": false,
+    "assets": {
+      "benchmarks/local_dev_pilot.py": "82ae2d06d44e320035b3a683edc0460eb978fdb127646800dbaa00b350c3a59f",
+      "prompts/baseline.txt": "083c4bef252a8e97c0809ae7a5b54852c7ee3e800d5b0ccb93cbf1b942fcd816",
+      "prompts/bridge.txt": "9a52a5d21445f404cbb0b2fe0cf25d6017a5e8acb60d9604aa55e8884288e8e4",
+      "prompts/context_check.txt": "f40420143bee66e7966236c9eb4a39f4474d686b5ea9fc4e14d0de0c79121fe3",
+      "prompts/generate_factqa.txt": "cb9b6d2899692f0f31b45c60c0e5786bb7c435a0624f739ffde6efec3fcbecd3",
+      "prompts/generate_hallucinationqa.txt": "d024fec0509867cc3f1cdbb4cbea71bc0c6a6f206c20a1e53b759f8767ae0564",
+      "prompts/generate_multihopqa.txt": "231628f910ce5e555b4b0aefae75491aee6d4e9b3332a2f5d568afe1abf3b2ac",
+      "prompts/generate_numericqa.txt": "b362fce14e98c67ff7b2a3bffed8778df0ab9e23f001dfa6c18891b442e72572",
+      "prompts/generate_retrievalqa.txt": "e1fa20a1068a7a48d90fc343877af990daf03824a93a6f7ad466dc548dd12e31",
+      "prompts/grounded.txt": "e6914302ab1cf0938a27f57f36cfe828f0ddae63cfd0d07615cb9794b1afbfd5",
+      "prompts/hop.txt": "fdba5803bfee894123dc512753de9e3a25e4c8a18ba71093c1994f5d549aa229",
+      "prompts/judge_common.txt": "4e99542edda43a6cc96d6017431277571d87e58d42952a05c9479ae010c817bc",
+      "prompts/judge_factqa.txt": "a7ceac136a354e43841d3190c31db3545811131d08aa93c5967aed09511142b1",
+      "prompts/judge_hallucinationqa.txt": "8c8c544fd1a9d6361f27cdcb6d4d6d872fd2e4dc9f13faf28a216e350743f2d8",
+      "prompts/judge_multihopqa.txt": "4e40fd6e74f0d923149ac1039b9dd43d8832ccb54069734aed30f15b37004808",
+      "prompts/judge_numericqa.txt": "37d612696a50697b63519255e680c5bf2b5f1e46626b76c52f6590165c35a11a",
+      "prompts/judge_retrievalqa.txt": "d7517e780dfd837c9a39e0c2933a75e142b0b70e2c3858edf3552611bcceaaa0",
+      "prompts/rerank.txt": "6e845cfca86a99803955d52ba872bad0960fb36740ca513c35284e5518a7f722",
+      "prompts/smoke.txt": "27a0ab38a989b3d895f780b58073df2954893106f98bf487cb40ef561111a296",
+      "prompts/validate.txt": "f0c92c167b6b281c8f9c86604c412b0287f17765943230540aa316d44917f784",
+      "prompts/verify.txt": "cba4ccd84b398512a99122bb809e7fb6625de3975da5642e623cd4ed23d016a4",
+      "prompts/world_bridge.txt": "588349cf60bb24aef4ee797d28555edf4e9582bab63d7ea2cfed9be8f779e751",
+      "prompts/world_link.txt": "7da3fcfa7f92db5d9f0ca66f4a73477220aee13181721f8891adeafe2fd1f1e3",
+      "warhammer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warhammer/__main__.py": "ecc838d452627acc71fddbf0fd20a9dc89c104d20b485d9420d68adc063ae128",
+      "warhammer/assistants.py": "4cb8c2cacf909aaab17492df1aa0cb546a2c16a9489301317094538877a6a280",
+      "warhammer/core.py": "3634d591375459447afa0ef15c3d7f4ecb2ed946f73a8c677ee38e70ecccd49f",
+      "warhammer/corpus.py": "61fc42d226c9247dff53dc1b55aa9dd78c1f7d1dfd331c41cfa24a389f36b216",
+      "warhammer/datasets.py": "0e2f96d8b8eb1df2ab774ef0d7d92c11eec6ef856ba9206219da1cd5f0fe3e1f",
+      "warhammer/e5.py": "dbbf1609b01bfa30cc9ff469f725d7a0fbc8b9e4d5844ebded435ffc58763d07",
+      "warhammer/evidence.py": "4194896a17a49cd44744ff5449feda8ab1ae23a9582a78c1a5c692899e6ded84",
+      "warhammer/experiment.py": "c2eea88be55e649cc4a278c421fa5576d8f09437eb256c38c1cb625c8d803a28",
+      "warhammer/index_check.py": "f7531fa12206336e0324b053e416b4fba1eaf04a5b025e6e12274a9d8cf64971",
+      "warhammer/llm.py": "094463a6d8dcf1a51a92e588f387599d7ab8c5215abac0654ab5d8f2e358e5b2",
+      "warhammer/metrics.py": "c900781a742cb7e297151efde0dc123b19d1096099dec3970d07644ef68c3285",
+      "warhammer/protocol.py": "6c892d447b6e42430a1c2cd61c8dea6d389567ed87dc3b282eb59fbed795470f",
+      "warhammer/retrieval.py": "6f17295156f4a1691801246484159ffdaccd9a73b677951d06f460440de9ca68",
+      "warhammer/search_eval.py": "d4088a52e33d785b073b6e8762edc72d30fea35600c8c0037241748adb0d7a70"
+    },
+    "design": {
+      "multihopqa": [
+        "multihopqa-556141ae0f171d18",
+        "multihopqa-b3058d555386cfff",
+        "multihopqa-d643b0e8b0131486",
+        "multihopqa-590211aac93fab67",
+        "multihopqa-b6abd626d1cf8626"
+      ]
+    },
+    "dev_file_sha256": {
+      "multihopqa": "4e15a445edecc2664e87cd411ece601283a43e1f6c1b8dbe00fc1a02d41d47a8"
+    },
+    "comparisons": "bridge-dev"
+  },
+  "expected": 30,
+  "rows": [
+    {
+      "id": "multihopqa-556141ae0f171d18",
+      "config": "single-article",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Белый",
+      "abstained": false,
+      "queries": [
+        "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+        "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+        "6acc0e03-6718-58e8-85de-2948370f8965",
+        "9fceb9d9-eb25-59dc-a905-d3236ee9050c"
+      ],
+      "cited_ids": [
+        "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+        "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+        "6acc0e03-6718-58e8-85de-2948370f8965",
+        "9fceb9d9-eb25-59dc-a905-d3236ee9050c"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 0.5,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.38685280723454163,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.38685280723454163,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.38685280723454163,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 14851,
+          "end": 16571
+        },
+        {
+          "chunk_id": "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 0,
+          "end": 1713
+        },
+        {
+          "chunk_id": "6acc0e03-6718-58e8-85de-2948370f8965",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 13358,
+          "end": 15114
+        },
+        {
+          "chunk_id": "9fceb9d9-eb25-59dc-a905-d3236ee9050c",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 9801,
+          "end": 10496
+        }
+      ],
+      "seconds": 6.897575250011869,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2676,
+          "output_tokens": 41
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-b3058d555386cfff",
+      "config": "single-article",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Пожиратели Миров",
+      "abstained": false,
+      "queries": [
+        "С какой расой столкнулся в высадке 203-го года Великого крестового похода офицер, предупредивший Эрлена об опасности на Истваане III?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "bd5e3836-3f23-5562-950c-03f64ea2d53c"
+      ],
+      "cited_ids": [
+        "bd5e3836-3f23-5562-950c-03f64ea2d53c"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+          "doc_id": "1c80a175-33a7-5c2f-b9d7-3cba1a103bb4",
+          "start": 0,
+          "end": 1752
+        }
+      ],
+      "seconds": 3.3521933750016615,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1035,
+          "output_tokens": 36
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-d643b0e8b0131486",
+      "config": "single-article",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Женщина, что была заперта в клетке и страдала от разнообразных болезней каждый день.",
+      "abstained": false,
+      "queries": [
+        "Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "94670ccf-543b-552e-a9ce-62126520885b"
+      ],
+      "cited_ids": [
+        "94670ccf-543b-552e-a9ce-62126520885b"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "94670ccf-543b-552e-a9ce-62126520885b",
+          "doc_id": "1bb6ae03-51f0-5769-ab41-352984623b61",
+          "start": 0,
+          "end": 1893
+        }
+      ],
+      "seconds": 3.189677999995183,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1051,
+          "output_tokens": 45
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-590211aac93fab67",
+      "config": "single-article",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Магия",
+      "abstained": false,
+      "queries": [
+        "Из какого материала сделаны закрытые акведуки крупнейшего города планеты, о которой говорил продавец душ Левитикус Шрумпф?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+        "19174962-7e7a-5aca-bf92-62db2eaeb7e7",
+        "47a08d20-d830-5782-8d6e-a48a44ee7fef"
+      ],
+      "cited_ids": [
+        "ac5cecb7-7054-599b-a3d4-09582c5bf200"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+          "doc_id": "8713b7d5-54bb-540e-9de5-c6f0cd78976d",
+          "start": 0,
+          "end": 1703
+        },
+        {
+          "chunk_id": "19174962-7e7a-5aca-bf92-62db2eaeb7e7",
+          "doc_id": "8713b7d5-54bb-540e-9de5-c6f0cd78976d",
+          "start": 17337,
+          "end": 19226
+        },
+        {
+          "chunk_id": "47a08d20-d830-5782-8d6e-a48a44ee7fef",
+          "doc_id": "8713b7d5-54bb-540e-9de5-c6f0cd78976d",
+          "start": 18892,
+          "end": 21023
+        }
+      ],
+      "seconds": 5.5422831660253,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2373,
+          "output_tokens": 19
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-b6abd626d1cf8626",
+      "config": "single-article",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Хравы",
+      "abstained": false,
+      "queries": [
+        "Отчёт какого вольного торговца лёг в основу описания расы, которая едва не уничтожила планету Сомрот?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "e1f8cee0-dda4-50a2-9aee-ae1ecbd16034",
+        "3fedf1e8-4ea7-551d-979c-4b2fe35cfc6f"
+      ],
+      "cited_ids": [
+        "e1f8cee0-dda4-50a2-9aee-ae1ecbd16034",
+        "3fedf1e8-4ea7-551d-979c-4b2fe35cfc6f"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 0.5,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.38685280723454163,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.38685280723454163,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.38685280723454163,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "e1f8cee0-dda4-50a2-9aee-ae1ecbd16034",
+          "doc_id": "76f46735-4b43-5f4c-be59-07a85b2625e1",
+          "start": 1655,
+          "end": 3674
+        },
+        {
+          "chunk_id": "3fedf1e8-4ea7-551d-979c-4b2fe35cfc6f",
+          "doc_id": "76f46735-4b43-5f4c-be59-07a85b2625e1",
+          "start": 0,
+          "end": 1899
+        }
+      ],
+      "seconds": 4.813041791028809,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1829,
+          "output_tokens": 35
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-556141ae0f171d18",
+      "config": "hybrid",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Белый",
+      "abstained": false,
+      "queries": [
+        "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+        "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+        "6acc0e03-6718-58e8-85de-2948370f8965",
+        "9fceb9d9-eb25-59dc-a905-d3236ee9050c"
+      ],
+      "cited_ids": [
+        "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+        "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+        "6acc0e03-6718-58e8-85de-2948370f8965",
+        "9fceb9d9-eb25-59dc-a905-d3236ee9050c"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 0.5,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.38685280723454163,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.38685280723454163,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.38685280723454163,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 14851,
+          "end": 16571
+        },
+        {
+          "chunk_id": "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 0,
+          "end": 1713
+        },
+        {
+          "chunk_id": "6acc0e03-6718-58e8-85de-2948370f8965",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 13358,
+          "end": 15114
+        },
+        {
+          "chunk_id": "9fceb9d9-eb25-59dc-a905-d3236ee9050c",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 9801,
+          "end": 10496
+        }
+      ],
+      "seconds": 7.096642458986025,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2676,
+          "output_tokens": 41
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-b3058d555386cfff",
+      "config": "hybrid",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Пожиратели Миров",
+      "abstained": false,
+      "queries": [
+        "С какой расой столкнулся в высадке 203-го года Великого крестового похода офицер, предупредивший Эрлена об опасности на Истваане III?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+        "dc911630-0e73-5444-a4cd-28f9cd97badb",
+        "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a"
+      ],
+      "cited_ids": [
+        "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+        "dc911630-0e73-5444-a4cd-28f9cd97badb",
+        "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 0.9197207891481876,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 0.9197207891481876,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.9197207891481876,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 0.8772153153380493,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.8772153153380493,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+          "doc_id": "1c80a175-33a7-5c2f-b9d7-3cba1a103bb4",
+          "start": 0,
+          "end": 1752
+        },
+        {
+          "chunk_id": "dc911630-0e73-5444-a4cd-28f9cd97badb",
+          "doc_id": "76a2c28b-d8b9-5e2d-8d3d-22506731dc1f",
+          "start": 7296,
+          "end": 9163
+        },
+        {
+          "chunk_id": "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a",
+          "doc_id": "76a2c28b-d8b9-5e2d-8d3d-22506731dc1f",
+          "start": 34570,
+          "end": 36801
+        }
+      ],
+      "seconds": 7.004588040988892,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2570,
+          "output_tokens": 42
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-d643b0e8b0131486",
+      "config": "hybrid",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Лакримоли",
+      "abstained": false,
+      "queries": [
+        "Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "94670ccf-543b-552e-a9ce-62126520885b",
+        "5a1a085e-2b64-5f04-af6d-e8aa77ceea8a",
+        "0efdcf72-6402-5bfd-8ff1-3cbeece8084c"
+      ],
+      "cited_ids": [
+        "94670ccf-543b-552e-a9ce-62126520885b",
+        "5a1a085e-2b64-5f04-af6d-e8aa77ceea8a",
+        "0efdcf72-6402-5bfd-8ff1-3cbeece8084c"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 0.8503449055347546,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.8503449055347546,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.8315546295836225,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "94670ccf-543b-552e-a9ce-62126520885b",
+          "doc_id": "1bb6ae03-51f0-5769-ab41-352984623b61",
+          "start": 0,
+          "end": 1893
+        },
+        {
+          "chunk_id": "5a1a085e-2b64-5f04-af6d-e8aa77ceea8a",
+          "doc_id": "89281a7f-41d3-50e4-b52a-feca92f58f13",
+          "start": 1807,
+          "end": 3895
+        },
+        {
+          "chunk_id": "0efdcf72-6402-5bfd-8ff1-3cbeece8084c",
+          "doc_id": "dbca6d59-1c40-59db-b784-610b38357114",
+          "start": 1319,
+          "end": 3228
+        }
+      ],
+      "seconds": 6.518090334022418,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2448,
+          "output_tokens": 41
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-590211aac93fab67",
+      "config": "hybrid",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "стеклянный",
+      "abstained": false,
+      "queries": [
+        "Из какого материала сделаны закрытые акведуки крупнейшего города планеты, о которой говорил продавец душ Левитикус Шрумпф?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+        "f24034d5-c71a-5201-851e-aa20c8d621f6",
+        "15a5e8a7-9ce7-5b02-8d1d-7d64581e5ea2",
+        "56f81a79-ee2f-5b25-946e-3a2ebc29ad16"
+      ],
+      "cited_ids": [
+        "ac5cecb7-7054-599b-a3d4-09582c5bf200"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+          "doc_id": "8713b7d5-54bb-540e-9de5-c6f0cd78976d",
+          "start": 0,
+          "end": 1703
+        },
+        {
+          "chunk_id": "f24034d5-c71a-5201-851e-aa20c8d621f6",
+          "doc_id": "af2ca98f-16e1-501b-9327-38317f94580b",
+          "start": 9788,
+          "end": 11407
+        },
+        {
+          "chunk_id": "15a5e8a7-9ce7-5b02-8d1d-7d64581e5ea2",
+          "doc_id": "b418ba69-d84c-5898-adb1-9bd62de576fe",
+          "start": 7203,
+          "end": 9585
+        },
+        {
+          "chunk_id": "56f81a79-ee2f-5b25-946e-3a2ebc29ad16",
+          "doc_id": "fc4eb03d-701e-5cc2-a77b-42298936fec0",
+          "start": 19718,
+          "end": 19895
+        }
+      ],
+      "seconds": 6.393305208010133,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2537,
+          "output_tokens": 20
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-b6abd626d1cf8626",
+      "config": "hybrid",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Нестора Мархандрея",
+      "abstained": false,
+      "queries": [
+        "Отчёт какого вольного торговца лёг в основу описания расы, которая едва не уничтожила планету Сомрот?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "e1f8cee0-dda4-50a2-9aee-ae1ecbd16034",
+        "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+        "8c5d25be-2a0a-5da3-9a9a-5a4374f20e45"
+      ],
+      "cited_ids": [
+        "d22f9b62-8e27-5712-a976-5e1b9ba1e49c"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 0.25,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.2640681225725909,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.2640681225725909,
+        "evidence_recall": 0.0,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.0,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "e1f8cee0-dda4-50a2-9aee-ae1ecbd16034",
+          "doc_id": "76f46735-4b43-5f4c-be59-07a85b2625e1",
+          "start": 1655,
+          "end": 3674
+        },
+        {
+          "chunk_id": "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 27896,
+          "end": 29995
+        },
+        {
+          "chunk_id": "8c5d25be-2a0a-5da3-9a9a-5a4374f20e45",
+          "doc_id": "05f4d29a-2a4f-58f6-955e-a04d90345fad",
+          "start": 1587,
+          "end": 3358
+        }
+      ],
+      "seconds": 6.911183374992106,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2555,
+          "output_tokens": 39
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-556141ae0f171d18",
+      "config": "hops1",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Белый",
+      "abstained": false,
+      "queries": [
+        "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Кейдж цвет искусственных глаз",
+            "bridge": "Кейдж",
+            "anchor": "Кейдж",
+            "evidence_ids": [
+              1
+            ],
+            "query": "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "7bf95251-efa9-5aa8-8193-a8a87fcfc293"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "7bf95251-efa9-5aa8-8193-a8a87fcfc293": [
+            0,
+            1000
+          ]
+        }
+      },
+      "context_ids": [
+        "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+        "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+        "6acc0e03-6718-58e8-85de-2948370f8965",
+        "9fceb9d9-eb25-59dc-a905-d3236ee9050c"
+      ],
+      "cited_ids": [
+        "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+        "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+        "6acc0e03-6718-58e8-85de-2948370f8965",
+        "9fceb9d9-eb25-59dc-a905-d3236ee9050c"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 0.5,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.38685280723454163,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.38685280723454163,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.38685280723454163,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 14851,
+          "end": 16571
+        },
+        {
+          "chunk_id": "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 0,
+          "end": 1713
+        },
+        {
+          "chunk_id": "6acc0e03-6718-58e8-85de-2948370f8965",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 13358,
+          "end": 15114
+        },
+        {
+          "chunk_id": "9fceb9d9-eb25-59dc-a905-d3236ee9050c",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 9801,
+          "end": 10496
+        }
+      ],
+      "seconds": 11.639696124999318,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1368,
+          "output_tokens": 24
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2702,
+          "output_tokens": 41
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-b3058d555386cfff",
+      "config": "hops1",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Пожиратели Миров",
+      "abstained": false,
+      "queries": [
+        "С какой расой столкнулся в высадке 203-го года Великого крестового похода офицер, предупредивший Эрлена об опасности на Истваане III?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Эрлен предупредил капитана Эрлен об опасности на Истваане III",
+            "bridge": "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х",
+            "anchor": "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х",
+            "evidence_ids": [
+              1
+            ],
+            "query": "С какой расой столкнулся в высадке 203-го года Великого крестового похода офицер, предупредивший Эрлена об опасности на Истваане III?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "bd5e3836-3f23-5562-950c-03f64ea2d53c"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "bd5e3836-3f23-5562-950c-03f64ea2d53c": [
+            0,
+            1000
+          ]
+        }
+      },
+      "context_ids": [
+        "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+        "dc911630-0e73-5444-a4cd-28f9cd97badb",
+        "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a"
+      ],
+      "cited_ids": [
+        "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+        "dc911630-0e73-5444-a4cd-28f9cd97badb",
+        "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 0.9197207891481876,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 0.9197207891481876,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.9197207891481876,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 0.8772153153380493,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.8772153153380493,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+          "doc_id": "1c80a175-33a7-5c2f-b9d7-3cba1a103bb4",
+          "start": 0,
+          "end": 1752
+        },
+        {
+          "chunk_id": "dc911630-0e73-5444-a4cd-28f9cd97badb",
+          "doc_id": "76a2c28b-d8b9-5e2d-8d3d-22506731dc1f",
+          "start": 7296,
+          "end": 9163
+        },
+        {
+          "chunk_id": "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a",
+          "doc_id": "76a2c28b-d8b9-5e2d-8d3d-22506731dc1f",
+          "start": 34570,
+          "end": 36801
+        }
+      ],
+      "seconds": 12.455111792020034,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1355,
+          "output_tokens": 90
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2596,
+          "output_tokens": 27
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-d643b0e8b0131486",
+      "config": "hops1",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Лакримоли",
+      "abstained": false,
+      "queries": [
+        "Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Лектро-мастер Ларсен ван дер Граусс",
+            "bridge": "Лектро-мастер Ларсен ван дер Граусс",
+            "anchor": "Лектро-мастер Ларсен ван дер Граусс",
+            "evidence_ids": [
+              1
+            ],
+            "query": "Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "94670ccf-543b-552e-a9ce-62126520885b"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "94670ccf-543b-552e-a9ce-62126520885b": [
+            0,
+            1000
+          ]
+        }
+      },
+      "context_ids": [
+        "94670ccf-543b-552e-a9ce-62126520885b",
+        "5a1a085e-2b64-5f04-af6d-e8aa77ceea8a",
+        "0efdcf72-6402-5bfd-8ff1-3cbeece8084c"
+      ],
+      "cited_ids": [
+        "94670ccf-543b-552e-a9ce-62126520885b",
+        "5a1a085e-2b64-5f04-af6d-e8aa77ceea8a",
+        "0efdcf72-6402-5bfd-8ff1-3cbeece8084c"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 0.8503449055347546,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.8503449055347546,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.8315546295836225,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "94670ccf-543b-552e-a9ce-62126520885b",
+          "doc_id": "1bb6ae03-51f0-5769-ab41-352984623b61",
+          "start": 0,
+          "end": 1893
+        },
+        {
+          "chunk_id": "5a1a085e-2b64-5f04-af6d-e8aa77ceea8a",
+          "doc_id": "89281a7f-41d3-50e4-b52a-feca92f58f13",
+          "start": 1807,
+          "end": 3895
+        },
+        {
+          "chunk_id": "0efdcf72-6402-5bfd-8ff1-3cbeece8084c",
+          "doc_id": "dbca6d59-1c40-59db-b784-610b38357114",
+          "start": 1319,
+          "end": 3228
+        }
+      ],
+      "seconds": 11.413646041008178,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1297,
+          "output_tokens": 46
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2474,
+          "output_tokens": 41
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-590211aac93fab67",
+      "config": "hops1",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "стеклянный",
+      "abstained": false,
+      "queries": [
+        "Из какого материала сделаны закрытые акведуки крупнейшего города планеты, о которой говорил продавец душ Левитикус Шрумпф?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "error": "Промежуточная сущность отсутствует в указанном источнике",
+            "query": "Из какого материала сделаны закрытые акведуки крупнейшего города планеты, о которой говорил продавец душ Левитикус Шрумпф?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "ac5cecb7-7054-599b-a3d4-09582c5bf200"
+            ]
+          }
+        ],
+        "stop": "planner_format_error",
+        "evidence_windows": {
+          "ac5cecb7-7054-599b-a3d4-09582c5bf200": [
+            0,
+            1000
+          ]
+        }
+      },
+      "context_ids": [
+        "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+        "f24034d5-c71a-5201-851e-aa20c8d621f6",
+        "15a5e8a7-9ce7-5b02-8d1d-7d64581e5ea2",
+        "56f81a79-ee2f-5b25-946e-3a2ebc29ad16"
+      ],
+      "cited_ids": [
+        "ac5cecb7-7054-599b-a3d4-09582c5bf200"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+          "doc_id": "8713b7d5-54bb-540e-9de5-c6f0cd78976d",
+          "start": 0,
+          "end": 1703
+        },
+        {
+          "chunk_id": "f24034d5-c71a-5201-851e-aa20c8d621f6",
+          "doc_id": "af2ca98f-16e1-501b-9327-38317f94580b",
+          "start": 9788,
+          "end": 11407
+        },
+        {
+          "chunk_id": "15a5e8a7-9ce7-5b02-8d1d-7d64581e5ea2",
+          "doc_id": "b418ba69-d84c-5898-adb1-9bd62de576fe",
+          "start": 7203,
+          "end": 9585
+        },
+        {
+          "chunk_id": "56f81a79-ee2f-5b25-946e-3a2ebc29ad16",
+          "doc_id": "fc4eb03d-701e-5cc2-a77b-42298936fec0",
+          "start": 19718,
+          "end": 19895
+        }
+      ],
+      "seconds": 13.900452167028561,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 2,
+          "cache_hits": 0,
+          "input_tokens": 2666,
+          "output_tokens": 80
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2563,
+          "output_tokens": 20
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-b6abd626d1cf8626",
+      "config": "hops1",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Вольные торговцы",
+      "abstained": false,
+      "queries": [
+        "Отчёт какого вольного торговца лёг в основу описания расы, которая едва не уничтожила планету Сомрот?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Вольные торговцы",
+            "bridge": "Вольные торговцы",
+            "anchor": "Вольные торговцы",
+            "evidence_ids": [
+              2
+            ],
+            "query": "Отчёт какого вольного торговца лёг в основу описания расы, которая едва не уничтожила планету Сомрот?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "d22f9b62-8e27-5712-a976-5e1b9ba1e49c"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "d22f9b62-8e27-5712-a976-5e1b9ba1e49c": [
+            0,
+            1000
+          ]
+        }
+      },
+      "context_ids": [
+        "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+        "e1f8cee0-dda4-50a2-9aee-ae1ecbd16034",
+        "8c5d25be-2a0a-5da3-9a9a-5a4374f20e45"
+      ],
+      "cited_ids": [
+        "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+        "e1f8cee0-dda4-50a2-9aee-ae1ecbd16034",
+        "8c5d25be-2a0a-5da3-9a9a-5a4374f20e45"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 0.5,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.38685280723454163,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.38685280723454163,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.38685280723454163,
+        "chunk_mrr": 0.25,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.2640681225725909,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.2640681225725909,
+        "evidence_recall": 0.0,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.0,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 27896,
+          "end": 29995
+        },
+        {
+          "chunk_id": "e1f8cee0-dda4-50a2-9aee-ae1ecbd16034",
+          "doc_id": "76f46735-4b43-5f4c-be59-07a85b2625e1",
+          "start": 1655,
+          "end": 3674
+        },
+        {
+          "chunk_id": "8c5d25be-2a0a-5da3-9a9a-5a4374f20e45",
+          "doc_id": "05f4d29a-2a4f-58f6-955e-a04d90345fad",
+          "start": 1587,
+          "end": 3358
+        }
+      ],
+      "seconds": 10.82681895798305,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1329,
+          "output_tokens": 24
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2581,
+          "output_tokens": 25
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-556141ae0f171d18",
+      "config": "hops2",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Не указано",
+      "abstained": true,
+      "queries": [
+        "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?",
+        "Кейдж цвет искусственных глаз"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Кейдж цвет искусственных глаз",
+            "bridge": "Кейдж",
+            "anchor": "Кейдж",
+            "evidence_ids": [
+              1
+            ],
+            "query": "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "7bf95251-efa9-5aa8-8193-a8a87fcfc293"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?",
+            "bridge": "Полковник Шеффер",
+            "anchor": "Полковник Шеффер",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Кейдж цвет искусственных глаз",
+            "candidate_count": 13,
+            "selected_chunks": [
+              "6acc0e03-6718-58e8-85de-2948370f8965",
+              "7b16c048-1031-5dbb-bf34-09ad54f89c13"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "7bf95251-efa9-5aa8-8193-a8a87fcfc293": [
+            0,
+            1000
+          ],
+          "6acc0e03-6718-58e8-85de-2948370f8965": [
+            1043,
+            1756
+          ],
+          "7b16c048-1031-5dbb-bf34-09ad54f89c13": [
+            878,
+            1634
+          ]
+        }
+      },
+      "context_ids": [
+        "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+        "6acc0e03-6718-58e8-85de-2948370f8965",
+        "7b16c048-1031-5dbb-bf34-09ad54f89c13",
+        "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb"
+      ],
+      "cited_ids": [
+        "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+        "6acc0e03-6718-58e8-85de-2948370f8965",
+        "7b16c048-1031-5dbb-bf34-09ad54f89c13",
+        "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 0.25,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.2640681225725909,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.2640681225725909,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 14851,
+          "end": 16571
+        },
+        {
+          "chunk_id": "6acc0e03-6718-58e8-85de-2948370f8965",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 13358,
+          "end": 15114
+        },
+        {
+          "chunk_id": "7b16c048-1031-5dbb-bf34-09ad54f89c13",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 3009,
+          "end": 4643
+        },
+        {
+          "chunk_id": "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 0,
+          "end": 774
+        }
+      ],
+      "seconds": 21.368198665964883,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1368,
+          "output_tokens": 24
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 3267,
+          "output_tokens": 72
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2706,
+          "output_tokens": 25
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-b3058d555386cfff",
+      "config": "hops2",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Пожиратели Миров",
+      "abstained": false,
+      "queries": [
+        "С какой расой столкнулся в высадке 203-го года Великого крестового похода офицер, предупредивший Эрлена об опасности на Истваане III?",
+        "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х Эрлен предупредил капитана Эрлен об опасности на Истваане III"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Эрлен предупредил капитана Эрлен об опасности на Истваане III",
+            "bridge": "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х",
+            "anchor": "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х",
+            "evidence_ids": [
+              1
+            ],
+            "query": "С какой расой столкнулся в высадке 203-го года Великого крестового похода офицер, предупредивший Эрлена об опасности на Истваане III?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "bd5e3836-3f23-5562-950c-03f64ea2d53c"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей.",
+            "bridge": "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей.",
+            "anchor": "Эрлен",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х Эрлен предупредил капитана Эрлен об опасности на Истваане III",
+            "candidate_count": 13,
+            "selected_chunks": [
+              "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+              "198fa987-457e-570a-b02c-63bd834fe5d9"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "bd5e3836-3f23-5562-950c-03f64ea2d53c": [
+            0,
+            1000
+          ],
+          "198fa987-457e-570a-b02c-63bd834fe5d9": [
+            220,
+            1100
+          ]
+        }
+      },
+      "context_ids": [
+        "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+        "198fa987-457e-570a-b02c-63bd834fe5d9",
+        "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a",
+        "dce02e36-5336-5455-8100-48a112053b0e"
+      ],
+      "cited_ids": [
+        "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+        "198fa987-457e-570a-b02c-63bd834fe5d9",
+        "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a",
+        "dce02e36-5336-5455-8100-48a112053b0e"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.8175295903539445,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.7977228895450266,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+          "doc_id": "1c80a175-33a7-5c2f-b9d7-3cba1a103bb4",
+          "start": 0,
+          "end": 1752
+        },
+        {
+          "chunk_id": "198fa987-457e-570a-b02c-63bd834fe5d9",
+          "doc_id": "80f9ace1-72e5-575a-a929-2e2364fefd4c",
+          "start": 56443,
+          "end": 57906
+        },
+        {
+          "chunk_id": "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a",
+          "doc_id": "76a2c28b-d8b9-5e2d-8d3d-22506731dc1f",
+          "start": 34570,
+          "end": 36801
+        },
+        {
+          "chunk_id": "dce02e36-5336-5455-8100-48a112053b0e",
+          "doc_id": "90e1cb4b-65e2-5e61-b7fe-504f9caeb3ae",
+          "start": 0,
+          "end": 401
+        }
+      ],
+      "seconds": 28.45428816700587,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1355,
+          "output_tokens": 90
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 3355,
+          "output_tokens": 235
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2708,
+          "output_tokens": 45
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-d643b0e8b0131486",
+      "config": "hops2",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Живые ксеносы",
+      "abstained": false,
+      "queries": [
+        "Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?",
+        "Лектро-мастер Ларсен ван дер Граусс"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Лектро-мастер Ларсен ван дер Граусс",
+            "bridge": "Лектро-мастер Ларсен ван дер Граусс",
+            "anchor": "Лектро-мастер Ларсен ван дер Граусс",
+            "evidence_ids": [
+              1
+            ],
+            "query": "Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "94670ccf-543b-552e-a9ce-62126520885b"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?",
+            "bridge": "Звёздные странники Элюции",
+            "anchor": "Звёздные странники Элюции",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Лектро-мастер Ларсен ван дер Граусс",
+            "candidate_count": 13,
+            "selected_chunks": [
+              "94670ccf-543b-552e-a9ce-62126520885b",
+              "49a43c86-881e-5eca-b751-de598bb5e17a"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "94670ccf-543b-552e-a9ce-62126520885b": [
+            0,
+            1000
+          ],
+          "49a43c86-881e-5eca-b751-de598bb5e17a": [
+            0,
+            660
+          ]
+        }
+      },
+      "context_ids": [
+        "94670ccf-543b-552e-a9ce-62126520885b",
+        "49a43c86-881e-5eca-b751-de598bb5e17a",
+        "e4d26a2f-406f-502b-94a4-eeac9643473d",
+        "1a760bbf-ed5c-5513-9584-dbaa34e8a841"
+      ],
+      "cited_ids": [
+        "94670ccf-543b-552e-a9ce-62126520885b",
+        "49a43c86-881e-5eca-b751-de598bb5e17a",
+        "e4d26a2f-406f-502b-94a4-eeac9643473d",
+        "1a760bbf-ed5c-5513-9584-dbaa34e8a841"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "94670ccf-543b-552e-a9ce-62126520885b",
+          "doc_id": "1bb6ae03-51f0-5769-ab41-352984623b61",
+          "start": 0,
+          "end": 1893
+        },
+        {
+          "chunk_id": "49a43c86-881e-5eca-b751-de598bb5e17a",
+          "doc_id": "5bcefb61-c6bb-5438-9584-b114c3b9bee4",
+          "start": 83577,
+          "end": 85236
+        },
+        {
+          "chunk_id": "e4d26a2f-406f-502b-94a4-eeac9643473d",
+          "doc_id": "5e7d54e3-6402-5a88-9bd8-010247f12902",
+          "start": 0,
+          "end": 2200
+        },
+        {
+          "chunk_id": "1a760bbf-ed5c-5513-9584-dbaa34e8a841",
+          "doc_id": "f7e4f771-cf6d-5d3f-8fca-855c4faef38a",
+          "start": 0,
+          "end": 83
+        }
+      ],
+      "seconds": 23.79951645800611,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1297,
+          "output_tokens": 46
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 3375,
+          "output_tokens": 102
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2637,
+          "output_tokens": 45
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-590211aac93fab67",
+      "config": "hops2",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "стеклянный",
+      "abstained": false,
+      "queries": [
+        "Из какого материала сделаны закрытые акведуки крупнейшего города планеты, о которой говорил продавец душ Левитикус Шрумпф?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "error": "Промежуточная сущность отсутствует в указанном источнике",
+            "query": "Из какого материала сделаны закрытые акведуки крупнейшего города планеты, о которой говорил продавец душ Левитикус Шрумпф?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "ac5cecb7-7054-599b-a3d4-09582c5bf200"
+            ]
+          }
+        ],
+        "stop": "planner_format_error",
+        "evidence_windows": {
+          "ac5cecb7-7054-599b-a3d4-09582c5bf200": [
+            0,
+            1000
+          ]
+        }
+      },
+      "context_ids": [
+        "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+        "f24034d5-c71a-5201-851e-aa20c8d621f6",
+        "15a5e8a7-9ce7-5b02-8d1d-7d64581e5ea2",
+        "56f81a79-ee2f-5b25-946e-3a2ebc29ad16"
+      ],
+      "cited_ids": [
+        "ac5cecb7-7054-599b-a3d4-09582c5bf200"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+          "doc_id": "8713b7d5-54bb-540e-9de5-c6f0cd78976d",
+          "start": 0,
+          "end": 1703
+        },
+        {
+          "chunk_id": "f24034d5-c71a-5201-851e-aa20c8d621f6",
+          "doc_id": "af2ca98f-16e1-501b-9327-38317f94580b",
+          "start": 9788,
+          "end": 11407
+        },
+        {
+          "chunk_id": "15a5e8a7-9ce7-5b02-8d1d-7d64581e5ea2",
+          "doc_id": "b418ba69-d84c-5898-adb1-9bd62de576fe",
+          "start": 7203,
+          "end": 9585
+        },
+        {
+          "chunk_id": "56f81a79-ee2f-5b25-946e-3a2ebc29ad16",
+          "doc_id": "fc4eb03d-701e-5cc2-a77b-42298936fec0",
+          "start": 19718,
+          "end": 19895
+        }
+      ],
+      "seconds": 14.094865499995649,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 2,
+          "cache_hits": 0,
+          "input_tokens": 2666,
+          "output_tokens": 80
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2563,
+          "output_tokens": 20
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-b6abd626d1cf8626",
+      "config": "hops2",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Вольный торговец",
+      "abstained": false,
+      "queries": [
+        "Отчёт какого вольного торговца лёг в основу описания расы, которая едва не уничтожила планету Сомрот?",
+        "Вольные торговцы"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Вольные торговцы",
+            "bridge": "Вольные торговцы",
+            "anchor": "Вольные торговцы",
+            "evidence_ids": [
+              2
+            ],
+            "query": "Отчёт какого вольного торговца лёг в основу описания расы, которая едва не уничтожила планету Сомрот?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "d22f9b62-8e27-5712-a976-5e1b9ba1e49c"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Вольные торговцы",
+            "bridge": "Вольные торговцы",
+            "anchor": "Вольные торговцы",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Вольные торговцы",
+            "candidate_count": 13,
+            "selected_chunks": [
+              "0729848a-cf5c-56a9-a857-eb0b4cc48e34",
+              "300134a3-a521-5599-a383-60f47c658f5d"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "d22f9b62-8e27-5712-a976-5e1b9ba1e49c": [
+            0,
+            1000
+          ],
+          "0729848a-cf5c-56a9-a857-eb0b4cc48e34": [
+            0,
+            660
+          ],
+          "300134a3-a521-5599-a383-60f47c658f5d": [
+            1037,
+            1917
+          ]
+        }
+      },
+      "context_ids": [
+        "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+        "0729848a-cf5c-56a9-a857-eb0b4cc48e34",
+        "300134a3-a521-5599-a383-60f47c658f5d",
+        "cfebb55a-f800-5316-9261-fb22aa824da1",
+        "d6d494f1-8542-505c-ba65-b3e5e80a47a9"
+      ],
+      "cited_ids": [
+        "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+        "0729848a-cf5c-56a9-a857-eb0b4cc48e34",
+        "300134a3-a521-5599-a383-60f47c658f5d",
+        "cfebb55a-f800-5316-9261-fb22aa824da1",
+        "d6d494f1-8542-505c-ba65-b3e5e80a47a9"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 0.25,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@3": 0.0,
+        "doc_precision@3": 0.0,
+        "doc_ndcg@3": 0.0,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.2640681225725909,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.2640681225725909,
+        "chunk_mrr": 0.058823529411764705,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 0.0,
+        "chunk_precision@10": 0.0,
+        "chunk_ndcg@10": 0.0,
+        "evidence_recall": 0.0,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.0,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 27896,
+          "end": 28896
+        },
+        {
+          "chunk_id": "0729848a-cf5c-56a9-a857-eb0b4cc48e34",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 3111,
+          "end": 3771
+        },
+        {
+          "chunk_id": "300134a3-a521-5599-a383-60f47c658f5d",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 25378,
+          "end": 26258
+        },
+        {
+          "chunk_id": "cfebb55a-f800-5316-9261-fb22aa824da1",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 1417,
+          "end": 3417
+        },
+        {
+          "chunk_id": "d6d494f1-8542-505c-ba65-b3e5e80a47a9",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 7664,
+          "end": 8924
+        }
+      ],
+      "seconds": 19.35991829104023,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1329,
+          "output_tokens": 24
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2986,
+          "output_tokens": 55
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2390,
+          "output_tokens": 29
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-556141ae0f171d18",
+      "config": "hops3",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Белый",
+      "abstained": false,
+      "queries": [
+        "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?",
+        "Кейдж цвет искусственных глаз",
+        "Полковник Шеффер Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Кейдж цвет искусственных глаз",
+            "bridge": "Кейдж",
+            "anchor": "Кейдж",
+            "evidence_ids": [
+              1
+            ],
+            "query": "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "7bf95251-efa9-5aa8-8193-a8a87fcfc293"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?",
+            "bridge": "Полковник Шеффер",
+            "anchor": "Полковник Шеффер",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Кейдж цвет искусственных глаз",
+            "candidate_count": 13,
+            "selected_chunks": [
+              "6acc0e03-6718-58e8-85de-2948370f8965",
+              "7b16c048-1031-5dbb-bf34-09ad54f89c13"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?",
+            "bridge": "Кейдж цвет искусственных глаз",
+            "anchor": "Кейдж цвет искусственных глаз",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Полковник Шеффер Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?",
+            "candidate_count": 13,
+            "selected_chunks": [
+              "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+              "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "7bf95251-efa9-5aa8-8193-a8a87fcfc293": [
+            0,
+            1000
+          ],
+          "6acc0e03-6718-58e8-85de-2948370f8965": [
+            1043,
+            1756
+          ],
+          "7b16c048-1031-5dbb-bf34-09ad54f89c13": [
+            878,
+            1634
+          ],
+          "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb": [
+            0,
+            660
+          ]
+        }
+      },
+      "context_ids": [
+        "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+        "6acc0e03-6718-58e8-85de-2948370f8965",
+        "7b16c048-1031-5dbb-bf34-09ad54f89c13",
+        "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+        "32610399-fe00-527f-af9e-88eab03066b2"
+      ],
+      "cited_ids": [
+        "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+        "6acc0e03-6718-58e8-85de-2948370f8965",
+        "7b16c048-1031-5dbb-bf34-09ad54f89c13",
+        "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+        "32610399-fe00-527f-af9e-88eab03066b2"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.8065735963827293,
+        "chunk_mrr": 0.25,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.2640681225725909,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.2640681225725909,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 14851,
+          "end": 15851
+        },
+        {
+          "chunk_id": "6acc0e03-6718-58e8-85de-2948370f8965",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 14401,
+          "end": 15114
+        },
+        {
+          "chunk_id": "7b16c048-1031-5dbb-bf34-09ad54f89c13",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 3887,
+          "end": 4643
+        },
+        {
+          "chunk_id": "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 0,
+          "end": 660
+        },
+        {
+          "chunk_id": "32610399-fe00-527f-af9e-88eab03066b2",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 4387,
+          "end": 6546
+        }
+      ],
+      "seconds": 33.38339079200523,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1368,
+          "output_tokens": 24
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 3267,
+          "output_tokens": 84
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 3657,
+          "output_tokens": 86
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2490,
+          "output_tokens": 27
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-b3058d555386cfff",
+      "config": "hops3",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Ксеносы",
+      "abstained": false,
+      "queries": [
+        "С какой расой столкнулся в высадке 203-го года Великого крестового похода офицер, предупредивший Эрлена об опасности на Истваане III?",
+        "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х Эрлен предупредил капитана Эрлен об опасности на Истваане III",
+        "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей."
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Эрлен предупредил капитана Эрлен об опасности на Истваане III",
+            "bridge": "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х",
+            "anchor": "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х",
+            "evidence_ids": [
+              1
+            ],
+            "query": "С какой расой столкнулся в высадке 203-го года Великого крестового похода офицер, предупредивший Эрлена об опасности на Истваане III?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "bd5e3836-3f23-5562-950c-03f64ea2d53c"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей.",
+            "bridge": "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей.",
+            "anchor": "Эрлен",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х Эрлен предупредил капитана Эрлен об опасности на Истваане III",
+            "candidate_count": 13,
+            "selected_chunks": [
+              "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+              "198fa987-457e-570a-b02c-63bd834fe5d9"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей.",
+            "bridge": "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей.",
+            "anchor": "Капитан Эрлен",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей.",
+            "candidate_count": 13,
+            "selected_chunks": [
+              "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+              "184cfb06-30eb-507a-920d-e9cc3b153d7a"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "bd5e3836-3f23-5562-950c-03f64ea2d53c": [
+            0,
+            1000
+          ],
+          "198fa987-457e-570a-b02c-63bd834fe5d9": [
+            220,
+            1100
+          ],
+          "184cfb06-30eb-507a-920d-e9cc3b153d7a": [
+            919,
+            1799
+          ]
+        }
+      },
+      "context_ids": [
+        "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+        "198fa987-457e-570a-b02c-63bd834fe5d9",
+        "184cfb06-30eb-507a-920d-e9cc3b153d7a",
+        "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a"
+      ],
+      "cited_ids": [
+        "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+        "198fa987-457e-570a-b02c-63bd834fe5d9",
+        "184cfb06-30eb-507a-920d-e9cc3b153d7a",
+        "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+          "doc_id": "1c80a175-33a7-5c2f-b9d7-3cba1a103bb4",
+          "start": 0,
+          "end": 1752
+        },
+        {
+          "chunk_id": "198fa987-457e-570a-b02c-63bd834fe5d9",
+          "doc_id": "80f9ace1-72e5-575a-a929-2e2364fefd4c",
+          "start": 56443,
+          "end": 57906
+        },
+        {
+          "chunk_id": "184cfb06-30eb-507a-920d-e9cc3b153d7a",
+          "doc_id": "80f9ace1-72e5-575a-a929-2e2364fefd4c",
+          "start": 29159,
+          "end": 30975
+        },
+        {
+          "chunk_id": "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a",
+          "doc_id": "76a2c28b-d8b9-5e2d-8d3d-22506731dc1f",
+          "start": 34570,
+          "end": 35377
+        }
+      ],
+      "seconds": 43.636907750042155,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1355,
+          "output_tokens": 90
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 3355,
+          "output_tokens": 235
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 3462,
+          "output_tokens": 239
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2744,
+          "output_tokens": 42
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-d643b0e8b0131486",
+      "config": "hops3",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Ксеносы",
+      "abstained": false,
+      "queries": [
+        "Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?",
+        "Лектро-мастер Ларсен ван дер Граусс",
+        "Звёздные странники Элюции Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Лектро-мастер Ларсен ван дер Граусс",
+            "bridge": "Лектро-мастер Ларсен ван дер Граусс",
+            "anchor": "Лектро-мастер Ларсен ван дер Граусс",
+            "evidence_ids": [
+              1
+            ],
+            "query": "Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "94670ccf-543b-552e-a9ce-62126520885b"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?",
+            "bridge": "Звёздные странники Элюции",
+            "anchor": "Звёздные странники Элюции",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Лектро-мастер Ларсен ван дер Граусс",
+            "candidate_count": 13,
+            "selected_chunks": [
+              "94670ccf-543b-552e-a9ce-62126520885b",
+              "49a43c86-881e-5eca-b751-de598bb5e17a"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Какие виды животных были на планете Древняя Терру?",
+            "bridge": "Звёздные странники Элюции",
+            "anchor": "Звёздные странники Элюции",
+            "evidence_ids": [
+              1,
+              8
+            ],
+            "query": "Звёздные странники Элюции Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?",
+            "candidate_count": 13,
+            "selected_chunks": [
+              "94670ccf-543b-552e-a9ce-62126520885b",
+              "63cb33af-4156-5589-b3da-343b998e0b9d"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "94670ccf-543b-552e-a9ce-62126520885b": [
+            0,
+            1000
+          ],
+          "49a43c86-881e-5eca-b751-de598bb5e17a": [
+            0,
+            660
+          ],
+          "63cb33af-4156-5589-b3da-343b998e0b9d": [
+            138,
+            1018
+          ]
+        }
+      },
+      "context_ids": [
+        "94670ccf-543b-552e-a9ce-62126520885b",
+        "49a43c86-881e-5eca-b751-de598bb5e17a",
+        "63cb33af-4156-5589-b3da-343b998e0b9d",
+        "e4d26a2f-406f-502b-94a4-eeac9643473d"
+      ],
+      "cited_ids": [
+        "94670ccf-543b-552e-a9ce-62126520885b",
+        "49a43c86-881e-5eca-b751-de598bb5e17a",
+        "63cb33af-4156-5589-b3da-343b998e0b9d",
+        "e4d26a2f-406f-502b-94a4-eeac9643473d"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.8065735963827293,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 0.8065735963827293,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "94670ccf-543b-552e-a9ce-62126520885b",
+          "doc_id": "1bb6ae03-51f0-5769-ab41-352984623b61",
+          "start": 0,
+          "end": 1893
+        },
+        {
+          "chunk_id": "49a43c86-881e-5eca-b751-de598bb5e17a",
+          "doc_id": "5bcefb61-c6bb-5438-9584-b114c3b9bee4",
+          "start": 83577,
+          "end": 85236
+        },
+        {
+          "chunk_id": "63cb33af-4156-5589-b3da-343b998e0b9d",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 33203,
+          "end": 35075
+        },
+        {
+          "chunk_id": "e4d26a2f-406f-502b-94a4-eeac9643473d",
+          "doc_id": "5e7d54e3-6402-5a88-9bd8-010247f12902",
+          "start": 0,
+          "end": 403
+        }
+      ],
+      "seconds": 32.55456520797452,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1297,
+          "output_tokens": 46
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 3375,
+          "output_tokens": 98
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 3202,
+          "output_tokens": 76
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2634,
+          "output_tokens": 42
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-590211aac93fab67",
+      "config": "hops3",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "стеклянный",
+      "abstained": false,
+      "queries": [
+        "Из какого материала сделаны закрытые акведуки крупнейшего города планеты, о которой говорил продавец душ Левитикус Шрумпф?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "error": "Промежуточная сущность отсутствует в указанном источнике",
+            "query": "Из какого материала сделаны закрытые акведуки крупнейшего города планеты, о которой говорил продавец душ Левитикус Шрумпф?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "ac5cecb7-7054-599b-a3d4-09582c5bf200"
+            ]
+          }
+        ],
+        "stop": "planner_format_error",
+        "evidence_windows": {
+          "ac5cecb7-7054-599b-a3d4-09582c5bf200": [
+            0,
+            1000
+          ]
+        }
+      },
+      "context_ids": [
+        "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+        "f24034d5-c71a-5201-851e-aa20c8d621f6",
+        "15a5e8a7-9ce7-5b02-8d1d-7d64581e5ea2",
+        "56f81a79-ee2f-5b25-946e-3a2ebc29ad16"
+      ],
+      "cited_ids": [
+        "ac5cecb7-7054-599b-a3d4-09582c5bf200"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+          "doc_id": "8713b7d5-54bb-540e-9de5-c6f0cd78976d",
+          "start": 0,
+          "end": 1703
+        },
+        {
+          "chunk_id": "f24034d5-c71a-5201-851e-aa20c8d621f6",
+          "doc_id": "af2ca98f-16e1-501b-9327-38317f94580b",
+          "start": 9788,
+          "end": 11407
+        },
+        {
+          "chunk_id": "15a5e8a7-9ce7-5b02-8d1d-7d64581e5ea2",
+          "doc_id": "b418ba69-d84c-5898-adb1-9bd62de576fe",
+          "start": 7203,
+          "end": 9585
+        },
+        {
+          "chunk_id": "56f81a79-ee2f-5b25-946e-3a2ebc29ad16",
+          "doc_id": "fc4eb03d-701e-5cc2-a77b-42298936fec0",
+          "start": 19718,
+          "end": 19895
+        }
+      ],
+      "seconds": 13.789396749984007,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 2,
+          "cache_hits": 0,
+          "input_tokens": 2666,
+          "output_tokens": 80
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2563,
+          "output_tokens": 20
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-b6abd626d1cf8626",
+      "config": "hops3",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Торговый принц",
+      "abstained": false,
+      "queries": [
+        "Отчёт какого вольного торговца лёг в основу описания расы, которая едва не уничтожила планету Сомрот?",
+        "Вольные торговцы",
+        "Вольные торговцы Какой вольный торговец был основателем колоний на новообретённых мирах?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Вольные торговцы",
+            "bridge": "Вольные торговцы",
+            "anchor": "Вольные торговцы",
+            "evidence_ids": [
+              2
+            ],
+            "query": "Отчёт какого вольного торговца лёг в основу описания расы, которая едва не уничтожила планету Сомрот?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "d22f9b62-8e27-5712-a976-5e1b9ba1e49c"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Какой вольный торговец был основателем колоний на новообретённых мирах?",
+            "bridge": "Вольные торговцы",
+            "anchor": "Вольные торговцы",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Вольные торговцы",
+            "candidate_count": 13,
+            "selected_chunks": [
+              "0729848a-cf5c-56a9-a857-eb0b4cc48e34",
+              "300134a3-a521-5599-a383-60f47c658f5d"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Вольные торговцы",
+            "bridge": "Вольные торговцы",
+            "anchor": "Вольные торговцы",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Вольные торговцы Какой вольный торговец был основателем колоний на новообретённых мирах?",
+            "candidate_count": 13,
+            "selected_chunks": [
+              "0729848a-cf5c-56a9-a857-eb0b4cc48e34",
+              "cfebb55a-f800-5316-9261-fb22aa824da1"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "d22f9b62-8e27-5712-a976-5e1b9ba1e49c": [
+            0,
+            1000
+          ],
+          "0729848a-cf5c-56a9-a857-eb0b4cc48e34": [
+            0,
+            660
+          ],
+          "300134a3-a521-5599-a383-60f47c658f5d": [
+            1037,
+            1917
+          ],
+          "cfebb55a-f800-5316-9261-fb22aa824da1": [
+            867,
+            1747
+          ]
+        }
+      },
+      "context_ids": [
+        "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+        "0729848a-cf5c-56a9-a857-eb0b4cc48e34",
+        "300134a3-a521-5599-a383-60f47c658f5d",
+        "cfebb55a-f800-5316-9261-fb22aa824da1",
+        "d6d494f1-8542-505c-ba65-b3e5e80a47a9"
+      ],
+      "cited_ids": [
+        "cfebb55a-f800-5316-9261-fb22aa824da1"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 0.125,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@3": 0.0,
+        "doc_precision@3": 0.0,
+        "doc_ndcg@3": 0.0,
+        "doc_recall@5": 0.0,
+        "doc_precision@5": 0.0,
+        "doc_ndcg@5": 0.0,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.19342640361727081,
+        "chunk_mrr": 0.037037037037037035,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 0.0,
+        "chunk_precision@10": 0.0,
+        "chunk_ndcg@10": 0.0,
+        "evidence_recall": 0.0,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.0,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 27896,
+          "end": 28896
+        },
+        {
+          "chunk_id": "0729848a-cf5c-56a9-a857-eb0b4cc48e34",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 3111,
+          "end": 3771
+        },
+        {
+          "chunk_id": "300134a3-a521-5599-a383-60f47c658f5d",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 25378,
+          "end": 26258
+        },
+        {
+          "chunk_id": "cfebb55a-f800-5316-9261-fb22aa824da1",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 2284,
+          "end": 3164
+        },
+        {
+          "chunk_id": "d6d494f1-8542-505c-ba65-b3e5e80a47a9",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 7664,
+          "end": 9763
+        }
+      ],
+      "seconds": 28.347672000003513,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1329,
+          "output_tokens": 24
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2986,
+          "output_tokens": 74
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 3383,
+          "output_tokens": 59
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2258,
+          "output_tokens": 22
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-556141ae0f171d18",
+      "config": "hops3-small",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Белый",
+      "abstained": false,
+      "queries": [
+        "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?",
+        "Кейдж цвет искусственных глаз"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Кейдж цвет искусственных глаз",
+            "bridge": "Кейдж",
+            "anchor": "Кейдж",
+            "evidence_ids": [
+              1
+            ],
+            "query": "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "7bf95251-efa9-5aa8-8193-a8a87fcfc293"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Какого цвета искусственные глаза полковника, нашедшего Кейджа в штрафной колонии?",
+            "bridge": "Кейдж цвет искусственных глаз",
+            "anchor": "Кейдж",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Кейдж цвет искусственных глаз",
+            "candidate_count": 6,
+            "selected_chunks": [
+              "6acc0e03-6718-58e8-85de-2948370f8965",
+              "7b16c048-1031-5dbb-bf34-09ad54f89c13"
+            ]
+          }
+        ],
+        "stop": "no_distinct_query",
+        "evidence_windows": {
+          "7bf95251-efa9-5aa8-8193-a8a87fcfc293": [
+            0,
+            930
+          ],
+          "6acc0e03-6718-58e8-85de-2948370f8965": [
+            1113,
+            1756
+          ],
+          "7b16c048-1031-5dbb-bf34-09ad54f89c13": [
+            948,
+            1634
+          ]
+        }
+      },
+      "context_ids": [
+        "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+        "6acc0e03-6718-58e8-85de-2948370f8965",
+        "7b16c048-1031-5dbb-bf34-09ad54f89c13",
+        "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb"
+      ],
+      "cited_ids": [
+        "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+        "6acc0e03-6718-58e8-85de-2948370f8965",
+        "7b16c048-1031-5dbb-bf34-09ad54f89c13",
+        "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 0.25,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.2640681225725909,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.2640681225725909,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "7bf95251-efa9-5aa8-8193-a8a87fcfc293",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 14851,
+          "end": 15781
+        },
+        {
+          "chunk_id": "6acc0e03-6718-58e8-85de-2948370f8965",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 14471,
+          "end": 15114
+        },
+        {
+          "chunk_id": "7b16c048-1031-5dbb-bf34-09ad54f89c13",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 3957,
+          "end": 4643
+        },
+        {
+          "chunk_id": "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "start": 0,
+          "end": 625
+        }
+      ],
+      "seconds": 16.060965250013396,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1368,
+          "output_tokens": 24
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1974,
+          "output_tokens": 82
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1558,
+          "output_tokens": 25
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-b3058d555386cfff",
+      "config": "hops3-small",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Пожиратели Миров",
+      "abstained": false,
+      "queries": [
+        "С какой расой столкнулся в высадке 203-го года Великого крестового похода офицер, предупредивший Эрлена об опасности на Истваане III?",
+        "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х Эрлен предупредил капитана Эрлен об опасности на Истваане III",
+        "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей."
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Эрлен предупредил капитана Эрлен об опасности на Истваане III",
+            "bridge": "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х",
+            "anchor": "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х",
+            "evidence_ids": [
+              1
+            ],
+            "query": "С какой расой столкнулся в высадке 203-го года Великого крестового похода офицер, предупредивший Эрлена об опасности на Истваане III?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "bd5e3836-3f23-5562-950c-03f64ea2d53c"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей.",
+            "bridge": "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей.",
+            "anchor": "Капитан Эрлен",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Капитан **Эрлен** служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Х Эрлен предупредил капитана Эрлен об опасности на Истваане III",
+            "candidate_count": 6,
+            "selected_chunks": [
+              "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+              "198fa987-457e-570a-b02c-63bd834fe5d9"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей.",
+            "bridge": "Пожиратели Миров",
+            "anchor": "Пожиратели Миров",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Капитан Эрлен служил в легионе Пожирателей Миров во времена Великого крестового похода и Ереси Хоруса. Он командовал ударной силой лояльных Пожирателей Миров в битве на Истваане III и встретил свою смерть от рук бывших братьев предателей.",
+            "candidate_count": 6,
+            "selected_chunks": [
+              "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+              "184cfb06-30eb-507a-920d-e9cc3b153d7a"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "bd5e3836-3f23-5562-950c-03f64ea2d53c": [
+            0,
+            930
+          ],
+          "198fa987-457e-570a-b02c-63bd834fe5d9": [
+            290,
+            1030
+          ],
+          "184cfb06-30eb-507a-920d-e9cc3b153d7a": [
+            989,
+            1729
+          ]
+        }
+      },
+      "context_ids": [
+        "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+        "198fa987-457e-570a-b02c-63bd834fe5d9",
+        "184cfb06-30eb-507a-920d-e9cc3b153d7a",
+        "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a"
+      ],
+      "cited_ids": [
+        "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+        "198fa987-457e-570a-b02c-63bd834fe5d9",
+        "184cfb06-30eb-507a-920d-e9cc3b153d7a",
+        "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+          "doc_id": "1c80a175-33a7-5c2f-b9d7-3cba1a103bb4",
+          "start": 0,
+          "end": 930
+        },
+        {
+          "chunk_id": "198fa987-457e-570a-b02c-63bd834fe5d9",
+          "doc_id": "80f9ace1-72e5-575a-a929-2e2364fefd4c",
+          "start": 56733,
+          "end": 57473
+        },
+        {
+          "chunk_id": "184cfb06-30eb-507a-920d-e9cc3b153d7a",
+          "doc_id": "80f9ace1-72e5-575a-a929-2e2364fefd4c",
+          "start": 30148,
+          "end": 30888
+        },
+        {
+          "chunk_id": "fa097acd-f8e0-5fc9-9ef6-2f75127feb5a",
+          "doc_id": "76a2c28b-d8b9-5e2d-8d3d-22506731dc1f",
+          "start": 34570,
+          "end": 34998
+        }
+      ],
+      "seconds": 33.89391716598766,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1355,
+          "output_tokens": 90
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2089,
+          "output_tokens": 239
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2275,
+          "output_tokens": 152
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1562,
+          "output_tokens": 45
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-d643b0e8b0131486",
+      "config": "hops3-small",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "История о Ларсен ван дер Грауссе и его связях с Звёздными странниками не содержит информацию о помощи вольной торговки в отношении остатков какого вида ксеносов. В данном контексте вопрос не имеет достоверных данных для ответа.",
+      "abstained": true,
+      "queries": [
+        "Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?",
+        "Лектро-мастер Ларсен ван дер Граусс",
+        "Звёздные странники Какие служащие имперского порядка достигли в своем деле совершенства?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Лектро-мастер Ларсен ван дер Граусс",
+            "bridge": "Лектро-мастер Ларсен ван дер Граусс",
+            "anchor": "Лектро-мастер Ларсен ван дер Граусс",
+            "evidence_ids": [
+              1
+            ],
+            "query": "Остатки какого вида ксеносов помогала искоренять вольная торговка, с которой путешествовал Ларсен ван дер Граусс?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "94670ccf-543b-552e-a9ce-62126520885b"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Какие служащие имперского порядка достигли в своем деле совершенства?",
+            "bridge": "Звёздные странники",
+            "anchor": "Звёздные странники",
+            "evidence_ids": [
+              1,
+              2
+            ],
+            "query": "Лектро-мастер Ларсен ван дер Граусс",
+            "candidate_count": 6,
+            "selected_chunks": [
+              "94670ccf-543b-552e-a9ce-62126520885b",
+              "49a43c86-881e-5eca-b751-de598bb5e17a"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Какие служащие имперского порядка достигли в своем деле совершенства?",
+            "bridge": "Звёздные странники",
+            "anchor": "Звёздные странники",
+            "evidence_ids": [
+              2
+            ],
+            "query": "Звёздные странники Какие служащие имперского порядка достигли в своем деле совершенства?",
+            "candidate_count": 6,
+            "selected_chunks": [
+              "94670ccf-543b-552e-a9ce-62126520885b"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "94670ccf-543b-552e-a9ce-62126520885b": [
+            0,
+            930
+          ],
+          "49a43c86-881e-5eca-b751-de598bb5e17a": [
+            0,
+            590
+          ]
+        }
+      },
+      "context_ids": [
+        "94670ccf-543b-552e-a9ce-62126520885b",
+        "49a43c86-881e-5eca-b751-de598bb5e17a",
+        "e4d26a2f-406f-502b-94a4-eeac9643473d"
+      ],
+      "cited_ids": [
+        "49a43c86-881e-5eca-b751-de598bb5e17a",
+        "e4d26a2f-406f-502b-94a4-eeac9643473d"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.0,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.0,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "94670ccf-543b-552e-a9ce-62126520885b",
+          "doc_id": "1bb6ae03-51f0-5769-ab41-352984623b61",
+          "start": 0,
+          "end": 930
+        },
+        {
+          "chunk_id": "49a43c86-881e-5eca-b751-de598bb5e17a",
+          "doc_id": "5bcefb61-c6bb-5438-9584-b114c3b9bee4",
+          "start": 83577,
+          "end": 84167
+        },
+        {
+          "chunk_id": "e4d26a2f-406f-502b-94a4-eeac9643473d",
+          "doc_id": "5e7d54e3-6402-5a88-9bd8-010247f12902",
+          "start": 0,
+          "end": 1347
+        }
+      ],
+      "seconds": 24.053165624965914,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1297,
+          "output_tokens": 46
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2035,
+          "output_tokens": 72
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2055,
+          "output_tokens": 73
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1520,
+          "output_tokens": 88
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-590211aac93fab67",
+      "config": "hops3-small",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "стеклянный",
+      "abstained": false,
+      "queries": [
+        "Из какого материала сделаны закрытые акведуки крупнейшего города планеты, о которой говорил продавец душ Левитикус Шрумпф?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "error": "Промежуточная сущность отсутствует в указанном источнике",
+            "query": "Из какого материала сделаны закрытые акведуки крупнейшего города планеты, о которой говорил продавец душ Левитикус Шрумпф?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "ac5cecb7-7054-599b-a3d4-09582c5bf200"
+            ]
+          }
+        ],
+        "stop": "planner_format_error",
+        "evidence_windows": {
+          "ac5cecb7-7054-599b-a3d4-09582c5bf200": [
+            0,
+            930
+          ]
+        }
+      },
+      "context_ids": [
+        "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+        "f24034d5-c71a-5201-851e-aa20c8d621f6"
+      ],
+      "cited_ids": [
+        "ac5cecb7-7054-599b-a3d4-09582c5bf200"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+          "doc_id": "8713b7d5-54bb-540e-9de5-c6f0cd78976d",
+          "start": 0,
+          "end": 1703
+        },
+        {
+          "chunk_id": "f24034d5-c71a-5201-851e-aa20c8d621f6",
+          "doc_id": "af2ca98f-16e1-501b-9327-38317f94580b",
+          "start": 9788,
+          "end": 11027
+        }
+      ],
+      "seconds": 11.740216541977134,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 2,
+          "cache_hits": 0,
+          "input_tokens": 2666,
+          "output_tokens": 80
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1478,
+          "output_tokens": 20
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-b6abd626d1cf8626",
+      "config": "hops3-small",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Вольный торговец",
+      "abstained": false,
+      "queries": [
+        "Отчёт какого вольного торговца лёг в основу описания расы, которая едва не уничтожила планету Сомрот?",
+        "Вольные торговцы"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Вольные торговцы",
+            "bridge": "Вольные торговцы",
+            "anchor": "Вольные торговцы",
+            "evidence_ids": [
+              2
+            ],
+            "query": "Отчёт какого вольного торговца лёг в основу описания расы, которая едва не уничтожила планету Сомрот?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "d22f9b62-8e27-5712-a976-5e1b9ba1e49c"
+            ]
+          },
+          {
+            "done": false,
+            "next_query": "Вольные торговцы",
+            "bridge": "Вольные торговцы",
+            "anchor": "Вольные торговцы",
+            "evidence_ids": [
+              6
+            ],
+            "query": "Вольные торговцы",
+            "candidate_count": 6,
+            "selected_chunks": [
+              "d6d494f1-8542-505c-ba65-b3e5e80a47a9"
+            ]
+          }
+        ],
+        "stop": "no_distinct_query",
+        "evidence_windows": {
+          "d22f9b62-8e27-5712-a976-5e1b9ba1e49c": [
+            0,
+            930
+          ],
+          "d6d494f1-8542-505c-ba65-b3e5e80a47a9": [
+            0,
+            590
+          ]
+        }
+      },
+      "context_ids": [
+        "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+        "d6d494f1-8542-505c-ba65-b3e5e80a47a9",
+        "cfebb55a-f800-5316-9261-fb22aa824da1"
+      ],
+      "cited_ids": [
+        "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+        "d6d494f1-8542-505c-ba65-b3e5e80a47a9",
+        "cfebb55a-f800-5316-9261-fb22aa824da1"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 0.25,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@3": 0.0,
+        "doc_precision@3": 0.0,
+        "doc_ndcg@3": 0.0,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.2640681225725909,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.2640681225725909,
+        "chunk_mrr": 0.058823529411764705,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 0.0,
+        "chunk_precision@10": 0.0,
+        "chunk_ndcg@10": 0.0,
+        "evidence_recall": 0.0,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.0,
+        "all_context_quotes": 0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "d22f9b62-8e27-5712-a976-5e1b9ba1e49c",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 27896,
+          "end": 28826
+        },
+        {
+          "chunk_id": "d6d494f1-8542-505c-ba65-b3e5e80a47a9",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 7664,
+          "end": 8254
+        },
+        {
+          "chunk_id": "cfebb55a-f800-5316-9261-fb22aa824da1",
+          "doc_id": "fc6757cb-67cb-5ad1-b49b-62de079490a5",
+          "start": 1417,
+          "end": 2777
+        }
+      ],
+      "seconds": 13.366417375043966,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1329,
+          "output_tokens": 24
+        },
+        {
+          "schema": "Hop",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1835,
+          "output_tokens": 52
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1371,
+          "output_tokens": 25
+        }
+      ]
+    }
+  ]
+}

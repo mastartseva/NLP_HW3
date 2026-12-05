@@ -33,6 +33,9 @@ def test_numeric_metrics():
     assert numeric_value("12-й поход")[0] == 12
     assert numeric_value("X")[0] == 10
     assert numeric_value("Ответ: VI-й легион")[0] == 6
+    assert numeric_value("В 40-м тысячелетии ответ — 3 луны") == (3, "луны")
+    assert numeric_value("Было 13 легионов. Ответ: VI-й легион")[0] == 6
+    assert numeric_value("От 3 до 5 км")[0] == 3
     assert numeric_value("I have no evidence")[0] is None
     assert numeric_value("IIII")[0] is None
     assert numeric_value("789.М35")[0] == 789
@@ -46,6 +49,11 @@ def test_numeric_metrics():
     assert score(numeric, output) == {"numeric_em": 1, "numeric_extraction": 1, "mae": 0, "unit_accuracy": 1}
     assert score(numeric, output.model_copy(update={"answer": "Не знаю", "abstained": True})) == {
         "numeric_em": 0, "numeric_extraction": 0, "unit_accuracy": 0}
+    distance = numeric.model_copy(update={"gold_number": 4.5, "unit": "км|километра", "tolerance": 0.05})
+    for answer, exact, unit in [("4,55 км", 1, 1), ("4,56 км", 0, 1), ("4,5 м", 1, 0),
+                                ("40 измерений. Ответ: 4,5 километра", 1, 1)]:
+        values = score(distance, output.model_copy(update={"answer": answer}))
+        assert (values["numeric_em"], values["unit_accuracy"]) == (exact, unit)
 
 
 def test_dataset_schema_evidence_operation_and_split():
