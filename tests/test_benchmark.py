@@ -644,9 +644,13 @@ def test_full_matrix_exports_and_resumes_using_synthetic_dev_ids(tmp_path):
     assert all(row["human_correctness"] is None and "assistant" not in row for row in blind)
 
 
-def test_default_search_explains_how_to_use_the_released_index(monkeypatch, tmp_path):
+def test_default_search_explains_how_to_use_the_released_index(monkeypatch, tmp_path, request):
+    import streamlit as st
     from streamlit.testing.v1 import AppTest
 
+    # This scenario starts with a cold process, after other AppTests may have cached a retriever.
+    st.cache_resource.clear()
+    request.addfinalizer(st.cache_resource.clear)
     monkeypatch.setenv("WARHAMMER_ENCODER", "frida")
     monkeypatch.setattr("warhammer.__main__.DATA", tmp_path)
 
