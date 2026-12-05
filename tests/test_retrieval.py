@@ -164,6 +164,19 @@ def test_partitioned_index_verifies_ids_vectors_and_assembly(tmp_path, monkeypat
     monkeypatch.setattr(frida_build, "Frida", lambda cfg: Encoder())
     for part in (1, 0):
         frida_build.encode_part(source, directory, part, 2, cfg)
+    original = (directory / "part-0.npz").read_bytes()
+
+    class SwitchingEncoder(Encoder):
+        device = "mps"
+
+        def encode(self, texts, task):
+            self.device = "cpu"
+            return super().encode(texts, task)
+
+    monkeypatch.setattr(frida_build, "Frida", lambda cfg: SwitchingEncoder())
+    with pytest.raises(ValueError, match="changed device"):
+        frida_build.encode_part(source, directory, 0, 2, cfg)
+    assert (directory / "part-0.npz").read_bytes() == original
     receipt = frida_build.assemble(source, directory, 2, cfg, tmp_path / "index")
     assert receipt["verified_ids_payloads_vectors"] == len(rows)
     with np.load(directory / "part-1.npz") as saved:

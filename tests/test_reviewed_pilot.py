@@ -127,3 +127,33 @@ def test_agentic_comparison_reproduces_from_identical_dev_questions():
         kind: file_hash(ROOT / "benchmarks/reviewed-v2" / kind / "dev.jsonl")
         for kind in ("multihopqa", "hallucinationqa")
     }
+
+
+def test_saved_frida_ranks_and_metrics_use_frozen_hybrid_dev_pools():
+    from statistics import mean
+    from warhammer.core import file_hash
+    from warhammer.metrics import retrieval_metrics
+
+    source = ROOT / "results/full-index-e5-dev.json"
+    first = json.loads(source.read_text())
+    second = json.loads((ROOT / "results/frida-candidates-dev.json").read_text())
+    assert second["source_sha256"] == file_hash(source)
+    assert first["dev_sha256"] == second["dev_sha256"] == file_hash(ROOT / "benchmarks/reviewed-v2/retrievalqa/dev.jsonl")
+    baseline = {r["query_id"]: r for r in first["observations"] if r["retriever"] == "hybrid"}
+    assert len(baseline) == second["questions"] == 5
+    for depth in (5, 10, 15):
+        for method in ("hybrid", "hybrid_then_frida"):
+            group = second["groups"][f"{method}@{depth}"]
+            assert len(group["rows"]) == len(baseline)
+            assert {r["id"] for r in group["rows"]} == baseline.keys()
+            for row in group["rows"]:
+                question = baseline[row["id"]]
+                documents = {p["chunk_id"]: p["doc_id"] for p in question["top_results"][:depth]}
+                assert len(documents) == len(row["ranked"]) == depth
+                assert set(row["ranked"]) == documents.keys()
+                if method == "hybrid":
+                    assert row["ranked"] == list(documents)
+                for level, ids in (("chunk", row["ranked"]), ("doc", [documents[k] for k in row["ranked"]])):
+                    scores = retrieval_metrics(ids, question[f"gold_{level}_ids"], ks=(1, 3, 5))
+                    assert all(row["metrics"][f"{level}_{k}"] == v for k, v in scores.items())
+            assert group["summary"] == {k: mean(r["metrics"][k] for r in group["rows"]) for k in group["summary"]}

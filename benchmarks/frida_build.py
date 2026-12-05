@@ -21,11 +21,19 @@ def encode_part(chunks, destination, part, parts, config):
     rows = list(read_jsonl(chunks, Chunk))
     start, end = bounds(len(rows), part, parts)
     encoder = Frida(config)
+    device = encoder.device
     selected = rows[start:end]
     vectors = np.empty((len(selected), config.dimension), dtype=np.float32)
     for i in range(0, len(selected), config.batch_size):
         batch = selected[i:i + config.batch_size]
-        vectors[i:i + len(batch)] = encoder.encode([c.passage() for c in batch], "search_document")
+        block = encoder.encode([c.passage() for c in batch], "search_document")
+        if encoder.device != device:
+            raise ValueError("Encoder changed device within a partition. Retry the part on CPU.")
+        if block.shape != (len(batch), config.dimension) or block.dtype != np.float32:
+            raise ValueError("Unexpected FRIDA vector shape or dtype")
+        if not np.allclose(np.linalg.norm(block, axis=1), 1, rtol=0, atol=1e-4):
+            raise ValueError("Invalid FRIDA vector norm")
+        vectors[i:i + len(batch)] = block
         if i % (20 * config.batch_size) == 0:
             print(f"Partition {part + 1}/{parts}: {i + len(batch)}/{len(selected)}", flush=True)
     destination.mkdir(parents=True, exist_ok=True)
@@ -33,7 +41,7 @@ def encode_part(chunks, destination, part, parts, config):
     with TemporaryDirectory(dir=destination) as temp:
         staging = Path(temp) / path.name
         np.savez(staging, vectors=vectors, ids=[c.chunk_id for c in selected],
-                 identity=index_identity(chunks, config), device=encoder.device)
+                 identity=index_identity(chunks, config), device=device)
         staging.replace(path)
 
 
