@@ -1,0 +1,138 @@
+{
+  "split": "dev",
+  "documents": 3561,
+  "documents_sha256": "c52ca928c5034e26ee66e31381cb84dece6f22326f37fdf3a645244b9ea6dd8a",
+  "chunks_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "questions_sha256": "4e15a445edecc2664e87cd411ece601283a43e1f6c1b8dbe00fc1a02d41d47a8",
+  "items": {
+    "multihopqa-556141ae0f171d18": {
+      "start_documents": [
+        "13-й Штрафной легион",
+        "Ангелус",
+        "Кейдж",
+        "Формирователи"
+      ],
+      "answer_document_count": 450,
+      "candidates": [
+        {
+          "doc_id": "6f82e43a-b3f4-571d-997c-39763ac68c80",
+          "title": "Формирователи",
+          "start_mention": "кейдж",
+          "answer_mention": "небесн"
+        }
+      ],
+      "evidence": [
+        {
+          "doc_id": "7e40532b-be9d-53b9-85a0-ba91e822316f",
+          "title": "Кейдж",
+          "chunk_id": "80ec706e-dd5a-59ac-8fd1-e9fca13db4cb",
+          "start": 125,
+          "end": 286
+        },
+        {
+          "doc_id": "82a6348f-2005-546a-9992-c6893daa785e",
+          "title": "Шеффер",
+          "chunk_id": "6383ad12-b830-5552-8288-84ebfd1a9f06",
+          "start": 1006,
+          "end": 1147
+        }
+      ]
+    },
+    "multihopqa-b3058d555386cfff": {
+      "start_documents": [
+        "Аид",
+        "Пожиратели Миров",
+        "Предательство на Истваане III",
+        "Эрлен"
+      ],
+      "answer_document_count": 6,
+      "candidates": [],
+      "evidence": [
+        {
+          "doc_id": "0b4e0e46-a8f8-5a5d-8804-02e0af185054",
+          "title": "Саул Тарвиц",
+          "chunk_id": "1610aa5e-772f-5afe-af70-add2e82bf8cf",
+          "start": 1119,
+          "end": 1392
+        },
+        {
+          "doc_id": "1c80a175-33a7-5c2f-b9d7-3cba1a103bb4",
+          "title": "Эрлен",
+          "chunk_id": "bd5e3836-3f23-5562-950c-03f64ea2d53c",
+          "start": 715,
+          "end": 831
+        }
+      ]
+    },
+    "multihopqa-d643b0e8b0131486": {
+      "start_documents": [
+        "Звёздные странники Элюции"
+      ],
+      "answer_document_count": 1,
+      "candidates": [],
+      "evidence": [
+        {
+          "doc_id": "1bb6ae03-51f0-5769-ab41-352984623b61",
+          "title": "Звёздные странники Элюции",
+          "chunk_id": "94670ccf-543b-552e-a9ce-62126520885b",
+          "start": 954,
+          "end": 1126
+        },
+        {
+          "doc_id": "7eec523a-c17a-5923-bb76-a676dde4642f",
+          "title": "Элюция Вейн",
+          "chunk_id": "5ddcd707-1a37-5624-bb4e-bf38c634c86e",
+          "start": 1426,
+          "end": 1504
+        }
+      ]
+    },
+    "multihopqa-590211aac93fab67": {
+      "start_documents": [
+        "К'Сал"
+      ],
+      "answer_document_count": 58,
+      "candidates": [],
+      "evidence": [
+        {
+          "doc_id": "8713b7d5-54bb-540e-9de5-c6f0cd78976d",
+          "title": "К'Сал",
+          "chunk_id": "ac5cecb7-7054-599b-a3d4-09582c5bf200",
+          "start": 5,
+          "end": 143
+        },
+        {
+          "doc_id": "b7e407b6-2214-5482-8aca-f1a221ebb1bc",
+          "title": "Тарнор",
+          "chunk_id": "596a4dd6-cc5c-5329-8f6a-f15027f479a4",
+          "start": 0,
+          "end": 328
+        }
+      ]
+    },
+    "multihopqa-b6abd626d1cf8626": {
+      "start_documents": [
+        "Андоск",
+        "Сомрот"
+      ],
+      "answer_document_count": 31,
+      "candidates": [],
+      "evidence": [
+        {
+          "doc_id": "76f46735-4b43-5f4c-be59-07a85b2625e1",
+          "title": "Сомрот",
+          "chunk_id": "3fedf1e8-4ea7-551d-979c-4b2fe35cfc6f",
+          "start": 165,
+          "end": 265
+        },
+        {
+          "doc_id": "1fed7f73-64ad-500d-b53b-fe24de460221",
+          "title": "Хравы",
+          "chunk_id": "f055c602-7e16-58f3-85a1-124cba9a8f4d",
+          "start": 100,
+          "end": 269
+        }
+      ]
+    }
+  }
+}

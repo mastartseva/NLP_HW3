@@ -1,0 +1,1298 @@
+{
+  "run_id": "19c4a469d22189e2dbd68b3288b8823f1fc7346ea4a70ded77ad06c01de40ec8",
+  "manifest": {
+    "dataset_version": "65ea592b06e4a1388a7a90b61adf82f44213a1e52ab45a559219410f879935d4",
+    "split": "dev",
+    "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+    "model": {
+      "endpoint": "http://127.0.0.1:18084/v1",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "json_mode": true,
+      "json_schema": true
+    },
+    "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "server_build": "b13007-8f50b1db9",
+    "context_tokens": 8192,
+    "slots": 1,
+    "seed": 42,
+    "temperature": 0,
+    "judge": null,
+    "index": {
+      "identity": "b6d8e750890b2de806a43a715580e5c11c2f4a2d3ccffff0e8796403d11bb32d",
+      "processed": 16559,
+      "complete": true
+    },
+    "embedding": {
+      "model": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "max_tokens": 512,
+      "overlap": 64,
+      "dimension": 384,
+      "batch_size": 4,
+      "device": "cpu"
+    },
+    "baseline_only": false,
+    "retrieval_defaults": {
+      "top_k": 5,
+      "rank_depth": 30,
+      "rrf_c": 60,
+      "rerank_candidates": 15,
+      "rerank_excerpt_chars": 520,
+      "context_chars": 6000,
+      "corrective_retry": true,
+      "max_hops": 3
+    },
+    "overrides": {
+      "baseline": [
+        "baseline-ollama",
+        {}
+      ],
+      "naive": [
+        "naive",
+        {}
+      ],
+      "hybrid": [
+        "hybrid",
+        {}
+      ],
+      "rerank15": [
+        "reranking",
+        {}
+      ],
+      "hops3": [
+        "multihop",
+        {}
+      ],
+      "corrective": [
+        "corrective",
+        {}
+      ],
+      "rerank5": [
+        "reranking",
+        {
+          "rerank_candidates": 5
+        }
+      ],
+      "rerank10": [
+        "reranking",
+        {
+          "rerank_candidates": 10
+        }
+      ],
+      "single-article": [
+        "hybrid",
+        {}
+      ],
+      "hops1": [
+        "multihop",
+        {
+          "max_hops": 1
+        }
+      ],
+      "hops2": [
+        "multihop",
+        {
+          "max_hops": 2
+        }
+      ],
+      "hops3-small": [
+        "multihop",
+        {
+          "context_chars": 3000
+        }
+      ],
+      "corrective-no-retry": [
+        "corrective",
+        {
+          "corrective_retry": false
+        }
+      ]
+    },
+    "prompt_response_cache": false,
+    "assets": {
+      "benchmarks/local_dev_pilot.py": "82ae2d06d44e320035b3a683edc0460eb978fdb127646800dbaa00b350c3a59f",
+      "prompts/baseline.txt": "083c4bef252a8e97c0809ae7a5b54852c7ee3e800d5b0ccb93cbf1b942fcd816",
+      "prompts/bridge.txt": "9a52a5d21445f404cbb0b2fe0cf25d6017a5e8acb60d9604aa55e8884288e8e4",
+      "prompts/context_check.txt": "f40420143bee66e7966236c9eb4a39f4474d686b5ea9fc4e14d0de0c79121fe3",
+      "prompts/generate_factqa.txt": "cb9b6d2899692f0f31b45c60c0e5786bb7c435a0624f739ffde6efec3fcbecd3",
+      "prompts/generate_hallucinationqa.txt": "d024fec0509867cc3f1cdbb4cbea71bc0c6a6f206c20a1e53b759f8767ae0564",
+      "prompts/generate_multihopqa.txt": "231628f910ce5e555b4b0aefae75491aee6d4e9b3332a2f5d568afe1abf3b2ac",
+      "prompts/generate_numericqa.txt": "b362fce14e98c67ff7b2a3bffed8778df0ab9e23f001dfa6c18891b442e72572",
+      "prompts/generate_retrievalqa.txt": "e1fa20a1068a7a48d90fc343877af990daf03824a93a6f7ad466dc548dd12e31",
+      "prompts/grounded.txt": "e6914302ab1cf0938a27f57f36cfe828f0ddae63cfd0d07615cb9794b1afbfd5",
+      "prompts/hop.txt": "fdba5803bfee894123dc512753de9e3a25e4c8a18ba71093c1994f5d549aa229",
+      "prompts/judge_common.txt": "4e99542edda43a6cc96d6017431277571d87e58d42952a05c9479ae010c817bc",
+      "prompts/judge_factqa.txt": "a7ceac136a354e43841d3190c31db3545811131d08aa93c5967aed09511142b1",
+      "prompts/judge_hallucinationqa.txt": "8c8c544fd1a9d6361f27cdcb6d4d6d872fd2e4dc9f13faf28a216e350743f2d8",
+      "prompts/judge_multihopqa.txt": "4e40fd6e74f0d923149ac1039b9dd43d8832ccb54069734aed30f15b37004808",
+      "prompts/judge_numericqa.txt": "37d612696a50697b63519255e680c5bf2b5f1e46626b76c52f6590165c35a11a",
+      "prompts/judge_retrievalqa.txt": "d7517e780dfd837c9a39e0c2933a75e142b0b70e2c3858edf3552611bcceaaa0",
+      "prompts/rerank.txt": "6e845cfca86a99803955d52ba872bad0960fb36740ca513c35284e5518a7f722",
+      "prompts/smoke.txt": "27a0ab38a989b3d895f780b58073df2954893106f98bf487cb40ef561111a296",
+      "prompts/validate.txt": "f0c92c167b6b281c8f9c86604c412b0287f17765943230540aa316d44917f784",
+      "prompts/verify.txt": "cba4ccd84b398512a99122bb809e7fb6625de3975da5642e623cd4ed23d016a4",
+      "prompts/world_bridge.txt": "588349cf60bb24aef4ee797d28555edf4e9582bab63d7ea2cfed9be8f779e751",
+      "prompts/world_link.txt": "7da3fcfa7f92db5d9f0ca66f4a73477220aee13181721f8891adeafe2fd1f1e3",
+      "warhammer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warhammer/__main__.py": "ecc838d452627acc71fddbf0fd20a9dc89c104d20b485d9420d68adc063ae128",
+      "warhammer/assistants.py": "4cb8c2cacf909aaab17492df1aa0cb546a2c16a9489301317094538877a6a280",
+      "warhammer/core.py": "3634d591375459447afa0ef15c3d7f4ecb2ed946f73a8c677ee38e70ecccd49f",
+      "warhammer/corpus.py": "61fc42d226c9247dff53dc1b55aa9dd78c1f7d1dfd331c41cfa24a389f36b216",
+      "warhammer/datasets.py": "0e2f96d8b8eb1df2ab774ef0d7d92c11eec6ef856ba9206219da1cd5f0fe3e1f",
+      "warhammer/e5.py": "dbbf1609b01bfa30cc9ff469f725d7a0fbc8b9e4d5844ebded435ffc58763d07",
+      "warhammer/evidence.py": "4194896a17a49cd44744ff5449feda8ab1ae23a9582a78c1a5c692899e6ded84",
+      "warhammer/experiment.py": "c2eea88be55e649cc4a278c421fa5576d8f09437eb256c38c1cb625c8d803a28",
+      "warhammer/index_check.py": "f7531fa12206336e0324b053e416b4fba1eaf04a5b025e6e12274a9d8cf64971",
+      "warhammer/llm.py": "094463a6d8dcf1a51a92e588f387599d7ab8c5215abac0654ab5d8f2e358e5b2",
+      "warhammer/metrics.py": "c900781a742cb7e297151efde0dc123b19d1096099dec3970d07644ef68c3285",
+      "warhammer/protocol.py": "6c892d447b6e42430a1c2cd61c8dea6d389567ed87dc3b282eb59fbed795470f",
+      "warhammer/retrieval.py": "6f17295156f4a1691801246484159ffdaccd9a73b677951d06f460440de9ca68",
+      "warhammer/search_eval.py": "d4088a52e33d785b073b6e8762edc72d30fea35600c8c0037241748adb0d7a70"
+    },
+    "design": {
+      "factqa": [
+        "factqa-0a044be5b9f84995",
+        "factqa-10f30469af151c9c",
+        "factqa-6d68f18efc47f215",
+        "factqa-6e54190a3d60138b",
+        "factqa-cfc54805a908c2a6"
+      ],
+      "numericqa": [
+        "numericqa-2719ee5ad8e1f8e0",
+        "numericqa-3a4a0d593832a5d4",
+        "numericqa-7cd1f3b13d5d4dd1",
+        "numericqa-f1e2a1bb5759f503",
+        "numericqa-f44f325043b84cbb"
+      ]
+    },
+    "dev_file_sha256": {
+      "factqa": "fc18b318cce49ede10024cc94b0f8cefd7b86438486bff76b94c2be814b56507",
+      "numericqa": "f7e1b73cd03f68da5f2677c5428ef466e8a47ec43c25ed138516f63fe026b7e9"
+    },
+    "comparisons": "fact-numeric-dev"
+  },
+  "expected": 20,
+  "rows": [
+    {
+      "id": "factqa-0a044be5b9f84995",
+      "config": "baseline",
+      "dataset": "factqa",
+      "status": "ok",
+      "answer": "В состав организации Адепта Сороритас входят воины и воительницы из различных планет Вселенной Warhammer 40,000.",
+      "abstained": false,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0
+      },
+      "context_spans": [],
+      "seconds": 1.9831784580019303,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 229,
+          "output_tokens": 52
+        }
+      ]
+    },
+    {
+      "id": "factqa-10f30469af151c9c",
+      "config": "baseline",
+      "dataset": "factqa",
+      "status": "ok",
+      "answer": "Тау-1",
+      "abstained": false,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.6666666666666666
+      },
+      "context_spans": [],
+      "seconds": 0.592084999952931,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 227,
+          "output_tokens": 20
+        }
+      ]
+    },
+    {
+      "id": "factqa-6d68f18efc47f215",
+      "config": "baseline",
+      "dataset": "factqa",
+      "status": "ok",
+      "answer": "Священная Терра называлась Тартаром.",
+      "abstained": false,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0
+      },
+      "context_spans": [],
+      "seconds": 0.9189325000043027,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 230,
+          "output_tokens": 32
+        }
+      ]
+    },
+    {
+      "id": "factqa-6e54190a3d60138b",
+      "config": "baseline",
+      "dataset": "factqa",
+      "status": "ok",
+      "answer": "Вулкан оказался на Вулканской планете.",
+      "abstained": false,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.2857142857142857
+      },
+      "context_spans": [],
+      "seconds": 0.8671443750499748,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 233,
+          "output_tokens": 29
+        }
+      ]
+    },
+    {
+      "id": "factqa-cfc54805a908c2a6",
+      "config": "baseline",
+      "dataset": "factqa",
+      "status": "invalid_output",
+      "message": "local: пустой или незавершённый ответ (length)",
+      "seconds": 51.96271487500053,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 2,
+          "cache_hits": 0,
+          "input_tokens": 462,
+          "output_tokens": 2048
+        }
+      ]
+    },
+    {
+      "id": "factqa-0a044be5b9f84995",
+      "config": "hybrid",
+      "dataset": "factqa",
+      "status": "ok",
+      "answer": "Адепта Сороритас",
+      "abstained": false,
+      "queries": [
+        "В состав какой организации входят Адепта Сороритас?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "3f86ee61-744b-589c-86f3-0921f9137b74",
+        "9e6a9c89-0e2f-58a9-a87e-a9f65670921b",
+        "ae889d3d-5b39-5077-b282-65949f949c69",
+        "c9409439-cca0-5201-bbc0-686412647fbc"
+      ],
+      "cited_ids": [
+        "3f86ee61-744b-589c-86f3-0921f9137b74",
+        "9e6a9c89-0e2f-58a9-a87e-a9f65670921b",
+        "ae889d3d-5b39-5077-b282-65949f949c69",
+        "c9409439-cca0-5201-bbc0-686412647fbc"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 0.3333333333333333,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.5,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.5,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.5
+      },
+      "context_spans": [
+        {
+          "chunk_id": "3f86ee61-744b-589c-86f3-0921f9137b74",
+          "doc_id": "4658b104-7738-5493-a088-a11bb50f837f",
+          "start": 37505,
+          "end": 39451
+        },
+        {
+          "chunk_id": "9e6a9c89-0e2f-58a9-a87e-a9f65670921b",
+          "doc_id": "ec1d3d8f-603a-50d9-ac2e-10d0f0e726eb",
+          "start": 0,
+          "end": 1000
+        },
+        {
+          "chunk_id": "ae889d3d-5b39-5077-b282-65949f949c69",
+          "doc_id": "4658b104-7738-5493-a088-a11bb50f837f",
+          "start": 0,
+          "end": 1696
+        },
+        {
+          "chunk_id": "c9409439-cca0-5201-bbc0-686412647fbc",
+          "doc_id": "4658b104-7738-5493-a088-a11bb50f837f",
+          "start": 17903,
+          "end": 19081
+        }
+      ],
+      "seconds": 6.845957209006883,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2659,
+          "output_tokens": 31
+        }
+      ]
+    },
+    {
+      "id": "factqa-10f30469af151c9c",
+      "config": "hybrid",
+      "dataset": "factqa",
+      "status": "ok",
+      "answer": "Т'ау",
+      "abstained": false,
+      "queries": [
+        "Как называется родная планета расы тау?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "22491618-9bd6-53ae-9af4-8703d5fe9a06",
+        "c43db98d-04a2-5265-a767-5129e330b043",
+        "ebf3e781-100e-5e32-b4f7-f1199920eacd"
+      ],
+      "cited_ids": [
+        "22491618-9bd6-53ae-9af4-8703d5fe9a06"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "22491618-9bd6-53ae-9af4-8703d5fe9a06",
+          "doc_id": "b60e2ffa-02b1-573f-be75-1425f7612f66",
+          "start": 0,
+          "end": 2139
+        },
+        {
+          "chunk_id": "c43db98d-04a2-5265-a767-5129e330b043",
+          "doc_id": "6a9faf1b-0124-596a-96e7-1d4d924965e5",
+          "start": 11905,
+          "end": 13945
+        },
+        {
+          "chunk_id": "ebf3e781-100e-5e32-b4f7-f1199920eacd",
+          "doc_id": "f4a32035-c583-54b7-833e-016506f341bf",
+          "start": 3334,
+          "end": 5040
+        }
+      ],
+      "seconds": 5.720926458016038,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2473,
+          "output_tokens": 20
+        }
+      ]
+    },
+    {
+      "id": "factqa-6d68f18efc47f215",
+      "config": "hybrid",
+      "dataset": "factqa",
+      "status": "ok",
+      "answer": "Земля",
+      "abstained": false,
+      "queries": [
+        "Как в древности называлась Священная Терра?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "b36285e1-b1fd-5c1f-bd89-45f53ee4146a",
+        "570e0700-0c52-5adb-a658-8e7ab4a72322",
+        "fbe42083-1a85-5019-bc18-1e8afebb88af",
+        "3b6a10d6-1117-5dac-b085-b9cffa37c378",
+        "385a545b-0721-5664-9537-ae235f8d3b4a"
+      ],
+      "cited_ids": [
+        "b36285e1-b1fd-5c1f-bd89-45f53ee4146a",
+        "570e0700-0c52-5adb-a658-8e7ab4a72322"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "b36285e1-b1fd-5c1f-bd89-45f53ee4146a",
+          "doc_id": "d97bd658-6500-517d-a5c4-7877c942a873",
+          "start": 0,
+          "end": 1989
+        },
+        {
+          "chunk_id": "570e0700-0c52-5adb-a658-8e7ab4a72322",
+          "doc_id": "390dc5e3-65cd-5b59-a19a-8a88b5dcb9d7",
+          "start": 0,
+          "end": 884
+        },
+        {
+          "chunk_id": "fbe42083-1a85-5019-bc18-1e8afebb88af",
+          "doc_id": "d97bd658-6500-517d-a5c4-7877c942a873",
+          "start": 8513,
+          "end": 9812
+        },
+        {
+          "chunk_id": "3b6a10d6-1117-5dac-b085-b9cffa37c378",
+          "doc_id": "a66f8c7c-5ebb-52d2-9b93-bdd50ae3682c",
+          "start": 0,
+          "end": 1529
+        },
+        {
+          "chunk_id": "385a545b-0721-5664-9537-ae235f8d3b4a",
+          "doc_id": "b8c56ae7-1167-56c4-be5b-125553c62a9e",
+          "start": 1538,
+          "end": 1668
+        }
+      ],
+      "seconds": 6.948299665993545,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2790,
+          "output_tokens": 35
+        }
+      ]
+    },
+    {
+      "id": "factqa-6e54190a3d60138b",
+      "config": "hybrid",
+      "dataset": "factqa",
+      "status": "ok",
+      "answer": "Ноктюрн",
+      "abstained": false,
+      "queries": [
+        "На каком мире оказался Вулкан после рассеяния примархов?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+        "2f1ca955-b7ed-5195-bdc0-45047a0eaa3d",
+        "74888c0c-8d63-53ff-8826-09f9b5fd739a"
+      ],
+      "cited_ids": [
+        "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+        "2f1ca955-b7ed-5195-bdc0-45047a0eaa3d",
+        "74888c0c-8d63-53ff-8826-09f9b5fd739a"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+          "doc_id": "3264e780-4fe0-5213-b7f6-40febc423c39",
+          "start": 0,
+          "end": 2161
+        },
+        {
+          "chunk_id": "2f1ca955-b7ed-5195-bdc0-45047a0eaa3d",
+          "doc_id": "3264e780-4fe0-5213-b7f6-40febc423c39",
+          "start": 29515,
+          "end": 31140
+        },
+        {
+          "chunk_id": "74888c0c-8d63-53ff-8826-09f9b5fd739a",
+          "doc_id": "3264e780-4fe0-5213-b7f6-40febc423c39",
+          "start": 24846,
+          "end": 26957
+        }
+      ],
+      "seconds": 5.960415457957424,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2492,
+          "output_tokens": 25
+        }
+      ]
+    },
+    {
+      "id": "factqa-cfc54805a908c2a6",
+      "config": "hybrid",
+      "dataset": "factqa",
+      "status": "ok",
+      "answer": "Глубины Асфоделя",
+      "abstained": false,
+      "queries": [
+        "В каких глубинах расположена система Ангел КЗ-8?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "d5022caa-c25e-515c-9a16-c7244a592fac",
+        "37cf3cf2-17ab-5e4f-bd9d-320131fe781e",
+        "718035b9-3373-5df8-ba18-546220858d6c",
+        "0a2f2985-673c-55df-8125-c96bea73a108"
+      ],
+      "cited_ids": [
+        "d5022caa-c25e-515c-9a16-c7244a592fac"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "d5022caa-c25e-515c-9a16-c7244a592fac",
+          "doc_id": "a948a75c-1e75-5984-9fbd-08685c08ab0b",
+          "start": 0,
+          "end": 1382
+        },
+        {
+          "chunk_id": "37cf3cf2-17ab-5e4f-bd9d-320131fe781e",
+          "doc_id": "88740a7c-d161-5c3d-b071-0bd20f6da7d4",
+          "start": 22172,
+          "end": 24191
+        },
+        {
+          "chunk_id": "718035b9-3373-5df8-ba18-546220858d6c",
+          "doc_id": "7317d1e0-9853-506a-811f-8c6f2c5081bc",
+          "start": 26877,
+          "end": 29056
+        },
+        {
+          "chunk_id": "0a2f2985-673c-55df-8125-c96bea73a108",
+          "doc_id": "85f2141b-f838-5fd7-9623-a5eef8cd7938",
+          "start": 0,
+          "end": 289
+        }
+      ],
+      "seconds": 6.308969457983039,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2593,
+          "output_tokens": 25
+        }
+      ]
+    },
+    {
+      "id": "numericqa-2719ee5ad8e1f8e0",
+      "config": "baseline",
+      "dataset": "numericqa",
+      "status": "ok",
+      "answer": "10",
+      "abstained": false,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "numeric_em": 0,
+        "numeric_extraction": 1,
+        "mae": 2.0
+      },
+      "context_spans": [],
+      "seconds": 1.3269939590245485,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 242,
+          "output_tokens": 29
+        }
+      ]
+    },
+    {
+      "id": "numericqa-3a4a0d593832a5d4",
+      "config": "baseline",
+      "dataset": "numericqa",
+      "status": "ok",
+      "answer": "4",
+      "abstained": false,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "numeric_em": 0,
+        "numeric_extraction": 1,
+        "mae": 6.0
+      },
+      "context_spans": [],
+      "seconds": 0.5774225000059232,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 241,
+          "output_tokens": 16
+        }
+      ]
+    },
+    {
+      "id": "numericqa-7cd1f3b13d5d4dd1",
+      "config": "baseline",
+      "dataset": "numericqa",
+      "status": "ok",
+      "answer": "3",
+      "abstained": false,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "numeric_em": 0,
+        "numeric_extraction": 1,
+        "mae": 1.0
+      },
+      "context_spans": [],
+      "seconds": 0.7412464579683729,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 247,
+          "output_tokens": 21
+        }
+      ]
+    },
+    {
+      "id": "numericqa-f1e2a1bb5759f503",
+      "config": "baseline",
+      "dataset": "numericqa",
+      "status": "ok",
+      "answer": "Второй",
+      "abstained": false,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "numeric_em": 0,
+        "numeric_extraction": 0
+      },
+      "context_spans": [],
+      "seconds": 0.5739180409582332,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 234,
+          "output_tokens": 18
+        }
+      ]
+    },
+    {
+      "id": "numericqa-f44f325043b84cbb",
+      "config": "baseline",
+      "dataset": "numericqa",
+      "status": "ok",
+      "answer": "10",
+      "abstained": false,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "numeric_em": 0,
+        "numeric_extraction": 1,
+        "mae": 4.0
+      },
+      "context_spans": [],
+      "seconds": 0.5151156670181081,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 240,
+          "output_tokens": 17
+        }
+      ]
+    },
+    {
+      "id": "numericqa-2719ee5ad8e1f8e0",
+      "config": "hybrid",
+      "dataset": "numericqa",
+      "status": "ok",
+      "answer": "6",
+      "abstained": false,
+      "queries": [
+        "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "c59aa62b-ef5b-5726-9738-143cfd615682",
+        "3cc9f34a-fe31-5b7f-8220-084db774da5c",
+        "d4c86bf2-d0f5-5ca3-a88e-44ef38427a96"
+      ],
+      "cited_ids": [
+        "c59aa62b-ef5b-5726-9738-143cfd615682",
+        "3cc9f34a-fe31-5b7f-8220-084db774da5c",
+        "d4c86bf2-d0f5-5ca3-a88e-44ef38427a96"
+      ],
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.8315546295836225,
+        "chunk_mrr": 0.1,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.17723928678404774,
+        "numeric_em": 0,
+        "numeric_extraction": 1,
+        "mae": 6.0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "c59aa62b-ef5b-5726-9738-143cfd615682",
+          "doc_id": "fa424f67-a607-5347-a04b-baadf3e2fc65",
+          "start": 45893,
+          "end": 47854
+        },
+        {
+          "chunk_id": "3cc9f34a-fe31-5b7f-8220-084db774da5c",
+          "doc_id": "daeeefc0-492b-53fd-9f1f-d3f06d52a9c6",
+          "start": 0,
+          "end": 1861
+        },
+        {
+          "chunk_id": "d4c86bf2-d0f5-5ca3-a88e-44ef38427a96",
+          "doc_id": "7f55978f-7224-5d76-a456-9ab5414c6189",
+          "start": 7958,
+          "end": 10029
+        }
+      ],
+      "seconds": 6.296541541989427,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2532,
+          "output_tokens": 21
+        }
+      ]
+    },
+    {
+      "id": "numericqa-3a4a0d593832a5d4",
+      "config": "hybrid",
+      "dataset": "numericqa",
+      "status": "ok",
+      "answer": "X",
+      "abstained": false,
+      "queries": [
+        "Под каким порядковым номером существовали Железные Руки среди первоначальных легионов?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "4c79bc4a-dcc4-5eb5-a319-697ff0378deb",
+        "d3b2a693-9be0-5cdf-bc01-1b313b25f9c6",
+        "83fcf59b-58e2-5607-916d-1f05c1c4592c"
+      ],
+      "cited_ids": [
+        "4c79bc4a-dcc4-5eb5-a319-697ff0378deb",
+        "d3b2a693-9be0-5cdf-bc01-1b313b25f9c6",
+        "83fcf59b-58e2-5607-916d-1f05c1c4592c"
+      ],
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0,
+        "numeric_em": 1,
+        "numeric_extraction": 1,
+        "mae": 0.0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "4c79bc4a-dcc4-5eb5-a319-697ff0378deb",
+          "doc_id": "19ae54b2-5c75-540b-a5dc-e658d3512e4b",
+          "start": 0,
+          "end": 2057
+        },
+        {
+          "chunk_id": "d3b2a693-9be0-5cdf-bc01-1b313b25f9c6",
+          "doc_id": "19ae54b2-5c75-540b-a5dc-e658d3512e4b",
+          "start": 26287,
+          "end": 28471
+        },
+        {
+          "chunk_id": "83fcf59b-58e2-5607-916d-1f05c1c4592c",
+          "doc_id": "19ae54b2-5c75-540b-a5dc-e658d3512e4b",
+          "start": 44424,
+          "end": 46072
+        }
+      ],
+      "seconds": 5.7232350839767605,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2513,
+          "output_tokens": 21
+        }
+      ]
+    },
+    {
+      "id": "numericqa-7cd1f3b13d5d4dd1",
+      "config": "hybrid",
+      "dataset": "numericqa",
+      "status": "ok",
+      "answer": "2",
+      "abstained": false,
+      "queries": [
+        "Сколько лун Ваала перечислено в статье об истории Кровавых Ангелов как места набора рекрутов?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "fd295aad-4107-53a4-a245-24ae886908df",
+        "a6b311c7-bb51-5e36-b307-dcd8b62c58e0",
+        "e6449e2f-aaee-5b3b-b79b-41796e9d791d"
+      ],
+      "cited_ids": [
+        "fd295aad-4107-53a4-a245-24ae886908df",
+        "a6b311c7-bb51-5e36-b307-dcd8b62c58e0",
+        "e6449e2f-aaee-5b3b-b79b-41796e9d791d"
+      ],
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 0.5,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6309297535714575,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6309297535714575,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6309297535714575,
+        "numeric_em": 1,
+        "numeric_extraction": 1,
+        "mae": 0.0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "fd295aad-4107-53a4-a245-24ae886908df",
+          "doc_id": "8188e0ab-bc63-5a8c-82d5-f5a6e2b47de2",
+          "start": 90761,
+          "end": 92911
+        },
+        {
+          "chunk_id": "a6b311c7-bb51-5e36-b307-dcd8b62c58e0",
+          "doc_id": "8188e0ab-bc63-5a8c-82d5-f5a6e2b47de2",
+          "start": 95975,
+          "end": 97867
+        },
+        {
+          "chunk_id": "e6449e2f-aaee-5b3b-b79b-41796e9d791d",
+          "doc_id": "c36164ee-485d-5a01-ab12-eb26e96155c8",
+          "start": 0,
+          "end": 1844
+        }
+      ],
+      "seconds": 6.570314208976924,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2687,
+          "output_tokens": 36
+        }
+      ]
+    },
+    {
+      "id": "numericqa-f1e2a1bb5759f503",
+      "config": "hybrid",
+      "dataset": "numericqa",
+      "status": "ok",
+      "answer": "12-й Чёрный крестовый поход Абаддона Разорителя",
+      "abstained": false,
+      "queries": [
+        "Какой по счёту крестовый поход также называют Готической войной?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "057a30a3-9843-52bd-b54a-40909e7ce6e7",
+        "f1efd2e6-43b7-584d-9552-736de12abac8",
+        "2f4c83ad-6381-57ae-8bee-dca7252a58ea",
+        "be416cb9-64c6-510f-ad59-94da13f8298f"
+      ],
+      "cited_ids": [
+        "057a30a3-9843-52bd-b54a-40909e7ce6e7",
+        "f1efd2e6-43b7-584d-9552-736de12abac8",
+        "2f4c83ad-6381-57ae-8bee-dca7252a58ea",
+        "be416cb9-64c6-510f-ad59-94da13f8298f"
+      ],
+      "metrics": {
+        "doc_mrr": 0.2,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@3": 0.0,
+        "doc_precision@3": 0.0,
+        "doc_ndcg@3": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.38685280723454163,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.38685280723454163,
+        "chunk_mrr": 0.1,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.2890648263178879,
+        "numeric_em": 1,
+        "numeric_extraction": 1,
+        "mae": 0.0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "057a30a3-9843-52bd-b54a-40909e7ce6e7",
+          "doc_id": "59d93f28-8a97-55cf-9565-551be65403ca",
+          "start": 11507,
+          "end": 13248
+        },
+        {
+          "chunk_id": "f1efd2e6-43b7-584d-9552-736de12abac8",
+          "doc_id": "b24421c9-b925-5903-815e-4e38bc1ddfc2",
+          "start": 0,
+          "end": 1566
+        },
+        {
+          "chunk_id": "2f4c83ad-6381-57ae-8bee-dca7252a58ea",
+          "doc_id": "59d93f28-8a97-55cf-9565-551be65403ca",
+          "start": 6400,
+          "end": 8076
+        },
+        {
+          "chunk_id": "be416cb9-64c6-510f-ad59-94da13f8298f",
+          "doc_id": "4947ac9c-471e-5924-b6da-b1a5f7e255b8",
+          "start": 5100,
+          "end": 5925
+        }
+      ],
+      "seconds": 6.891646499978378,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2570,
+          "output_tokens": 42
+        }
+      ]
+    },
+    {
+      "id": "numericqa-f44f325043b84cbb",
+      "config": "hybrid",
+      "dataset": "numericqa",
+      "status": "ok",
+      "answer": "VI",
+      "abstained": false,
+      "queries": [
+        "Каков номер Космических Волков среди первоначальных легионов космодесанта?"
+      ],
+      "diagnostics": {},
+      "context_ids": [
+        "6b6c704c-d5ba-5565-8823-0d15d5ae3377",
+        "93b797c2-52b7-5e8c-b2f7-60ed0b52cfba",
+        "320017a8-be64-5114-97c0-b3095ae3e942"
+      ],
+      "cited_ids": [
+        "6b6c704c-d5ba-5565-8823-0d15d5ae3377",
+        "93b797c2-52b7-5e8c-b2f7-60ed0b52cfba",
+        "320017a8-be64-5114-97c0-b3095ae3e942"
+      ],
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0,
+        "numeric_em": 1,
+        "numeric_extraction": 1,
+        "mae": 0.0
+      },
+      "context_spans": [
+        {
+          "chunk_id": "6b6c704c-d5ba-5565-8823-0d15d5ae3377",
+          "doc_id": "05f4d29a-2a4f-58f6-955e-a04d90345fad",
+          "start": 0,
+          "end": 1779
+        },
+        {
+          "chunk_id": "93b797c2-52b7-5e8c-b2f7-60ed0b52cfba",
+          "doc_id": "20d11c03-bb36-5c82-91d3-190b7dbeb5d0",
+          "start": 0,
+          "end": 2111
+        },
+        {
+          "chunk_id": "320017a8-be64-5114-97c0-b3095ae3e942",
+          "doc_id": "1cfa11ef-b337-5089-972f-4813707d3ff4",
+          "start": 0,
+          "end": 1989
+        }
+      ],
+      "seconds": 6.694405083952006,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2612,
+          "output_tokens": 36
+        }
+      ]
+    }
+  ]
+}

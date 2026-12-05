@@ -157,3 +157,38 @@ def test_saved_frida_ranks_and_metrics_use_frozen_hybrid_dev_pools():
                     scores = retrieval_metrics(ids, question[f"gold_{level}_ids"], ks=(1, 3, 5))
                     assert all(row["metrics"][f"{level}_{k}"] == v for k, v in scores.items())
             assert group["summary"] == {k: mean(r["metrics"][k] for r in group["rows"]) for k in group["summary"]}
+
+
+def test_new_dev_runs_have_matched_inputs_and_isolated_evidence():
+    from warhammer.core import file_hash, fingerprint, read_jsonl
+
+    benchmark = ROOT / "benchmarks"
+    cross = benchmark / "dev-cross-article/dev.jsonl"
+    units = benchmark / "dev-numeric-units.jsonl"
+    by_id = {e["id"]: e for e in read_jsonl(cross)}
+    cases = [
+        ("dev-fact-numeric-full", {kind: (benchmark / "reviewed-v2" / kind / "dev.jsonl",
+                                          ["baseline", "hybrid"]) for kind in ("factqa", "numericqa")}),
+        ("dev-cross-article-pilot", {"multihopqa": (cross, ["single-article", "hybrid", "hops1", "hops2",
+                                                             "hops3", "hops3-small"])}),
+        ("dev-evidence-controls", {"numericqa": (units, ["hybrid"]),
+                                   "multihopqa": (cross, ["gold-first", "gold-second", "gold-pair"])})
+    ]
+    for name, files in cases:
+        run = json.loads((ROOT / "results" / f"{name}.json").read_text())
+        manifest = run["manifest"]
+        assert run["run_id"] == fingerprint(manifest)
+        assert manifest["dev_file_sha256"] == {k: file_hash(path) for k, (path, _) in files.items()}
+        expected = {(config, e["id"]) for path, configs in files.values() for e in read_jsonl(path)
+                    for config in configs if e["split"] == "dev"}
+        assert len(expected) == run["expected"] == len(run["rows"])
+        assert {(r["config"], r["id"]) for r in run["rows"]} == expected
+        for row in run["rows"]:
+            if row["status"] != "ok":
+                continue
+            if row["config"] == "single-article":
+                assert len({s["doc_id"] for s in row["context_spans"]}) == 1
+            if row["config"].startswith("gold-"):
+                gold = [e["chunk_id"] for e in by_id[row["id"]]["evidence"]]
+                allowed = {"gold-first": gold[:1], "gold-second": gold[1:], "gold-pair": gold}
+                assert row["context_ids"] == allowed[row["config"]]
