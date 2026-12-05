@@ -1,0 +1,25 @@
+{
+  "dataset_version": "65ea592b06e4a1388a7a90b61adf82f44213a1e52ab45a559219410f879935d4",
+  "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "model": "Xenova/multilingual-e5-small",
+  "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "precision": "int8",
+  "prefix": "query",
+  "cosine_threshold": 0.9,
+  "historical_unique_questions": 32,
+  "new_test_questions": 50,
+  "history_pairs_checked": 1600,
+  "max_cosine_to_history": 0.8444077968597412,
+  "nearest_historical_pair": {
+    "question_id": "numericqa-4c44f7075631df6a",
+    "prior_question": "На сколько порядковых номеров отличаются легионы Тёмных Ангелов и Ультрамаринов?"
+  },
+  "history_review_pairs": [],
+  "within_test_pairs_checked": 1225,
+  "max_cosine_within_test": 0.8994566202163696,
+  "nearest_within_test_pair": [
+    "retrievalqa-2f88d7669bcc0d55",
+    "retrievalqa-7700dc10c133ade0"
+  ],
+  "within_test_review_pairs": []
+}

@@ -61,6 +61,7 @@ class Model:
     key_env: str | None
     free_env: str | None
     json_mode: bool
+    json_schema: bool = False
 
     def credentials(self):
         if self.free_env and os.getenv(self.free_env, "").lower() != "true":
@@ -71,7 +72,10 @@ class Model:
         return key
 
     def identity(self):
-        return {"endpoint": self.endpoint, "model": self.model, "json_mode": self.json_mode}
+        info = {"endpoint": self.endpoint, "model": self.model, "json_mode": self.json_mode}
+        if self.json_schema:
+            info["json_schema"] = True
+        return info
 
 
 def models():
@@ -206,6 +210,17 @@ class LLM:
             request["response_format"] = {
                 "type": "json_schema",
                 "json_schema": {"name": "Answer", "strict": True, "schema": definition},
+            }
+        elif schema and spec.json_schema:
+            definition = schema.model_json_schema()
+            definition["required"] = list(definition["properties"])
+            if schema is Answer and citation_count is not None:
+                citations = definition["properties"]["citations"]
+                citations["maxItems"] = citation_count
+                if allowed_ids:
+                    citations["items"]["enum"] = allowed_ids
+            request["response_format"] = {
+                "type": "json_schema", "json_schema": {"name": schema.__name__, "schema": definition},
             }
         elif schema and spec.json_mode:
             request["response_format"] = {"type": "json_object"}

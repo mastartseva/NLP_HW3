@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "factqa": {
+      "dev": 5,
+      "test": 10
+    },
+    "retrievalqa": {
+      "dev": 5,
+      "test": 10
+    },
+    "hallucinationqa": {
+      "dev": 5,
+      "test": 10
+    },
+    "multihopqa": {
+      "dev": 5,
+      "test": 10
+    },
+    "numericqa": {
+      "dev": 5,
+      "test": 10
+    }
+  },
+  "version": "65ea592b06e4a1388a7a90b61adf82f44213a1e52ab45a559219410f879935d4",
+  "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "status": "candidate",
+  "provenance": "Corpus and editorial review of all 50 held-out questions. Independent human review pending.",
+  "parent_version": "141da43dbade149a934ab175dee5bf98a277ecdaf947ccd8459c0f5850de8b95"
+}

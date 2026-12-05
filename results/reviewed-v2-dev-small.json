@@ -1,0 +1,299 @@
+{
+  "run_id": "c1bd363687d72936264bd4a14130a65119dcd492f982ac24df5694fdbcb98453",
+  "manifest": {
+    "dataset_version": "65ea592b06e4a1388a7a90b61adf82f44213a1e52ab45a559219410f879935d4",
+    "split": "dev",
+    "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+    "model": {
+      "endpoint": "http://127.0.0.1:18083/v1",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "json_mode": true,
+      "json_schema": true
+    },
+    "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "server_build": "b13007-8f50b1db9",
+    "context_tokens": 8192,
+    "slots": 1,
+    "seed": 42,
+    "temperature": 0,
+    "judge": null,
+    "index": null,
+    "embedding": null,
+    "baseline_only": true,
+    "retrieval_defaults": {
+      "top_k": 5,
+      "rank_depth": 30,
+      "rrf_c": 60,
+      "rerank_candidates": 15,
+      "rerank_excerpt_chars": 520,
+      "context_chars": 6000,
+      "corrective_retry": true,
+      "max_hops": 3
+    },
+    "overrides": {
+      "baseline": [
+        "baseline-ollama",
+        {}
+      ],
+      "naive": [
+        "naive",
+        {}
+      ],
+      "hybrid": [
+        "hybrid",
+        {}
+      ],
+      "rerank15": [
+        "reranking",
+        {}
+      ],
+      "hops3": [
+        "multihop",
+        {}
+      ],
+      "corrective": [
+        "corrective",
+        {}
+      ],
+      "rerank5": [
+        "reranking",
+        {
+          "rerank_candidates": 5
+        }
+      ],
+      "rerank10": [
+        "reranking",
+        {
+          "rerank_candidates": 10
+        }
+      ],
+      "hops1": [
+        "multihop",
+        {
+          "max_hops": 1
+        }
+      ],
+      "hops2": [
+        "multihop",
+        {
+          "max_hops": 2
+        }
+      ],
+      "hops3-small": [
+        "multihop",
+        {
+          "context_chars": 3000
+        }
+      ],
+      "corrective-no-retry": [
+        "corrective",
+        {
+          "corrective_retry": false
+        }
+      ]
+    },
+    "prompt_response_cache": false,
+    "assets": {
+      "benchmarks/local_dev_pilot.py": "3416c6a708a2a107aaf70b51089595b915b6c076502e5cb14a19a268eab46c71",
+      "prompts/baseline.txt": "083c4bef252a8e97c0809ae7a5b54852c7ee3e800d5b0ccb93cbf1b942fcd816",
+      "prompts/bridge.txt": "9a52a5d21445f404cbb0b2fe0cf25d6017a5e8acb60d9604aa55e8884288e8e4",
+      "prompts/context_check.txt": "be0c346599e4ed11d04830769ae7948236ac1c3e01d15170042de118356ebca5",
+      "prompts/generate_factqa.txt": "cb9b6d2899692f0f31b45c60c0e5786bb7c435a0624f739ffde6efec3fcbecd3",
+      "prompts/generate_hallucinationqa.txt": "d024fec0509867cc3f1cdbb4cbea71bc0c6a6f206c20a1e53b759f8767ae0564",
+      "prompts/generate_multihopqa.txt": "231628f910ce5e555b4b0aefae75491aee6d4e9b3332a2f5d568afe1abf3b2ac",
+      "prompts/generate_numericqa.txt": "b362fce14e98c67ff7b2a3bffed8778df0ab9e23f001dfa6c18891b442e72572",
+      "prompts/generate_retrievalqa.txt": "e1fa20a1068a7a48d90fc343877af990daf03824a93a6f7ad466dc548dd12e31",
+      "prompts/grounded.txt": "e6914302ab1cf0938a27f57f36cfe828f0ddae63cfd0d07615cb9794b1afbfd5",
+      "prompts/hop.txt": "fdba5803bfee894123dc512753de9e3a25e4c8a18ba71093c1994f5d549aa229",
+      "prompts/judge_common.txt": "4e99542edda43a6cc96d6017431277571d87e58d42952a05c9479ae010c817bc",
+      "prompts/judge_factqa.txt": "a7ceac136a354e43841d3190c31db3545811131d08aa93c5967aed09511142b1",
+      "prompts/judge_hallucinationqa.txt": "8c8c544fd1a9d6361f27cdcb6d4d6d872fd2e4dc9f13faf28a216e350743f2d8",
+      "prompts/judge_multihopqa.txt": "4e40fd6e74f0d923149ac1039b9dd43d8832ccb54069734aed30f15b37004808",
+      "prompts/judge_numericqa.txt": "37d612696a50697b63519255e680c5bf2b5f1e46626b76c52f6590165c35a11a",
+      "prompts/judge_retrievalqa.txt": "d7517e780dfd837c9a39e0c2933a75e142b0b70e2c3858edf3552611bcceaaa0",
+      "prompts/rerank.txt": "6e845cfca86a99803955d52ba872bad0960fb36740ca513c35284e5518a7f722",
+      "prompts/smoke.txt": "27a0ab38a989b3d895f780b58073df2954893106f98bf487cb40ef561111a296",
+      "prompts/validate.txt": "f0c92c167b6b281c8f9c86604c412b0287f17765943230540aa316d44917f784",
+      "prompts/verify.txt": "cba4ccd84b398512a99122bb809e7fb6625de3975da5642e623cd4ed23d016a4",
+      "prompts/world_bridge.txt": "588349cf60bb24aef4ee797d28555edf4e9582bab63d7ea2cfed9be8f779e751",
+      "prompts/world_link.txt": "7da3fcfa7f92db5d9f0ca66f4a73477220aee13181721f8891adeafe2fd1f1e3",
+      "warhammer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warhammer/__main__.py": "a9540cbbc7ad446947c259b2f95e96852bd2953400400b3716025791e5ea307a",
+      "warhammer/assistants.py": "ba613b1efe62b303fc6375d31f4d309a797a746a980be1ee0d23ccc330b673e1",
+      "warhammer/core.py": "3634d591375459447afa0ef15c3d7f4ecb2ed946f73a8c677ee38e70ecccd49f",
+      "warhammer/corpus.py": "61fc42d226c9247dff53dc1b55aa9dd78c1f7d1dfd331c41cfa24a389f36b216",
+      "warhammer/datasets.py": "d2ac298732c748b25076a62c5a66a601b70cf91a8536f42f7a9e992044fb1ecb",
+      "warhammer/e5.py": "dbbf1609b01bfa30cc9ff469f725d7a0fbc8b9e4d5844ebded435ffc58763d07",
+      "warhammer/experiment.py": "c450af7eaa43ede3e1835c1f8d1ed989ef0f83d8b75a3ac5a803b1b9a488a104",
+      "warhammer/index_check.py": "f7531fa12206336e0324b053e416b4fba1eaf04a5b025e6e12274a9d8cf64971",
+      "warhammer/llm.py": "094463a6d8dcf1a51a92e588f387599d7ab8c5215abac0654ab5d8f2e358e5b2",
+      "warhammer/metrics.py": "7474c3da98ea9d2deee3ab6968a75934b3d98ab5b1d0384e95771582cbfee0a1",
+      "warhammer/protocol.py": "6c892d447b6e42430a1c2cd61c8dea6d389567ed87dc3b282eb59fbed795470f",
+      "warhammer/retrieval.py": "a8f3783bef02bc67bc94b1f3a2cc422aa0c4f2c33580cd110423353eb150b2a1",
+      "warhammer/search_eval.py": "84148f65f26c561cb8b63888a88abb79299b2f0f507a50fb3bf1e3e1caebee78"
+    },
+    "design": {
+      "factqa": [
+        "factqa-0a044be5b9f84995",
+        "factqa-10f30469af151c9c",
+        "factqa-6d68f18efc47f215",
+        "factqa-6e54190a3d60138b",
+        "factqa-cfc54805a908c2a6"
+      ],
+      "retrievalqa": [
+        "retrievalqa-00d9555086b99ddf",
+        "retrievalqa-0903d55f1a14c337",
+        "retrievalqa-3c9d25421f89a483",
+        "retrievalqa-9e7e89a18e372344",
+        "retrievalqa-dd591b8645a85854"
+      ],
+      "hallucinationqa": [
+        "hallucinationqa-43fe47e83b084bf3",
+        "hallucinationqa-995e4b3bbdf25f20",
+        "hallucinationqa-9e7d1380f3342dc4",
+        "hallucinationqa-a7ea1335fb5498be",
+        "hallucinationqa-d07272fa6402d553"
+      ],
+      "multihopqa": [
+        "multihopqa-124d3ed5d41b470c",
+        "multihopqa-186edbf155ea6cc1",
+        "multihopqa-25d67eb7a2ffe09f",
+        "multihopqa-301768c2fc47391a",
+        "multihopqa-83a5a0604193008e"
+      ],
+      "numericqa": [
+        "numericqa-2719ee5ad8e1f8e0",
+        "numericqa-3a4a0d593832a5d4",
+        "numericqa-7cd1f3b13d5d4dd1",
+        "numericqa-f1e2a1bb5759f503",
+        "numericqa-f44f325043b84cbb"
+      ]
+    }
+  },
+  "expected": 5,
+  "rows": [
+    {
+      "id": "factqa-0a044be5b9f84995",
+      "config": "baseline",
+      "dataset": "factqa",
+      "status": "ok",
+      "answer": "Адепта Сороритас входят в состав организации Адепта Сороритас.",
+      "abstained": true,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0
+      },
+      "seconds": 1.0079072080552578,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 229,
+          "output_tokens": 39
+        }
+      ]
+    },
+    {
+      "id": "retrievalqa-00d9555086b99ddf",
+      "config": "baseline",
+      "dataset": "retrievalqa",
+      "status": "invalid_output",
+      "message": "local: пустой или незавершённый ответ (length)",
+      "seconds": 29.205122957995627,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 2,
+          "cache_hits": 0,
+          "input_tokens": 482,
+          "output_tokens": 2048
+        }
+      ]
+    },
+    {
+      "id": "hallucinationqa-43fe47e83b084bf3",
+      "config": "baseline",
+      "dataset": "hallucinationqa",
+      "status": "ok",
+      "answer": "Т'ау, Т'ау, Т'ау.",
+      "abstained": true,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "abstention_tp": 1,
+        "abstention_fp": 0,
+        "abstention_fn": 0
+      },
+      "seconds": 0.4672055839910172,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 235,
+          "output_tokens": 30
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-124d3ed5d41b470c",
+      "config": "baseline",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Астрономикон",
+      "abstained": false,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0
+      },
+      "seconds": 0.3818318329867907,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 237,
+          "output_tokens": 24
+        }
+      ]
+    },
+    {
+      "id": "numericqa-2719ee5ad8e1f8e0",
+      "config": "baseline",
+      "dataset": "numericqa",
+      "status": "ok",
+      "answer": "1",
+      "abstained": false,
+      "queries": [],
+      "diagnostics": {},
+      "context_ids": [],
+      "cited_ids": [],
+      "metrics": {
+        "numeric_em": 0,
+        "numeric_extraction": 1,
+        "mae": 11.0
+      },
+      "seconds": 0.29668579204007983,
+      "calls": [
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 242,
+          "output_tokens": 19
+        }
+      ]
+    }
+  ]
+}
