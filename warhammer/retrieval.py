@@ -224,6 +224,8 @@ class Retrieval:
             import itertools
             chunks = list(itertools.islice(read_jsonl(chunks_file, Chunk), state["processed"]))
             self.bm25 = BM25(chunks)
+            from .evidence import ArticleEvidence
+            self.evidence = ArticleEvidence(chunks)
         except BaseException:
             self.client.close()
             raise

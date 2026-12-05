@@ -191,6 +191,18 @@ def render_results():
                        "Правильность проверена по тексту ответа и эталону.")
             st.download_button("Скачать все сравнения в CSV", pilot_path.read_bytes(),
                                file_name=pilot_path.name, mime="text/csv")
+    agentic_path = ROOT / "results/reviewed-v2-agentic-comparison.json"
+    if agentic_path.is_file():
+        with st.expander("MultiHop и Corrective · до и после"):
+            groups = json.loads(agentic_path.read_text())["groups"]
+            config = st.selectbox("Конфигурация dev-прогона", list(groups))
+            pairs = groups[config]["pairs"]
+            st.dataframe([{"Вопрос": pair["after"]["queries"][0] if pair["after"].get("queries") else pair["id"],
+                           "До": pair["before"]["answer"] or pair["before"]["status"],
+                           "После": pair["after"]["answer"] or pair["after"]["status"]} for pair in pairs],
+                         width="stretch", hide_index=True)
+            st.download_button("Скачать пары ответов и поисковые запросы", agentic_path.read_bytes(),
+                               file_name=agentic_path.name, mime="application/json")
     if not paths:
         st.info("В локальном каталоге пока нет отчётов команды benchmark.")
     else:

@@ -152,7 +152,8 @@ class MockLLM:
                 "Bridge": {"source_id": 1, "anchor": "Фенрис", "next_query": "Фенрис Леман Русс"},
                 "Hop": {"done": len(payload.get("queries", [])) > 1, "next_query": "Фенрис Леман Русс", "bridge": "Фенрис"},
                 "WorldLink": {"supported": False, "mention": "", "quote": ""},
-                "ContextCheck": {"sufficient": False, "next_query": "Фенрис Волки", "reason": "не хватает факта"},
+                "ContextCheck": {"sufficient": self.schemas.count("ContextCheck") > 1, "evidence_id": 1,
+                                 "next_query": "Фенрис Волки", "reason": "проверка фрагмента"},
                 "Verification": {"supported": False, "revised": {"answer": "Фенрис", "abstained": False, "citations": [1]}},
                 "Judgment": {"correctness": 1, "completeness": 1., "answer_relevance": 1.,
                              "supported_claims": 1, "unsupported_claims": 0, "contradicted_claims": 0,
@@ -167,7 +168,7 @@ class MockLLM:
 
 @pytest.mark.parametrize("name, calls, searches", [
     ("baseline-groq", 1, 0), ("baseline-cloudru", 1, 0), ("naive", 1, 1), ("hybrid", 1, 1),
-    ("reranking", 2, 1), ("multihop", 3, 2), ("corrective", 3, 2),
+    ("reranking", 2, 1), ("multihop", 3, 2), ("corrective", 4, 2),
 ])
 def test_registry_end_to_end_with_mock_llm(name, calls, searches):
     assert len(REGISTRY) == 7
@@ -478,7 +479,8 @@ def test_controlled_retrieval_ablations():
     assert len(one.queries) == 1
     without_retry = asyncio.run(Assistant("corrective", llm, MockRetrieval(), cfg.model_copy(
         update={"corrective_retry": False})).answer(FACT.question))
-    assert len(without_retry.queries) == 1 and "Verification" in llm.schemas
+    assert len(without_retry.queries) == 1 and without_retry.abstained
+    assert "Verification" not in llm.schemas
 
 
 def test_correction_is_distinct_from_abstention():

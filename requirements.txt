@@ -12,6 +12,7 @@ python-dotenv==1.2.2
 PyYAML==6.0.2
 qdrant-client==1.15.1
 reportlab==4.4.3
+snowballstemmer==3.0.1
 streamlit==1.67.0
 torch==2.13.0
 transformers==5.24.1

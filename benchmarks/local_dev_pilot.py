@@ -11,8 +11,8 @@ from filelock import FileLock
 
 from warhammer.__main__ import CHUNKS, setup_retrieval
 from warhammer.assistants import Assistant
-from warhammer.core import ROOT, file_hash, fingerprint, settings, write_json
-from warhammer.datasets import KINDS
+from warhammer.core import ROOT, file_hash, fingerprint, read_jsonl, settings, write_json
+from warhammer.datasets import Example, KINDS
 from warhammer.e5 import retrieval_settings
 from warhammer.experiment import load_dataset_snapshot, select_examples
 from warhammer.llm import Cache, LLM, LLMError, Model
@@ -64,8 +64,24 @@ class MeasuredLLM(LLM):
 
 async def pilot(args):
     cfg = retrieval_settings(settings())
-    metadata, examples = load_dataset_snapshot(args.dataset, file_hash(CHUNKS))
-    jobs = design(examples, baseline_only=args.baseline_only)
+    if args.agentic_dev:
+        metadata = json.loads((args.dataset / "manifest.json").read_text())
+        if metadata["corpus_sha256"] != file_hash(CHUNKS):
+            raise ValueError("Dataset and local corpus differ")
+        examples = []
+        files = {}
+        for kind in ("multihopqa", "hallucinationqa"):
+            path = args.dataset / kind / "dev.jsonl"
+            partition = list(read_jsonl(path, Example))
+            if len(partition) != 5 or any(e.dataset != kind or e.split != "dev" for e in partition):
+                raise ValueError(f"Expected five dev questions in {path}")
+            examples.extend(partition)
+            files[kind] = file_hash(path)
+        configs = ("hops3", "corrective", "corrective-no-retry", "hops1", "hops2", "hops3-small")
+        jobs = {(name, e.id): e for name in configs for e in examples if name in COMPARISONS[e.dataset]}
+    else:
+        metadata, examples = load_dataset_snapshot(args.dataset, file_hash(CHUNKS))
+        jobs = design(examples, baseline_only=args.baseline_only)
     endpoint = f"http://127.0.0.1:{args.port}/v1"
     with urlopen(f"http://127.0.0.1:{args.port}/props", timeout=10) as reply:
         server = json.load(reply)
@@ -85,8 +101,10 @@ async def pilot(args):
         "baseline_only": args.baseline_only,
         "retrieval_defaults": cfg.retrieval.model_dump(), "overrides": CONFIGS, "prompt_response_cache": False,
         "assets": {str(path.relative_to(ROOT)): file_hash(path) for path in inputs},
-        "design": {kind: [e.id for e in select_examples(examples, "dev", None, (kind,))] for kind in KINDS},
+        "design": {kind: [e.id for e in select_examples(examples, "dev", None, (kind,))] for kind in KINDS if any(e.dataset == kind for e in examples)},
     }
+    if args.agentic_dev:
+        manifest.update(dev_file_sha256=files, comparisons="agentic-dev")
     if manifest["weights_sha256"] != MODELS[args.model]:
         raise ValueError("Unexpected local model checksum")
     run_id = fingerprint(manifest)
@@ -134,7 +152,9 @@ if __name__ == "__main__":
     parser.add_argument("--index", type=Path, default=ROOT / "data/index-e5")
     parser.add_argument("--weights", required=True, type=Path)
     parser.add_argument("--model", choices=list(MODELS), default="qwen2.5-1.5b-instruct-q4_k_m")
-    parser.add_argument("--baseline-only", action="store_true", help="Run one question of each dev kind without retrieval")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--agentic-dev", action="store_true", help="Repeat the multi-hop and corrective ablations on dev only")
+    scope.add_argument("--baseline-only", action="store_true", help="Run one question of each dev kind without retrieval")
     parser.add_argument("--server-build", required=True)
     parser.add_argument("--out", required=True, type=Path)
     asyncio.run(pilot(parser.parse_args()))

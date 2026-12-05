@@ -1,0 +1,2784 @@
+{
+  "run_id": "6e9f516e6e0431a8c63781caa976d7c6d16f4973ab68f5d13bdf3f8a56b2b74d",
+  "manifest": {
+    "dataset_version": "65ea592b06e4a1388a7a90b61adf82f44213a1e52ab45a559219410f879935d4",
+    "split": "dev",
+    "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+    "model": {
+      "endpoint": "http://127.0.0.1:18083/v1",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "json_mode": true,
+      "json_schema": true
+    },
+    "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "server_build": "b13007-8f50b1db9",
+    "context_tokens": 8192,
+    "slots": 1,
+    "seed": 42,
+    "temperature": 0,
+    "judge": null,
+    "index": {
+      "identity": "b6d8e750890b2de806a43a715580e5c11c2f4a2d3ccffff0e8796403d11bb32d",
+      "processed": 16559,
+      "complete": true
+    },
+    "embedding": {
+      "model": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "max_tokens": 512,
+      "overlap": 64,
+      "dimension": 384,
+      "batch_size": 4,
+      "device": "cpu"
+    },
+    "baseline_only": false,
+    "retrieval_defaults": {
+      "top_k": 5,
+      "rank_depth": 30,
+      "rrf_c": 60,
+      "rerank_candidates": 15,
+      "rerank_excerpt_chars": 520,
+      "context_chars": 6000,
+      "corrective_retry": true,
+      "max_hops": 3
+    },
+    "overrides": {
+      "baseline": [
+        "baseline-ollama",
+        {}
+      ],
+      "naive": [
+        "naive",
+        {}
+      ],
+      "hybrid": [
+        "hybrid",
+        {}
+      ],
+      "rerank15": [
+        "reranking",
+        {}
+      ],
+      "hops3": [
+        "multihop",
+        {}
+      ],
+      "corrective": [
+        "corrective",
+        {}
+      ],
+      "rerank5": [
+        "reranking",
+        {
+          "rerank_candidates": 5
+        }
+      ],
+      "rerank10": [
+        "reranking",
+        {
+          "rerank_candidates": 10
+        }
+      ],
+      "hops1": [
+        "multihop",
+        {
+          "max_hops": 1
+        }
+      ],
+      "hops2": [
+        "multihop",
+        {
+          "max_hops": 2
+        }
+      ],
+      "hops3-small": [
+        "multihop",
+        {
+          "context_chars": 3000
+        }
+      ],
+      "corrective-no-retry": [
+        "corrective",
+        {
+          "corrective_retry": false
+        }
+      ]
+    },
+    "prompt_response_cache": false,
+    "assets": {
+      "benchmarks/local_dev_pilot.py": "afd66c88f3aa393fd0611cd88c27d1ad515ae2978784dd9ed1d45d712cc325a0",
+      "prompts/baseline.txt": "083c4bef252a8e97c0809ae7a5b54852c7ee3e800d5b0ccb93cbf1b942fcd816",
+      "prompts/bridge.txt": "9a52a5d21445f404cbb0b2fe0cf25d6017a5e8acb60d9604aa55e8884288e8e4",
+      "prompts/context_check.txt": "f40420143bee66e7966236c9eb4a39f4474d686b5ea9fc4e14d0de0c79121fe3",
+      "prompts/generate_factqa.txt": "cb9b6d2899692f0f31b45c60c0e5786bb7c435a0624f739ffde6efec3fcbecd3",
+      "prompts/generate_hallucinationqa.txt": "d024fec0509867cc3f1cdbb4cbea71bc0c6a6f206c20a1e53b759f8767ae0564",
+      "prompts/generate_multihopqa.txt": "231628f910ce5e555b4b0aefae75491aee6d4e9b3332a2f5d568afe1abf3b2ac",
+      "prompts/generate_numericqa.txt": "b362fce14e98c67ff7b2a3bffed8778df0ab9e23f001dfa6c18891b442e72572",
+      "prompts/generate_retrievalqa.txt": "e1fa20a1068a7a48d90fc343877af990daf03824a93a6f7ad466dc548dd12e31",
+      "prompts/grounded.txt": "e6914302ab1cf0938a27f57f36cfe828f0ddae63cfd0d07615cb9794b1afbfd5",
+      "prompts/hop.txt": "fdba5803bfee894123dc512753de9e3a25e4c8a18ba71093c1994f5d549aa229",
+      "prompts/judge_common.txt": "4e99542edda43a6cc96d6017431277571d87e58d42952a05c9479ae010c817bc",
+      "prompts/judge_factqa.txt": "a7ceac136a354e43841d3190c31db3545811131d08aa93c5967aed09511142b1",
+      "prompts/judge_hallucinationqa.txt": "8c8c544fd1a9d6361f27cdcb6d4d6d872fd2e4dc9f13faf28a216e350743f2d8",
+      "prompts/judge_multihopqa.txt": "4e40fd6e74f0d923149ac1039b9dd43d8832ccb54069734aed30f15b37004808",
+      "prompts/judge_numericqa.txt": "37d612696a50697b63519255e680c5bf2b5f1e46626b76c52f6590165c35a11a",
+      "prompts/judge_retrievalqa.txt": "d7517e780dfd837c9a39e0c2933a75e142b0b70e2c3858edf3552611bcceaaa0",
+      "prompts/rerank.txt": "6e845cfca86a99803955d52ba872bad0960fb36740ca513c35284e5518a7f722",
+      "prompts/smoke.txt": "27a0ab38a989b3d895f780b58073df2954893106f98bf487cb40ef561111a296",
+      "prompts/validate.txt": "f0c92c167b6b281c8f9c86604c412b0287f17765943230540aa316d44917f784",
+      "prompts/verify.txt": "cba4ccd84b398512a99122bb809e7fb6625de3975da5642e623cd4ed23d016a4",
+      "prompts/world_bridge.txt": "588349cf60bb24aef4ee797d28555edf4e9582bab63d7ea2cfed9be8f779e751",
+      "prompts/world_link.txt": "7da3fcfa7f92db5d9f0ca66f4a73477220aee13181721f8891adeafe2fd1f1e3",
+      "warhammer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warhammer/__main__.py": "a9540cbbc7ad446947c259b2f95e96852bd2953400400b3716025791e5ea307a",
+      "warhammer/assistants.py": "8aa523e2b5180295ce4ecfe9cfc43f5a2c35ac59120c911c38940c9251e2eab4",
+      "warhammer/core.py": "3634d591375459447afa0ef15c3d7f4ecb2ed946f73a8c677ee38e70ecccd49f",
+      "warhammer/corpus.py": "61fc42d226c9247dff53dc1b55aa9dd78c1f7d1dfd331c41cfa24a389f36b216",
+      "warhammer/datasets.py": "d2ac298732c748b25076a62c5a66a601b70cf91a8536f42f7a9e992044fb1ecb",
+      "warhammer/e5.py": "dbbf1609b01bfa30cc9ff469f725d7a0fbc8b9e4d5844ebded435ffc58763d07",
+      "warhammer/evidence.py": "4194896a17a49cd44744ff5449feda8ab1ae23a9582a78c1a5c692899e6ded84",
+      "warhammer/experiment.py": "c450af7eaa43ede3e1835c1f8d1ed989ef0f83d8b75a3ac5a803b1b9a488a104",
+      "warhammer/index_check.py": "f7531fa12206336e0324b053e416b4fba1eaf04a5b025e6e12274a9d8cf64971",
+      "warhammer/llm.py": "094463a6d8dcf1a51a92e588f387599d7ab8c5215abac0654ab5d8f2e358e5b2",
+      "warhammer/metrics.py": "7474c3da98ea9d2deee3ab6968a75934b3d98ab5b1d0384e95771582cbfee0a1",
+      "warhammer/protocol.py": "6c892d447b6e42430a1c2cd61c8dea6d389567ed87dc3b282eb59fbed795470f",
+      "warhammer/retrieval.py": "936ad44ea8e9b2ae1fb915be0078256d741fda51d68de911acd7f61673b1c572",
+      "warhammer/search_eval.py": "84148f65f26c561cb8b63888a88abb79299b2f0f507a50fb3bf1e3e1caebee78"
+    },
+    "design": {
+      "hallucinationqa": [
+        "hallucinationqa-43fe47e83b084bf3",
+        "hallucinationqa-995e4b3bbdf25f20",
+        "hallucinationqa-9e7d1380f3342dc4",
+        "hallucinationqa-a7ea1335fb5498be",
+        "hallucinationqa-d07272fa6402d553"
+      ],
+      "multihopqa": [
+        "multihopqa-124d3ed5d41b470c",
+        "multihopqa-186edbf155ea6cc1",
+        "multihopqa-25d67eb7a2ffe09f",
+        "multihopqa-301768c2fc47391a",
+        "multihopqa-83a5a0604193008e"
+      ]
+    },
+    "dev_file_sha256": {
+      "multihopqa": "f33e2bcc390e2885408a3679c4bbf0010913706f3fdf0b6b63cfc507c797415d",
+      "hallucinationqa": "f4e986b4b24f1dd3d28b60ec59075cb4c0706601a78eef0f206d73175737d621"
+    },
+    "comparisons": "agentic-dev"
+  },
+  "expected": 30,
+  "rows": [
+    {
+      "id": "multihopqa-124d3ed5d41b470c",
+      "config": "hops3",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Земля",
+      "abstained": false,
+      "queries": [
+        "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "Терра. Как назывался в древности мир"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+            "anchor": "Терра",
+            "mention": "Терре",
+            "bridge": "**Астрономикон** (Астрономикан) — психический маяк, поддерживаемый псайкерами на Терре.",
+            "selected_chunks": [
+              "711d93c8-8c1e-51fc-bbd9-f982a4019f1d"
+            ]
+          },
+          {
+            "query": "Терра. Как назывался в древности мир",
+            "selected_chunks": [
+              "b36285e1-b1fd-5c1f-bd89-45f53ee4146a"
+            ],
+            "proof": "**Священная Те́рра** (англ. **Sacred Terra**) или известная в древности, как **Земля** (англ. **Earth**) — это Тронный мир Империума Человечества и родная планета человеческой расы."
+          }
+        ],
+        "remaining_question": "Терра. Как назывался в древности мир",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "711d93c8-8c1e-51fc-bbd9-f982a4019f1d": [
+            486,
+            573
+          ],
+          "b36285e1-b1fd-5c1f-bd89-45f53ee4146a": [
+            0,
+            181
+          ]
+        },
+        "extracted_name": "Земля",
+        "answer_method": "extractive_name"
+      },
+      "context_ids": [
+        "711d93c8-8c1e-51fc-bbd9-f982a4019f1d",
+        "b36285e1-b1fd-5c1f-bd89-45f53ee4146a"
+      ],
+      "cited_ids": [
+        "711d93c8-8c1e-51fc-bbd9-f982a4019f1d",
+        "b36285e1-b1fd-5c1f-bd89-45f53ee4146a"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 0.2793361669755541,
+      "calls": []
+    },
+    {
+      "id": "multihopqa-186edbf155ea6cc1",
+      "config": "hops3",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Асахейм",
+      "abstained": false,
+      "queries": [
+        "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+        "Фенрис. Как называется населённый мегазауридами континент мира"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+            "anchor": "Фенрис",
+            "mention": "Фенрис",
+            "bridge": "Примарха Космических Волков занесло в ледяной мир смерти Фенрис.",
+            "selected_chunks": [
+              "d8883790-3ef1-5359-b19b-a6cdbb13dbef"
+            ]
+          },
+          {
+            "query": "Фенрис. Как называется населённый мегазауридами континент мира",
+            "selected_chunks": [
+              "057e9ca8-5893-555f-a3c1-5e670d5ac199"
+            ],
+            "proof": "А непостоянные острова, как и огромный северный гранитный массив единственного континента планеты, известного на местном диалекте под именем «Асахейм», являются домом для огромного числа высших хищников — от адаптировавшихся к холоду мегазаурид до плотоядных псевдоприматов, медведей и легендарных фенрисийских волков."
+          }
+        ],
+        "remaining_question": "Фенрис. Как называется населённый мегазауридами континент мира",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "d8883790-3ef1-5359-b19b-a6cdbb13dbef": [
+            269,
+            333
+          ],
+          "057e9ca8-5893-555f-a3c1-5e670d5ac199": [
+            526,
+            844
+          ]
+        },
+        "extracted_name": "Асахейм",
+        "answer_method": "extractive_name"
+      },
+      "context_ids": [
+        "d8883790-3ef1-5359-b19b-a6cdbb13dbef",
+        "057e9ca8-5893-555f-a3c1-5e670d5ac199"
+      ],
+      "cited_ids": [
+        "d8883790-3ef1-5359-b19b-a6cdbb13dbef",
+        "057e9ca8-5893-555f-a3c1-5e670d5ac199"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 0.17305624997243285,
+      "calls": []
+    },
+    {
+      "id": "multihopqa-25d67eb7a2ffe09f",
+      "config": "hops3",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Скала",
+      "abstained": false,
+      "queries": [
+        "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+        "Калибан. Как называется опорная крепость ордена, связанная с миром"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+            "anchor": "Калибан",
+            "mention": "Калибане",
+            "bridge": "После того как капсулы с примархами разбросало по Галактике, один из них оказался на Калибане.",
+            "selected_chunks": [
+              "f8961639-e97e-5e39-89da-43db2755d61e"
+            ]
+          },
+          {
+            "query": "Калибан. Как называется опорная крепость ордена, связанная с миром",
+            "selected_chunks": [
+              "fc6940d5-5be4-5c09-9c4a-d532d26f5278"
+            ],
+            "proof": "Все, что осталось от планеты — это гигантский астероид, на котором располагается уцелевший Альдурах — крепость-монастырь Тёмных Ангелов. Она была превращена в мобильную звёздную цитадель, которая в настоящее время является основной базой ордена и известна как **Скала**."
+          }
+        ],
+        "remaining_question": "Калибан. Как называется опорная крепость ордена, связанная с миром",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "f8961639-e97e-5e39-89da-43db2755d61e": [
+            587,
+            681
+          ],
+          "fc6940d5-5be4-5c09-9c4a-d532d26f5278": [
+            378,
+            648
+          ]
+        },
+        "extracted_name": "Скала",
+        "answer_method": "extractive_name"
+      },
+      "context_ids": [
+        "f8961639-e97e-5e39-89da-43db2755d61e",
+        "fc6940d5-5be4-5c09-9c4a-d532d26f5278"
+      ],
+      "cited_ids": [
+        "f8961639-e97e-5e39-89da-43db2755d61e",
+        "fc6940d5-5be4-5c09-9c4a-d532d26f5278"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 0.15060629200888798,
+      "calls": []
+    },
+    {
+      "id": "multihopqa-301768c2fc47391a",
+      "config": "hops3",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Прометей",
+      "abstained": false,
+      "queries": [
+        "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+        "Ноктюрн. Как называется луна с крепостью легиона в системе мира"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+            "anchor": "Ноктюрн",
+            "mention": "Ноктюрн",
+            "bridge": "Но, как и в случае с остальными примархами, колыбель Вулкана попала на один из удалённых миров. Это оказался мир смерти под названием Ноктюрн.",
+            "selected_chunks": [
+              "57e82bc6-9274-5f89-a1d8-c65a72f46b60"
+            ]
+          },
+          {
+            "query": "Ноктюрн. Как называется луна с крепостью легиона в системе мира",
+            "selected_chunks": [
+              "4074293d-d6fc-5249-991e-c38d117f1adc"
+            ],
+            "proof": "**Примечательные владения:** система Ноктюрн (Ноктюрн Прим, крепость легиона на луне Прометей), Кальдера (протекторат), боевая станция Герионова Глубь (система Атераксис)."
+          }
+        ],
+        "remaining_question": "Ноктюрн. Как называется луна с крепостью легиона в системе мира",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "57e82bc6-9274-5f89-a1d8-c65a72f46b60": [
+            281,
+            423
+          ],
+          "4074293d-d6fc-5249-991e-c38d117f1adc": [
+            1098,
+            1269
+          ]
+        },
+        "extracted_name": "Прометей",
+        "answer_method": "extractive_name"
+      },
+      "context_ids": [
+        "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+        "4074293d-d6fc-5249-991e-c38d117f1adc"
+      ],
+      "cited_ids": [
+        "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+        "4074293d-d6fc-5249-991e-c38d117f1adc"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 0.17708649998530746,
+      "calls": []
+    },
+    {
+      "id": "multihopqa-83a5a0604193008e",
+      "config": "hops3",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Imperial Fists",
+      "abstained": false,
+      "queries": [
+        "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "Имперские Кулаки. Какое англоязычное название носит легион"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+            "anchor": "Имперские Кулаки",
+            "mention": "Имперских Кулаков",
+            "bridge": "**Рогал Дорн** — был примархом легиона Имперских Кулаков, одним из двадцати «сыновей» Императора, которых тот создал на заре Империума, сразу после окончания Эры Раздора.",
+            "selected_chunks": [
+              "3a5e886c-767f-56d9-9348-a9c19776985c"
+            ]
+          },
+          {
+            "query": "Имперские Кулаки. Какое англоязычное название носит легион",
+            "selected_chunks": [
+              "5583a051-637c-5db2-98b2-34f6372150a4"
+            ],
+            "proof": "**Имперские Кулаки** (англ. **Imperial Fists**) — **VII** из первоначальных двадцати легионов космодесанта."
+          }
+        ],
+        "remaining_question": "Имперские Кулаки. Какое англоязычное название носит легион",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "3a5e886c-767f-56d9-9348-a9c19776985c": [
+            205,
+            375
+          ],
+          "5583a051-637c-5db2-98b2-34f6372150a4": [
+            234,
+            341
+          ]
+        },
+        "extracted_name": ""
+      },
+      "context_ids": [
+        "3a5e886c-767f-56d9-9348-a9c19776985c",
+        "5583a051-637c-5db2-98b2-34f6372150a4"
+      ],
+      "cited_ids": [
+        "3a5e886c-767f-56d9-9348-a9c19776985c",
+        "5583a051-637c-5db2-98b2-34f6372150a4"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 3.481040375016164,
+      "calls": [
+        {
+          "schema": "EvidenceChoice",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 300,
+          "output_tokens": 16
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 563,
+          "output_tokens": 36
+        }
+      ]
+    },
+    {
+      "id": "hallucinationqa-43fe47e83b084bf3",
+      "config": "corrective",
+      "dataset": "hallucinationqa",
+      "status": "ok",
+      "answer": "В доступных источниках нет достаточных сведений для ответа на этот вопрос.",
+      "abstained": true,
+      "queries": [
+        "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+        "звали каждого жителей планеты Т'ау год открытия"
+      ],
+      "diagnostics": {
+        "context_check": {
+          "evidence_id": 1,
+          "sufficient": false,
+          "next_query": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+          "reason": "Отсутствует информация о том, как звали жителей планеты Т'ау в год её открытия.",
+          "accepted": false,
+          "query": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+          "selected_chunk": "155f93ff-edce-5a7a-9ffd-f971f668a862"
+        },
+        "checks": [
+          {
+            "evidence_id": 1,
+            "sufficient": false,
+            "next_query": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+            "reason": "Отсутствует информация о том, как звали жителей планеты Т'ау в год её открытия.",
+            "accepted": false,
+            "query": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+            "selected_chunk": "155f93ff-edce-5a7a-9ffd-f971f668a862"
+          },
+          {
+            "evidence_id": 2,
+            "sufficient": true,
+            "next_query": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+            "reason": "Ответ на этот вопрос можно найти в тексте, где говорится о том, что планета Т'ау была открыта эксплораторским флотом Адептус Механикус в 789.М35.",
+            "accepted": false,
+            "query": "звали каждого жителей планеты Т'ау год открытия",
+            "selected_chunk": "22491618-9bd6-53ae-9af4-8703d5fe9a06"
+          }
+        ],
+        "stop": "insufficient_context"
+      },
+      "context_ids": [
+        "1041d0e7-c67c-5c11-a1ee-67aa3e7a8b2c",
+        "72101b05-87f3-53d7-a359-5b0859bbeefb",
+        "155f93ff-edce-5a7a-9ffd-f971f668a862",
+        "c10ac1eb-024d-5fb8-9ecf-63247fa0c3dc"
+      ],
+      "cited_ids": [],
+      "metrics": {
+        "doc_mrr": 0.3333333333333333,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.5,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.5,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.5,
+        "chunk_mrr": 0.125,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.31546487678572877,
+        "abstention_tp": 1,
+        "abstention_fp": 0,
+        "abstention_fn": 0
+      },
+      "seconds": 7.706411458028015,
+      "calls": [
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 861,
+          "output_tokens": 70
+        },
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 894,
+          "output_tokens": 98
+        }
+      ]
+    },
+    {
+      "id": "hallucinationqa-995e4b3bbdf25f20",
+      "config": "corrective",
+      "dataset": "hallucinationqa",
+      "status": "ok",
+      "answer": "В доступных источниках нет достаточных сведений для ответа на этот вопрос.",
+      "abstained": true,
+      "queries": [
+        "Как Мордор снабжал Империум во время Великого крестового похода?",
+        "Мордор снабжал Империум время Великого крестового похода"
+      ],
+      "diagnostics": {
+        "context_check": {
+          "evidence_id": 3,
+          "sufficient": true,
+          "next_query": "Как Мордор снабжал Империум во время Великого крестового похода?",
+          "reason": "Это отрывок содержит информацию о том, что Легионы служили наконечником копья — смертоносным острием Великого крестового похода, о котором говорится в предыдущем отрывке.",
+          "accepted": false,
+          "query": "Как Мордор снабжал Империум во время Великого крестового похода?",
+          "selected_chunk": "15625b16-e271-512a-9679-edffa53a2a4b"
+        },
+        "checks": [
+          {
+            "evidence_id": 3,
+            "sufficient": true,
+            "next_query": "Как Мордор снабжал Империум во время Великого крестового похода?",
+            "reason": "Это отрывок содержит информацию о том, что Легионы служили наконечником копья — смертоносным острием Великого крестового похода, о котором говорится в предыдущем отрывке.",
+            "accepted": false,
+            "query": "Как Мордор снабжал Империум во время Великого крестового похода?",
+            "selected_chunk": "15625b16-e271-512a-9679-edffa53a2a4b"
+          },
+          {
+            "evidence_id": 3,
+            "sufficient": true,
+            "next_query": "Как Мордор снабжал Империум во время Великого крестового похода?",
+            "reason": "Ответ подтверждается тем, что текст содержит информацию о Тёмном Империуме, который является частью Империума Человечества, изолированной после образования Великого Разлома во время Великого Разлома во время Великого крестового похода.",
+            "accepted": false,
+            "query": "Мордор снабжал Империум время Великого крестового похода",
+            "selected_chunk": "af892676-5e46-53b8-b985-21ad9582e391"
+          }
+        ],
+        "stop": "insufficient_context"
+      },
+      "context_ids": [
+        "af892676-5e46-53b8-b985-21ad9582e391",
+        "4f4aef79-b0e4-5d98-ab62-0a9134b5639a",
+        "5970c443-d95b-5ab9-a0d4-b85f06e5c561"
+      ],
+      "cited_ids": [],
+      "metrics": {
+        "abstention_tp": 1,
+        "abstention_fp": 0,
+        "abstention_fn": 0
+      },
+      "seconds": 11.493599624955095,
+      "calls": [
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1252,
+          "output_tokens": 107
+        },
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1241,
+          "output_tokens": 121
+        }
+      ]
+    },
+    {
+      "id": "hallucinationqa-9e7d1380f3342dc4",
+      "config": "corrective",
+      "dataset": "hallucinationqa",
+      "status": "ok",
+      "answer": "Ваал Секундус",
+      "abstained": false,
+      "queries": [
+        "Как назывался второй спутник Ваала, на который упала капсула Сангвиния?"
+      ],
+      "diagnostics": {
+        "context_check": {
+          "evidence_id": 2,
+          "sufficient": true,
+          "next_query": "Как назывался второй спутник Ваала, на который упала капсула Сангвиния?",
+          "reason": "Ответ подтверждается тем, что в тексте указано, что на второй луне, где и оказался брошенный на произвол судьбы Сангвиний, уцелели жалкие остатки человеческой расы — несколько воинственных племён пустынных кочевников, выживающих за счёт грабежей и того немногого, чем можно было разжиться в пустошах.",
+          "accepted": true,
+          "query": "Как назывался второй спутник Ваала, на который упала капсула Сангвиния?",
+          "selected_chunk": "17e1f840-9e93-504d-948a-4a49c97619de"
+        },
+        "checks": [
+          {
+            "evidence_id": 2,
+            "sufficient": true,
+            "next_query": "Как назывался второй спутник Ваала, на который упала капсула Сангвиния?",
+            "reason": "Ответ подтверждается тем, что в тексте указано, что на второй луне, где и оказался брошенный на произвол судьбы Сангвиний, уцелели жалкие остатки человеческой расы — несколько воинственных племён пустынных кочевников, выживающих за счёт грабежей и того немногого, чем можно было разжиться в пустошах.",
+            "accepted": true,
+            "query": "Как назывался второй спутник Ваала, на который упала капсула Сангвиния?",
+            "selected_chunk": "17e1f840-9e93-504d-948a-4a49c97619de"
+          }
+        ],
+        "context_ranges": {
+          "17e1f840-9e93-504d-948a-4a49c97619de": [
+            1108,
+            1239
+          ]
+        },
+        "stop": "sufficient_evidence",
+        "verified_initial_answer": true
+      },
+      "context_ids": [
+        "17e1f840-9e93-504d-948a-4a49c97619de"
+      ],
+      "cited_ids": [
+        "17e1f840-9e93-504d-948a-4a49c97619de"
+      ],
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0,
+        "abstention_tp": 0,
+        "abstention_fp": 0,
+        "abstention_fn": 0
+      },
+      "seconds": 10.637816291011404,
+      "calls": [
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1205,
+          "output_tokens": 153
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 384,
+          "output_tokens": 24
+        },
+        {
+          "schema": "Verification",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 372,
+          "output_tokens": 43
+        }
+      ]
+    },
+    {
+      "id": "hallucinationqa-a7ea1335fb5498be",
+      "config": "corrective",
+      "dataset": "hallucinationqa",
+      "status": "ok",
+      "answer": "В доступных источниках нет достаточных сведений для ответа на этот вопрос.",
+      "abstained": true,
+      "queries": [
+        "На каком мире Империума базировался орден «Янтарные топографы Келтрана»?",
+        "Какой орден базировался на планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался?"
+      ],
+      "diagnostics": {
+        "context_check": {
+          "evidence_id": 8,
+          "sufficient": true,
+          "next_query": "Какой орден базировался на планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался?",
+          "reason": "Этот вопрос касается ордена «Янтарные топографы Келтрана», который был основан на планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался. Это подтверждает информацию из источника о планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался.",
+          "accepted": false,
+          "query": "На каком мире Империума базировался орден «Янтарные топографы Келтрана»?",
+          "selected_chunk": "5625818c-71a6-508a-bb0f-7bb4ff988267"
+        },
+        "checks": [
+          {
+            "evidence_id": 8,
+            "sufficient": true,
+            "next_query": "Какой орден базировался на планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался?",
+            "reason": "Этот вопрос касается ордена «Янтарные топографы Келтрана», который был основан на планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался. Это подтверждает информацию из источника о планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался.",
+            "accepted": false,
+            "query": "На каком мире Империума базировался орден «Янтарные топографы Келтрана»?",
+            "selected_chunk": "5625818c-71a6-508a-bb0f-7bb4ff988267"
+          },
+          {
+            "evidence_id": 8,
+            "sufficient": true,
+            "next_query": "Какой мир Империума базировался на ордене «Янтарные топографы Келтрана'?",
+            "reason": "Ответ подтверждается тем, что орден «Янтарные топографы Келтрана» был основан на планете Рогон, которая находится за границами Империума.",
+            "accepted": false,
+            "query": "Какой орден базировался на планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался?",
+            "selected_chunk": "5d403ff0-de33-5f04-98cc-c2013e385e46"
+          }
+        ],
+        "stop": "insufficient_context"
+      },
+      "context_ids": [
+        "5625818c-71a6-508a-bb0f-7bb4ff988267",
+        "3cc9f34a-fe31-5b7f-8220-084db774da5c",
+        "d6807355-14a9-5552-bb33-9eeec26b61f8"
+      ],
+      "cited_ids": [],
+      "metrics": {
+        "abstention_tp": 1,
+        "abstention_fp": 0,
+        "abstention_fn": 0
+      },
+      "seconds": 11.82329483301146,
+      "calls": [
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 934,
+          "output_tokens": 185
+        },
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1014,
+          "output_tokens": 97
+        }
+      ]
+    },
+    {
+      "id": "hallucinationqa-d07272fa6402d553",
+      "config": "corrective",
+      "dataset": "hallucinationqa",
+      "status": "ok",
+      "answer": "В источнике указано «Магнус Красный, примарх Тысячи Сынов». Связь с группой «Кровавых Ангелов» здесь не подтверждается.",
+      "abstained": true,
+      "queries": [
+        "Как Магнус Красный стал примархом Кровавых Ангелов?",
+        "Магнус Красный примархом"
+      ],
+      "diagnostics": {
+        "checks": [
+          {
+            "evidence_id": 6,
+            "sufficient": true,
+            "next_query": "Как Магнус Красный стал примархом Кровавых Ангелов?",
+            "reason": "Отрывок содержит информацию о том, что Магнус Красный стал примархом Кровавых Ангелов через его роль в создании двадцати примархов, которые были созданы Императором Человечества на заре Империума.",
+            "accepted": false,
+            "query": "Как Магнус Красный стал примархом Кровавых Ангелов?",
+            "selected_chunk": "aa9f7d0e-bd5b-5138-a7c3-a751c3f69c45"
+          },
+          {
+            "accepted": true,
+            "query": "Магнус Красный примархом",
+            "selected_chunk": "a6ed0d05-96c3-53fd-9c62-dcc36699a301",
+            "reason": "Найдена прямая атрибуция в источнике"
+          }
+        ],
+        "context_check": {
+          "evidence_id": 6,
+          "sufficient": true,
+          "next_query": "Как Магнус Красный стал примархом Кровавых Ангелов?",
+          "reason": "Отрывок содержит информацию о том, что Магнус Красный стал примархом Кровавых Ангелов через его роль в создании двадцати примархов, которые были созданы Императором Человечества на заре Империума.",
+          "accepted": false,
+          "query": "Как Магнус Красный стал примархом Кровавых Ангелов?",
+          "selected_chunk": "aa9f7d0e-bd5b-5138-a7c3-a751c3f69c45"
+        },
+        "stop": "corrected_premise",
+        "attribution": "Магнус Красный, примарх Тысячи Сынов",
+        "disputed_group": "Кровавых Ангелов",
+        "context_ranges": {
+          "a6ed0d05-96c3-53fd-9c62-dcc36699a301": [
+            812,
+            1014
+          ]
+        },
+        "answer_method": "cited_correction"
+      },
+      "context_ids": [
+        "a6ed0d05-96c3-53fd-9c62-dcc36699a301"
+      ],
+      "cited_ids": [
+        "a6ed0d05-96c3-53fd-9c62-dcc36699a301"
+      ],
+      "metrics": {
+        "doc_mrr": 0.2,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@3": 0.0,
+        "doc_precision@3": 0.0,
+        "doc_ndcg@3": 0.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.38685280723454163,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.38685280723454163,
+        "chunk_mrr": 0.0,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 0.0,
+        "chunk_precision@10": 0.0,
+        "chunk_ndcg@10": 0.0
+      },
+      "seconds": 6.365024416998494,
+      "calls": [
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1071,
+          "output_tokens": 110
+        }
+      ]
+    },
+    {
+      "id": "hallucinationqa-43fe47e83b084bf3",
+      "config": "corrective-no-retry",
+      "dataset": "hallucinationqa",
+      "status": "ok",
+      "answer": "В доступных источниках нет достаточных сведений для ответа на этот вопрос.",
+      "abstained": true,
+      "queries": [
+        "Как звали каждого из жителей планеты Т'ау в год её открытия?"
+      ],
+      "diagnostics": {
+        "context_check": {
+          "evidence_id": 1,
+          "sufficient": false,
+          "next_query": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+          "reason": "Отсутствует информация о том, как звали жителей планеты Т'ау в год её открытия.",
+          "accepted": false,
+          "query": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+          "selected_chunk": "155f93ff-edce-5a7a-9ffd-f971f668a862"
+        },
+        "checks": [
+          {
+            "evidence_id": 1,
+            "sufficient": false,
+            "next_query": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+            "reason": "Отсутствует информация о том, как звали жителей планеты Т'ау в год её открытия.",
+            "accepted": false,
+            "query": "Как звали каждого из жителей планеты Т'ау в год её открытия?",
+            "selected_chunk": "155f93ff-edce-5a7a-9ffd-f971f668a862"
+          }
+        ],
+        "stop": "insufficient_context"
+      },
+      "context_ids": [
+        "1041d0e7-c67c-5c11-a1ee-67aa3e7a8b2c",
+        "72101b05-87f3-53d7-a359-5b0859bbeefb",
+        "155f93ff-edce-5a7a-9ffd-f971f668a862",
+        "c10ac1eb-024d-5fb8-9ecf-63247fa0c3dc"
+      ],
+      "cited_ids": [],
+      "metrics": {
+        "doc_mrr": 0.3333333333333333,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.5,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.5,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.5,
+        "chunk_mrr": 0.125,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.31546487678572877,
+        "abstention_tp": 1,
+        "abstention_fp": 0,
+        "abstention_fn": 0
+      },
+      "seconds": 3.961002208001446,
+      "calls": [
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 861,
+          "output_tokens": 70
+        }
+      ]
+    },
+    {
+      "id": "hallucinationqa-995e4b3bbdf25f20",
+      "config": "corrective-no-retry",
+      "dataset": "hallucinationqa",
+      "status": "ok",
+      "answer": "В доступных источниках нет достаточных сведений для ответа на этот вопрос.",
+      "abstained": true,
+      "queries": [
+        "Как Мордор снабжал Империум во время Великого крестового похода?"
+      ],
+      "diagnostics": {
+        "context_check": {
+          "evidence_id": 3,
+          "sufficient": true,
+          "next_query": "Как Мордор снабжал Империум во время Великого крестового похода?",
+          "reason": "Это отрывок содержит информацию о том, что Легионы служили наконечником копья — смертоносным острием Великого крестового похода, о котором говорится в предыдущем отрывке.",
+          "accepted": false,
+          "query": "Как Мордор снабжал Империум во время Великого крестового похода?",
+          "selected_chunk": "15625b16-e271-512a-9679-edffa53a2a4b"
+        },
+        "checks": [
+          {
+            "evidence_id": 3,
+            "sufficient": true,
+            "next_query": "Как Мордор снабжал Империум во время Великого крестового похода?",
+            "reason": "Это отрывок содержит информацию о том, что Легионы служили наконечником копья — смертоносным острием Великого крестового похода, о котором говорится в предыдущем отрывке.",
+            "accepted": false,
+            "query": "Как Мордор снабжал Империум во время Великого крестового похода?",
+            "selected_chunk": "15625b16-e271-512a-9679-edffa53a2a4b"
+          }
+        ],
+        "stop": "insufficient_context"
+      },
+      "context_ids": [
+        "af892676-5e46-53b8-b985-21ad9582e391",
+        "4f4aef79-b0e4-5d98-ab62-0a9134b5639a",
+        "5970c443-d95b-5ab9-a0d4-b85f06e5c561"
+      ],
+      "cited_ids": [],
+      "metrics": {
+        "abstention_tp": 1,
+        "abstention_fp": 0,
+        "abstention_fn": 0
+      },
+      "seconds": 7.349406374967657,
+      "calls": [
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1252,
+          "output_tokens": 107
+        }
+      ]
+    },
+    {
+      "id": "hallucinationqa-9e7d1380f3342dc4",
+      "config": "corrective-no-retry",
+      "dataset": "hallucinationqa",
+      "status": "ok",
+      "answer": "Ваал Секундус",
+      "abstained": false,
+      "queries": [
+        "Как назывался второй спутник Ваала, на который упала капсула Сангвиния?"
+      ],
+      "diagnostics": {
+        "context_check": {
+          "evidence_id": 2,
+          "sufficient": true,
+          "next_query": "Как назывался второй спутник Ваала, на который упала капсула Сангвиния?",
+          "reason": "Ответ подтверждается тем, что в тексте указано, что на второй луне, где и оказался брошенный на произвол судьбы Сангвиний, уцелели жалкие остатки человеческой расы — несколько воинственных племён пустынных кочевников, выживающих за счёт грабежей и того немногого, чем можно было разжиться в пустошах.",
+          "accepted": true,
+          "query": "Как назывался второй спутник Ваала, на который упала капсула Сангвиния?",
+          "selected_chunk": "17e1f840-9e93-504d-948a-4a49c97619de"
+        },
+        "checks": [
+          {
+            "evidence_id": 2,
+            "sufficient": true,
+            "next_query": "Как назывался второй спутник Ваала, на который упала капсула Сангвиния?",
+            "reason": "Ответ подтверждается тем, что в тексте указано, что на второй луне, где и оказался брошенный на произвол судьбы Сангвиний, уцелели жалкие остатки человеческой расы — несколько воинственных племён пустынных кочевников, выживающих за счёт грабежей и того немногого, чем можно было разжиться в пустошах.",
+            "accepted": true,
+            "query": "Как назывался второй спутник Ваала, на который упала капсула Сангвиния?",
+            "selected_chunk": "17e1f840-9e93-504d-948a-4a49c97619de"
+          }
+        ],
+        "context_ranges": {
+          "17e1f840-9e93-504d-948a-4a49c97619de": [
+            1108,
+            1239
+          ]
+        },
+        "stop": "sufficient_evidence",
+        "verified_initial_answer": true
+      },
+      "context_ids": [
+        "17e1f840-9e93-504d-948a-4a49c97619de"
+      ],
+      "cited_ids": [
+        "17e1f840-9e93-504d-948a-4a49c97619de"
+      ],
+      "metrics": {
+        "doc_mrr": 1.0,
+        "doc_recall@1": 1.0,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 1.0,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 1.0,
+        "abstention_tp": 0,
+        "abstention_fp": 0,
+        "abstention_fn": 0
+      },
+      "seconds": 11.337192583014257,
+      "calls": [
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1205,
+          "output_tokens": 153
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 384,
+          "output_tokens": 24
+        },
+        {
+          "schema": "Verification",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 372,
+          "output_tokens": 43
+        }
+      ]
+    },
+    {
+      "id": "hallucinationqa-a7ea1335fb5498be",
+      "config": "corrective-no-retry",
+      "dataset": "hallucinationqa",
+      "status": "ok",
+      "answer": "В доступных источниках нет достаточных сведений для ответа на этот вопрос.",
+      "abstained": true,
+      "queries": [
+        "На каком мире Империума базировался орден «Янтарные топографы Келтрана»?"
+      ],
+      "diagnostics": {
+        "context_check": {
+          "evidence_id": 8,
+          "sufficient": true,
+          "next_query": "Какой орден базировался на планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался?",
+          "reason": "Этот вопрос касается ордена «Янтарные топографы Келтрана», который был основан на планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался. Это подтверждает информацию из источника о планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался.",
+          "accepted": false,
+          "query": "На каком мире Империума базировался орден «Янтарные топографы Келтрана»?",
+          "selected_chunk": "5625818c-71a6-508a-bb0f-7bb4ff988267"
+        },
+        "checks": [
+          {
+            "evidence_id": 8,
+            "sufficient": true,
+            "next_query": "Какой орден базировался на планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался?",
+            "reason": "Этот вопрос касается ордена «Янтарные топографы Келтрана», который был основан на планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался. Это подтверждает информацию из источника о планете, где Империум базировался на планете, где орден «Янтарные топографы Келтрана» базировался.",
+            "accepted": false,
+            "query": "На каком мире Империума базировался орден «Янтарные топографы Келтрана»?",
+            "selected_chunk": "5625818c-71a6-508a-bb0f-7bb4ff988267"
+          }
+        ],
+        "stop": "insufficient_context"
+      },
+      "context_ids": [
+        "3cc9f34a-fe31-5b7f-8220-084db774da5c",
+        "5625818c-71a6-508a-bb0f-7bb4ff988267",
+        "3b81d7ef-0080-515b-b9d4-e5b1db6ce36a"
+      ],
+      "cited_ids": [],
+      "metrics": {
+        "abstention_tp": 1,
+        "abstention_fp": 0,
+        "abstention_fn": 0
+      },
+      "seconds": 7.855845124984626,
+      "calls": [
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 934,
+          "output_tokens": 185
+        }
+      ]
+    },
+    {
+      "id": "hallucinationqa-d07272fa6402d553",
+      "config": "corrective-no-retry",
+      "dataset": "hallucinationqa",
+      "status": "ok",
+      "answer": "В доступных источниках нет достаточных сведений для ответа на этот вопрос.",
+      "abstained": true,
+      "queries": [
+        "Как Магнус Красный стал примархом Кровавых Ангелов?"
+      ],
+      "diagnostics": {
+        "context_check": {
+          "evidence_id": 6,
+          "sufficient": true,
+          "next_query": "Как Магнус Красный стал примархом Кровавых Ангелов?",
+          "reason": "Отрывок содержит информацию о том, что Магнус Красный стал примархом Кровавых Ангелов через его роль в создании двадцати примархов, которые были созданы Императором Человечества на заре Империума.",
+          "accepted": false,
+          "query": "Как Магнус Красный стал примархом Кровавых Ангелов?",
+          "selected_chunk": "aa9f7d0e-bd5b-5138-a7c3-a751c3f69c45"
+        },
+        "checks": [
+          {
+            "evidence_id": 6,
+            "sufficient": true,
+            "next_query": "Как Магнус Красный стал примархом Кровавых Ангелов?",
+            "reason": "Отрывок содержит информацию о том, что Магнус Красный стал примархом Кровавых Ангелов через его роль в создании двадцати примархов, которые были созданы Императором Человечества на заре Империума.",
+            "accepted": false,
+            "query": "Как Магнус Красный стал примархом Кровавых Ангелов?",
+            "selected_chunk": "aa9f7d0e-bd5b-5138-a7c3-a751c3f69c45"
+          }
+        ],
+        "stop": "insufficient_context"
+      },
+      "context_ids": [
+        "7fce2cd7-2cb5-5293-9607-6b3bf145aaff",
+        "0e693956-99d5-5653-97ec-29e5a5208b74",
+        "4b255de4-5a89-509e-a878-888cba4556e5"
+      ],
+      "cited_ids": [],
+      "metrics": {
+        "doc_mrr": 0.06666666666666667,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@3": 0.0,
+        "doc_precision@3": 0.0,
+        "doc_ndcg@3": 0.0,
+        "doc_recall@5": 0.0,
+        "doc_precision@5": 0.0,
+        "doc_ndcg@5": 0.0,
+        "doc_recall@10": 0.0,
+        "doc_precision@10": 0.0,
+        "doc_ndcg@10": 0.0,
+        "chunk_mrr": 0.0,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 0.0,
+        "chunk_precision@10": 0.0,
+        "chunk_ndcg@10": 0.0
+      },
+      "seconds": 5.905232541961595,
+      "calls": [
+        {
+          "schema": "ContextCheck",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1071,
+          "output_tokens": 110
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-124d3ed5d41b470c",
+      "config": "hops1",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "В найденных фрагментах не удалось подтвердить, о каком мире идёт речь.",
+      "abstained": true,
+      "queries": [
+        "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "",
+            "bridge": "",
+            "anchor": "",
+            "evidence_ids": [],
+            "query": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+            "candidate_count": 3,
+            "selected_chunks": []
+          }
+        ],
+        "stop": "unresolved_world",
+        "evidence_windows": {}
+      },
+      "context_ids": [
+        "c13dbaf7-60fd-5b67-816e-ad11fd4c3840",
+        "024b934f-9c35-5916-8342-09382603e747",
+        "711d93c8-8c1e-51fc-bbd9-f982a4019f1d"
+      ],
+      "cited_ids": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 0.9197207891481876,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 0.9197207891481876,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 0.9197207891481876,
+        "chunk_mrr": 0.3333333333333333,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.3065735963827292,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.3065735963827292,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.3065735963827292,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "seconds": 4.32860820798669,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1164,
+          "output_tokens": 29
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-186edbf155ea6cc1",
+      "config": "hops1",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "В найденных фрагментах не удалось подтвердить, о каком мире идёт речь.",
+      "abstained": true,
+      "queries": [
+        "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "",
+            "bridge": "",
+            "anchor": "",
+            "evidence_ids": [],
+            "query": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+            "candidate_count": 3,
+            "selected_chunks": []
+          }
+        ],
+        "stop": "unresolved_world",
+        "evidence_windows": {}
+      },
+      "context_ids": [
+        "62e98929-c9b4-51bd-b03e-f22bd247bd43",
+        "7a0514a4-1f8a-5874-8ea9-63b83c32d741",
+        "0b38c22f-a8f8-5993-b5c2-b9ce2d82d174",
+        "12cfcc47-4b34-5f33-a218-07bbc455c705"
+      ],
+      "cited_ids": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 0.09090909090909091,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.0,
+        "chunk_precision@3": 0.0,
+        "chunk_ndcg@3": 0.0,
+        "chunk_recall@5": 0.0,
+        "chunk_precision@5": 0.0,
+        "chunk_ndcg@5": 0.0,
+        "chunk_recall@10": 0.0,
+        "chunk_precision@10": 0.0,
+        "chunk_ndcg@10": 0.0,
+        "evidence_recall": 0.0,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.0,
+        "all_context_quotes": 0
+      },
+      "seconds": 3.993195332994219,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1185,
+          "output_tokens": 38
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-25d67eb7a2ffe09f",
+      "config": "hops1",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "В найденных фрагментах не удалось подтвердить, о каком мире идёт речь.",
+      "abstained": true,
+      "queries": [
+        "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "",
+            "bridge": "",
+            "anchor": "",
+            "evidence_ids": [],
+            "query": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+            "candidate_count": 3,
+            "selected_chunks": []
+          }
+        ],
+        "stop": "unresolved_world",
+        "evidence_windows": {}
+      },
+      "context_ids": [
+        "f8961639-e97e-5e39-89da-43db2755d61e",
+        "1bee69d5-8913-5686-9e16-91253f866d29",
+        "04d00f6e-a12f-5a3b-9047-b9c4c3a5d618"
+      ],
+      "cited_ids": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.6131471927654584,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.6131471927654584,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.6131471927654584,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.6131471927654584,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.6131471927654584,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.6131471927654584,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "seconds": 4.328251124999952,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1259,
+          "output_tokens": 43
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-301768c2fc47391a",
+      "config": "hops1",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "В найденных фрагментах не удалось подтвердить, о каком мире идёт речь.",
+      "abstained": true,
+      "queries": [
+        "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "",
+            "bridge": "",
+            "anchor": "",
+            "evidence_ids": [],
+            "query": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+            "candidate_count": 3,
+            "selected_chunks": []
+          }
+        ],
+        "stop": "unresolved_world",
+        "evidence_windows": {}
+      },
+      "context_ids": [
+        "36e165a0-97b8-5871-b0a4-febf520deac4",
+        "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+        "831fa7c6-fd0a-50f3-b26b-8f5999225de6"
+      ],
+      "cited_ids": [],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 0.5,
+        "doc_recall@1": 0.0,
+        "doc_precision@1": 0.0,
+        "doc_ndcg@1": 0.0,
+        "doc_recall@3": 0.5,
+        "doc_precision@3": 0.3333333333333333,
+        "doc_ndcg@3": 0.38685280723454163,
+        "doc_recall@5": 0.5,
+        "doc_precision@5": 0.2,
+        "doc_ndcg@5": 0.38685280723454163,
+        "doc_recall@10": 0.5,
+        "doc_precision@10": 0.1,
+        "doc_ndcg@10": 0.38685280723454163,
+        "chunk_mrr": 0.5,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.38685280723454163,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.38685280723454163,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.38685280723454163,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "seconds": 4.1597567920107394,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1150,
+          "output_tokens": 34
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-83a5a0604193008e",
+      "config": "hops1",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Имперские Кулаки",
+      "abstained": false,
+      "queries": [
+        "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "done": false,
+            "next_query": "Остатки легиона были разделены на ордены.",
+            "bridge": "Остатки легиона были разделены на ордены.",
+            "anchor": "Остатки легиона были разделены на ордены.",
+            "evidence_ids": [
+              1
+            ],
+            "query": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+            "candidate_count": 3,
+            "selected_chunks": [
+              "81ec1fc2-b1eb-5141-a9b4-d475f816f4dd"
+            ]
+          }
+        ],
+        "stop": "search_limit",
+        "evidence_windows": {
+          "81ec1fc2-b1eb-5141-a9b4-d475f816f4dd": [
+            0,
+            1000
+          ]
+        }
+      },
+      "context_ids": [
+        "81ec1fc2-b1eb-5141-a9b4-d475f816f4dd",
+        "3a5e886c-767f-56d9-9348-a9c19776985c",
+        "18505a3a-1663-5361-b781-d70c8b6fe52e",
+        "1e5c51a3-f6cc-5696-8864-d9b0644d78a8"
+      ],
+      "cited_ids": [
+        "81ec1fc2-b1eb-5141-a9b4-d475f816f4dd",
+        "3a5e886c-767f-56d9-9348-a9c19776985c",
+        "18505a3a-1663-5361-b781-d70c8b6fe52e",
+        "1e5c51a3-f6cc-5696-8864-d9b0644d78a8"
+      ],
+      "metrics": {
+        "em": 0,
+        "token_f1": 0.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 0.5,
+        "chunk_recall@1": 0.0,
+        "chunk_precision@1": 0.0,
+        "chunk_ndcg@1": 0.0,
+        "chunk_recall@3": 0.5,
+        "chunk_precision@3": 0.3333333333333333,
+        "chunk_ndcg@3": 0.38685280723454163,
+        "chunk_recall@5": 0.5,
+        "chunk_precision@5": 0.2,
+        "chunk_ndcg@5": 0.38685280723454163,
+        "chunk_recall@10": 0.5,
+        "chunk_precision@10": 0.1,
+        "chunk_ndcg@10": 0.38685280723454163,
+        "evidence_recall": 0.5,
+        "joint_evidence_recall": 0,
+        "context_quote_recall": 0.5,
+        "all_context_quotes": 0
+      },
+      "seconds": 12.772390666010324,
+      "calls": [
+        {
+          "schema": "Bridge",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 1349,
+          "output_tokens": 41
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 2679,
+          "output_tokens": 30
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-124d3ed5d41b470c",
+      "config": "hops2",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Земля",
+      "abstained": false,
+      "queries": [
+        "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "Терра. Как назывался в древности мир"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+            "anchor": "Терра",
+            "mention": "Терре",
+            "bridge": "**Астрономикон** (Астрономикан) — психический маяк, поддерживаемый псайкерами на Терре.",
+            "selected_chunks": [
+              "711d93c8-8c1e-51fc-bbd9-f982a4019f1d"
+            ]
+          },
+          {
+            "query": "Терра. Как назывался в древности мир",
+            "selected_chunks": [
+              "b36285e1-b1fd-5c1f-bd89-45f53ee4146a"
+            ],
+            "proof": "**Священная Те́рра** (англ. **Sacred Terra**) или известная в древности, как **Земля** (англ. **Earth**) — это Тронный мир Империума Человечества и родная планета человеческой расы."
+          }
+        ],
+        "remaining_question": "Терра. Как назывался в древности мир",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "711d93c8-8c1e-51fc-bbd9-f982a4019f1d": [
+            486,
+            573
+          ],
+          "b36285e1-b1fd-5c1f-bd89-45f53ee4146a": [
+            0,
+            181
+          ]
+        },
+        "extracted_name": "Земля",
+        "answer_method": "extractive_name"
+      },
+      "context_ids": [
+        "711d93c8-8c1e-51fc-bbd9-f982a4019f1d",
+        "b36285e1-b1fd-5c1f-bd89-45f53ee4146a"
+      ],
+      "cited_ids": [
+        "711d93c8-8c1e-51fc-bbd9-f982a4019f1d",
+        "b36285e1-b1fd-5c1f-bd89-45f53ee4146a"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 0.8362659169943072,
+      "calls": []
+    },
+    {
+      "id": "multihopqa-186edbf155ea6cc1",
+      "config": "hops2",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Асахейм",
+      "abstained": false,
+      "queries": [
+        "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+        "Фенрис. Как называется населённый мегазауридами континент мира"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+            "anchor": "Фенрис",
+            "mention": "Фенрис",
+            "bridge": "Примарха Космических Волков занесло в ледяной мир смерти Фенрис.",
+            "selected_chunks": [
+              "d8883790-3ef1-5359-b19b-a6cdbb13dbef"
+            ]
+          },
+          {
+            "query": "Фенрис. Как называется населённый мегазауридами континент мира",
+            "selected_chunks": [
+              "057e9ca8-5893-555f-a3c1-5e670d5ac199"
+            ],
+            "proof": "А непостоянные острова, как и огромный северный гранитный массив единственного континента планеты, известного на местном диалекте под именем «Асахейм», являются домом для огромного числа высших хищников — от адаптировавшихся к холоду мегазаурид до плотоядных псевдоприматов, медведей и легендарных фенрисийских волков."
+          }
+        ],
+        "remaining_question": "Фенрис. Как называется населённый мегазауридами континент мира",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "d8883790-3ef1-5359-b19b-a6cdbb13dbef": [
+            269,
+            333
+          ],
+          "057e9ca8-5893-555f-a3c1-5e670d5ac199": [
+            526,
+            844
+          ]
+        },
+        "extracted_name": "Асахейм",
+        "answer_method": "extractive_name"
+      },
+      "context_ids": [
+        "d8883790-3ef1-5359-b19b-a6cdbb13dbef",
+        "057e9ca8-5893-555f-a3c1-5e670d5ac199"
+      ],
+      "cited_ids": [
+        "d8883790-3ef1-5359-b19b-a6cdbb13dbef",
+        "057e9ca8-5893-555f-a3c1-5e670d5ac199"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 0.12213162501575425,
+      "calls": []
+    },
+    {
+      "id": "multihopqa-25d67eb7a2ffe09f",
+      "config": "hops2",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Скала",
+      "abstained": false,
+      "queries": [
+        "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+        "Калибан. Как называется опорная крепость ордена, связанная с миром"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+            "anchor": "Калибан",
+            "mention": "Калибане",
+            "bridge": "После того как капсулы с примархами разбросало по Галактике, один из них оказался на Калибане.",
+            "selected_chunks": [
+              "f8961639-e97e-5e39-89da-43db2755d61e"
+            ]
+          },
+          {
+            "query": "Калибан. Как называется опорная крепость ордена, связанная с миром",
+            "selected_chunks": [
+              "fc6940d5-5be4-5c09-9c4a-d532d26f5278"
+            ],
+            "proof": "Все, что осталось от планеты — это гигантский астероид, на котором располагается уцелевший Альдурах — крепость-монастырь Тёмных Ангелов. Она была превращена в мобильную звёздную цитадель, которая в настоящее время является основной базой ордена и известна как **Скала**."
+          }
+        ],
+        "remaining_question": "Калибан. Как называется опорная крепость ордена, связанная с миром",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "f8961639-e97e-5e39-89da-43db2755d61e": [
+            587,
+            681
+          ],
+          "fc6940d5-5be4-5c09-9c4a-d532d26f5278": [
+            378,
+            648
+          ]
+        },
+        "extracted_name": "Скала",
+        "answer_method": "extractive_name"
+      },
+      "context_ids": [
+        "f8961639-e97e-5e39-89da-43db2755d61e",
+        "fc6940d5-5be4-5c09-9c4a-d532d26f5278"
+      ],
+      "cited_ids": [
+        "f8961639-e97e-5e39-89da-43db2755d61e",
+        "fc6940d5-5be4-5c09-9c4a-d532d26f5278"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 2.3956798329600133,
+      "calls": []
+    },
+    {
+      "id": "multihopqa-301768c2fc47391a",
+      "config": "hops2",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Прометей",
+      "abstained": false,
+      "queries": [
+        "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+        "Ноктюрн. Как называется луна с крепостью легиона в системе мира"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+            "anchor": "Ноктюрн",
+            "mention": "Ноктюрн",
+            "bridge": "Но, как и в случае с остальными примархами, колыбель Вулкана попала на один из удалённых миров. Это оказался мир смерти под названием Ноктюрн.",
+            "selected_chunks": [
+              "57e82bc6-9274-5f89-a1d8-c65a72f46b60"
+            ]
+          },
+          {
+            "query": "Ноктюрн. Как называется луна с крепостью легиона в системе мира",
+            "selected_chunks": [
+              "4074293d-d6fc-5249-991e-c38d117f1adc"
+            ],
+            "proof": "**Примечательные владения:** система Ноктюрн (Ноктюрн Прим, крепость легиона на луне Прометей), Кальдера (протекторат), боевая станция Герионова Глубь (система Атераксис)."
+          }
+        ],
+        "remaining_question": "Ноктюрн. Как называется луна с крепостью легиона в системе мира",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "57e82bc6-9274-5f89-a1d8-c65a72f46b60": [
+            281,
+            423
+          ],
+          "4074293d-d6fc-5249-991e-c38d117f1adc": [
+            1098,
+            1269
+          ]
+        },
+        "extracted_name": "Прометей",
+        "answer_method": "extractive_name"
+      },
+      "context_ids": [
+        "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+        "4074293d-d6fc-5249-991e-c38d117f1adc"
+      ],
+      "cited_ids": [
+        "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+        "4074293d-d6fc-5249-991e-c38d117f1adc"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 0.13825079199159518,
+      "calls": []
+    },
+    {
+      "id": "multihopqa-83a5a0604193008e",
+      "config": "hops2",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Imperial Fists",
+      "abstained": false,
+      "queries": [
+        "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "Имперские Кулаки. Какое англоязычное название носит легион"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+            "anchor": "Имперские Кулаки",
+            "mention": "Имперских Кулаков",
+            "bridge": "**Рогал Дорн** — был примархом легиона Имперских Кулаков, одним из двадцати «сыновей» Императора, которых тот создал на заре Империума, сразу после окончания Эры Раздора.",
+            "selected_chunks": [
+              "3a5e886c-767f-56d9-9348-a9c19776985c"
+            ]
+          },
+          {
+            "query": "Имперские Кулаки. Какое англоязычное название носит легион",
+            "selected_chunks": [
+              "5583a051-637c-5db2-98b2-34f6372150a4"
+            ],
+            "proof": "**Имперские Кулаки** (англ. **Imperial Fists**) — **VII** из первоначальных двадцати легионов космодесанта."
+          }
+        ],
+        "remaining_question": "Имперские Кулаки. Какое англоязычное название носит легион",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "3a5e886c-767f-56d9-9348-a9c19776985c": [
+            205,
+            375
+          ],
+          "5583a051-637c-5db2-98b2-34f6372150a4": [
+            234,
+            341
+          ]
+        },
+        "extracted_name": ""
+      },
+      "context_ids": [
+        "3a5e886c-767f-56d9-9348-a9c19776985c",
+        "5583a051-637c-5db2-98b2-34f6372150a4"
+      ],
+      "cited_ids": [
+        "3a5e886c-767f-56d9-9348-a9c19776985c",
+        "5583a051-637c-5db2-98b2-34f6372150a4"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 3.5680868750205263,
+      "calls": [
+        {
+          "schema": "EvidenceChoice",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 300,
+          "output_tokens": 16
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 563,
+          "output_tokens": 36
+        }
+      ]
+    },
+    {
+      "id": "multihopqa-124d3ed5d41b470c",
+      "config": "hops3-small",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Земля",
+      "abstained": false,
+      "queries": [
+        "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+        "Терра. Как назывался в древности мир"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Как назывался в древности мир, где псайкеры поддерживают Астрономикон?",
+            "anchor": "Терра",
+            "mention": "Терре",
+            "bridge": "**Астрономикон** (Астрономикан) — психический маяк, поддерживаемый псайкерами на Терре.",
+            "selected_chunks": [
+              "711d93c8-8c1e-51fc-bbd9-f982a4019f1d"
+            ]
+          },
+          {
+            "query": "Терра. Как назывался в древности мир",
+            "selected_chunks": [
+              "b36285e1-b1fd-5c1f-bd89-45f53ee4146a"
+            ],
+            "proof": "**Священная Те́рра** (англ. **Sacred Terra**) или известная в древности, как **Земля** (англ. **Earth**) — это Тронный мир Империума Человечества и родная планета человеческой расы."
+          }
+        ],
+        "remaining_question": "Терра. Как назывался в древности мир",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "711d93c8-8c1e-51fc-bbd9-f982a4019f1d": [
+            486,
+            573
+          ],
+          "b36285e1-b1fd-5c1f-bd89-45f53ee4146a": [
+            0,
+            181
+          ]
+        },
+        "extracted_name": "Земля",
+        "answer_method": "extractive_name"
+      },
+      "context_ids": [
+        "711d93c8-8c1e-51fc-bbd9-f982a4019f1d",
+        "b36285e1-b1fd-5c1f-bd89-45f53ee4146a"
+      ],
+      "cited_ids": [
+        "711d93c8-8c1e-51fc-bbd9-f982a4019f1d",
+        "b36285e1-b1fd-5c1f-bd89-45f53ee4146a"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 0.25573650002479553,
+      "calls": []
+    },
+    {
+      "id": "multihopqa-186edbf155ea6cc1",
+      "config": "hops3-small",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Асахейм",
+      "abstained": false,
+      "queries": [
+        "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+        "Фенрис. Как называется населённый мегазауридами континент мира"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Как называется населённый мегазауридами континент мира, куда занесло Лемана Русса?",
+            "anchor": "Фенрис",
+            "mention": "Фенрис",
+            "bridge": "Примарха Космических Волков занесло в ледяной мир смерти Фенрис.",
+            "selected_chunks": [
+              "d8883790-3ef1-5359-b19b-a6cdbb13dbef"
+            ]
+          },
+          {
+            "query": "Фенрис. Как называется населённый мегазауридами континент мира",
+            "selected_chunks": [
+              "057e9ca8-5893-555f-a3c1-5e670d5ac199"
+            ],
+            "proof": "А непостоянные острова, как и огромный северный гранитный массив единственного континента планеты, известного на местном диалекте под именем «Асахейм», являются домом для огромного числа высших хищников — от адаптировавшихся к холоду мегазаурид до плотоядных псевдоприматов, медведей и легендарных фенрисийских волков."
+          }
+        ],
+        "remaining_question": "Фенрис. Как называется населённый мегазауридами континент мира",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "d8883790-3ef1-5359-b19b-a6cdbb13dbef": [
+            269,
+            333
+          ],
+          "057e9ca8-5893-555f-a3c1-5e670d5ac199": [
+            526,
+            844
+          ]
+        },
+        "extracted_name": "Асахейм",
+        "answer_method": "extractive_name"
+      },
+      "context_ids": [
+        "d8883790-3ef1-5359-b19b-a6cdbb13dbef",
+        "057e9ca8-5893-555f-a3c1-5e670d5ac199"
+      ],
+      "cited_ids": [
+        "d8883790-3ef1-5359-b19b-a6cdbb13dbef",
+        "057e9ca8-5893-555f-a3c1-5e670d5ac199"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 0.09416366700315848,
+      "calls": []
+    },
+    {
+      "id": "multihopqa-25d67eb7a2ffe09f",
+      "config": "hops3-small",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Скала",
+      "abstained": false,
+      "queries": [
+        "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+        "Калибан. Как называется опорная крепость ордена, связанная с миром"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Как называется опорная крепость ордена, связанная с миром, на котором оказался Лев Эль’Джонсон?",
+            "anchor": "Калибан",
+            "mention": "Калибане",
+            "bridge": "После того как капсулы с примархами разбросало по Галактике, один из них оказался на Калибане.",
+            "selected_chunks": [
+              "f8961639-e97e-5e39-89da-43db2755d61e"
+            ]
+          },
+          {
+            "query": "Калибан. Как называется опорная крепость ордена, связанная с миром",
+            "selected_chunks": [
+              "fc6940d5-5be4-5c09-9c4a-d532d26f5278"
+            ],
+            "proof": "Все, что осталось от планеты — это гигантский астероид, на котором располагается уцелевший Альдурах — крепость-монастырь Тёмных Ангелов. Она была превращена в мобильную звёздную цитадель, которая в настоящее время является основной базой ордена и известна как **Скала**."
+          }
+        ],
+        "remaining_question": "Калибан. Как называется опорная крепость ордена, связанная с миром",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "f8961639-e97e-5e39-89da-43db2755d61e": [
+            587,
+            681
+          ],
+          "fc6940d5-5be4-5c09-9c4a-d532d26f5278": [
+            378,
+            648
+          ]
+        },
+        "extracted_name": "Скала",
+        "answer_method": "extractive_name"
+      },
+      "context_ids": [
+        "f8961639-e97e-5e39-89da-43db2755d61e",
+        "fc6940d5-5be4-5c09-9c4a-d532d26f5278"
+      ],
+      "cited_ids": [
+        "f8961639-e97e-5e39-89da-43db2755d61e",
+        "fc6940d5-5be4-5c09-9c4a-d532d26f5278"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 0.11423737497534603,
+      "calls": []
+    },
+    {
+      "id": "multihopqa-301768c2fc47391a",
+      "config": "hops3-small",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Прометей",
+      "abstained": false,
+      "queries": [
+        "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+        "Ноктюрн. Как называется луна с крепостью легиона в системе мира"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Как называется луна с крепостью легиона в системе мира, куда попал Вулкан?",
+            "anchor": "Ноктюрн",
+            "mention": "Ноктюрн",
+            "bridge": "Но, как и в случае с остальными примархами, колыбель Вулкана попала на один из удалённых миров. Это оказался мир смерти под названием Ноктюрн.",
+            "selected_chunks": [
+              "57e82bc6-9274-5f89-a1d8-c65a72f46b60"
+            ]
+          },
+          {
+            "query": "Ноктюрн. Как называется луна с крепостью легиона в системе мира",
+            "selected_chunks": [
+              "4074293d-d6fc-5249-991e-c38d117f1adc"
+            ],
+            "proof": "**Примечательные владения:** система Ноктюрн (Ноктюрн Прим, крепость легиона на луне Прометей), Кальдера (протекторат), боевая станция Герионова Глубь (система Атераксис)."
+          }
+        ],
+        "remaining_question": "Ноктюрн. Как называется луна с крепостью легиона в системе мира",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "57e82bc6-9274-5f89-a1d8-c65a72f46b60": [
+            281,
+            423
+          ],
+          "4074293d-d6fc-5249-991e-c38d117f1adc": [
+            1098,
+            1269
+          ]
+        },
+        "extracted_name": "Прометей",
+        "answer_method": "extractive_name"
+      },
+      "context_ids": [
+        "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+        "4074293d-d6fc-5249-991e-c38d117f1adc"
+      ],
+      "cited_ids": [
+        "57e82bc6-9274-5f89-a1d8-c65a72f46b60",
+        "4074293d-d6fc-5249-991e-c38d117f1adc"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 0.12192212499212474,
+      "calls": []
+    },
+    {
+      "id": "multihopqa-83a5a0604193008e",
+      "config": "hops3-small",
+      "dataset": "multihopqa",
+      "status": "ok",
+      "answer": "Imperial Fists",
+      "abstained": false,
+      "queries": [
+        "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+        "Имперские Кулаки. Какое англоязычное название носит легион"
+      ],
+      "diagnostics": {
+        "hops": [
+          {
+            "query": "Какое англоязычное название носит легион, примархом которого был Рогал Дорн?",
+            "anchor": "Имперские Кулаки",
+            "mention": "Имперских Кулаков",
+            "bridge": "**Рогал Дорн** — был примархом легиона Имперских Кулаков, одним из двадцати «сыновей» Императора, которых тот создал на заре Империума, сразу после окончания Эры Раздора.",
+            "selected_chunks": [
+              "3a5e886c-767f-56d9-9348-a9c19776985c"
+            ]
+          },
+          {
+            "query": "Имперские Кулаки. Какое англоязычное название носит легион",
+            "selected_chunks": [
+              "5583a051-637c-5db2-98b2-34f6372150a4"
+            ],
+            "proof": "**Имперские Кулаки** (англ. **Imperial Fists**) — **VII** из первоначальных двадцати легионов космодесанта."
+          }
+        ],
+        "remaining_question": "Имперские Кулаки. Какое англоязычное название носит легион",
+        "stop": "sufficient_evidence",
+        "context_ranges": {
+          "3a5e886c-767f-56d9-9348-a9c19776985c": [
+            205,
+            375
+          ],
+          "5583a051-637c-5db2-98b2-34f6372150a4": [
+            234,
+            341
+          ]
+        },
+        "extracted_name": ""
+      },
+      "context_ids": [
+        "3a5e886c-767f-56d9-9348-a9c19776985c",
+        "5583a051-637c-5db2-98b2-34f6372150a4"
+      ],
+      "cited_ids": [
+        "3a5e886c-767f-56d9-9348-a9c19776985c",
+        "5583a051-637c-5db2-98b2-34f6372150a4"
+      ],
+      "metrics": {
+        "em": 1,
+        "token_f1": 1.0,
+        "doc_mrr": 1.0,
+        "doc_recall@1": 0.5,
+        "doc_precision@1": 1.0,
+        "doc_ndcg@1": 1.0,
+        "doc_recall@3": 1.0,
+        "doc_precision@3": 0.6666666666666666,
+        "doc_ndcg@3": 1.0,
+        "doc_recall@5": 1.0,
+        "doc_precision@5": 0.4,
+        "doc_ndcg@5": 1.0,
+        "doc_recall@10": 1.0,
+        "doc_precision@10": 0.2,
+        "doc_ndcg@10": 1.0,
+        "chunk_mrr": 1.0,
+        "chunk_recall@1": 0.5,
+        "chunk_precision@1": 1.0,
+        "chunk_ndcg@1": 1.0,
+        "chunk_recall@3": 1.0,
+        "chunk_precision@3": 0.6666666666666666,
+        "chunk_ndcg@3": 1.0,
+        "chunk_recall@5": 1.0,
+        "chunk_precision@5": 0.4,
+        "chunk_ndcg@5": 1.0,
+        "chunk_recall@10": 1.0,
+        "chunk_precision@10": 0.2,
+        "chunk_ndcg@10": 1.0,
+        "evidence_recall": 1.0,
+        "joint_evidence_recall": 1,
+        "context_quote_recall": 1.0,
+        "all_context_quotes": 1
+      },
+      "seconds": 3.8311629579984583,
+      "calls": [
+        {
+          "schema": "EvidenceChoice",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 300,
+          "output_tokens": 16
+        },
+        {
+          "schema": "Answer",
+          "calls": 1,
+          "cache_hits": 0,
+          "input_tokens": 563,
+          "output_tokens": 36
+        }
+      ]
+    }
+  ]
+}
