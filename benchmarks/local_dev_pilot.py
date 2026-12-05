@@ -18,8 +18,10 @@ from warhammer.experiment import load_dataset_snapshot, select_examples
 from warhammer.llm import Cache, LLM, LLMError, Model
 from warhammer.metrics import score
 
-MODEL = "qwen2.5-1.5b-instruct-q4_k_m"
-MODELSHA = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+MODELS = {
+    "qwen2.5-1.5b-instruct-q4_k_m": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "qwen2.5-0.5b-instruct-q4_k_m": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+}
 CONFIGS = {
     "baseline": ("baseline-ollama", {}), "naive": ("naive", {}), "hybrid": ("hybrid", {}),
     "rerank15": ("reranking", {}), "hops3": ("multihop", {}), "corrective": ("corrective", {}),
@@ -36,11 +38,13 @@ COMPARISONS = {
 }
 
 
-def design(examples):
+def design(examples, *, baseline_only=False):
     jobs = {}
     for item in select_examples(examples, "dev", 1):
-        for name in PILOT:
+        for name in (("baseline",) if baseline_only else PILOT):
             jobs[name, item.id] = item
+    if baseline_only:
+        return jobs
     for kind, names in COMPARISONS.items():
         for item in select_examples(examples, "dev", None, (kind,)):
             for name in names:
@@ -61,27 +65,29 @@ class MeasuredLLM(LLM):
 async def pilot(args):
     cfg = retrieval_settings(settings())
     metadata, examples = load_dataset_snapshot(args.dataset, file_hash(CHUNKS))
-    jobs = design(examples)
+    jobs = design(examples, baseline_only=args.baseline_only)
     endpoint = f"http://127.0.0.1:{args.port}/v1"
     with urlopen(f"http://127.0.0.1:{args.port}/props", timeout=10) as reply:
         server = json.load(reply)
-    if server["model_alias"] != MODEL or not Path(server["model_path"]).samefile(args.weights):
+    if server["model_alias"] != args.model or not Path(server["model_path"]).samefile(args.weights):
         raise ValueError("The server must load the specified model file and alias")
     if not server["build_info"].startswith(args.server_build + "-"):
         raise ValueError("The running llama.cpp build differs from the requested build")
-    model = Model(endpoint, MODEL, None, None, True, json_schema=True)
+    model = Model(endpoint, args.model, None, None, True, json_schema=True)
     inputs = sorted([*ROOT.glob("warhammer/*.py"), *ROOT.glob("prompts/*.txt"), Path(__file__).resolve()])
     manifest = {
         "dataset_version": metadata["version"], "split": "dev", "corpus_sha256": metadata["corpus_sha256"],
         "model": model.identity(), "weights_sha256": file_hash(args.weights),
         "server_build": server["build_info"], "context_tokens": server["default_generation_settings"]["n_ctx"],
         "slots": server["total_slots"], "seed": server["default_generation_settings"]["params"]["seed"], "temperature": 0, "judge": None,
-        "index": json.loads((args.index / "checkpoint.json").read_text()), "embedding": cfg.embedding.model_dump(),
+        "index": None if args.baseline_only else json.loads((args.index / "checkpoint.json").read_text()),
+        "embedding": None if args.baseline_only else cfg.embedding.model_dump(),
+        "baseline_only": args.baseline_only,
         "retrieval_defaults": cfg.retrieval.model_dump(), "overrides": CONFIGS, "prompt_response_cache": False,
         "assets": {str(path.relative_to(ROOT)): file_hash(path) for path in inputs},
         "design": {kind: [e.id for e in select_examples(examples, "dev", None, (kind,))] for kind in KINDS},
     }
-    if manifest["weights_sha256"] != MODELSHA:
+    if manifest["weights_sha256"] != MODELS[args.model]:
         raise ValueError("Unexpected local model checksum")
     run_id = fingerprint(manifest)
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -93,7 +99,7 @@ async def pilot(args):
         done = {(r["config"], r["id"]) for r in result["rows"]}
         async with MeasuredLLM(Cache(ROOT / ".cache/local-dev-llm.sqlite"), {"local": model}, retries=1) as llm:
             await llm.inspect_model("local")
-            retrieval = setup_retrieval(cfg, args.index)
+            retrieval = None if args.baseline_only else setup_retrieval(cfg, args.index)
             try:
                 for (name, identity), item in jobs.items():
                     if (name, identity) in done:
@@ -117,7 +123,8 @@ async def pilot(args):
                     write_json(args.out, result)
                     print(f"{len(result['rows'])}/{len(jobs)} {name} {item.dataset} {row['status']}", flush=True)
             finally:
-                retrieval.close()
+                if retrieval is not None:
+                    retrieval.close()
 
 
 if __name__ == "__main__":
@@ -126,6 +133,8 @@ if __name__ == "__main__":
     parser.add_argument("--dataset", type=Path, default=ROOT / "benchmarks/reviewed-v2")
     parser.add_argument("--index", type=Path, default=ROOT / "data/index-e5")
     parser.add_argument("--weights", required=True, type=Path)
+    parser.add_argument("--model", choices=list(MODELS), default="qwen2.5-1.5b-instruct-q4_k_m")
+    parser.add_argument("--baseline-only", action="store_true", help="Run one question of each dev kind without retrieval")
     parser.add_argument("--server-build", required=True)
     parser.add_argument("--out", required=True, type=Path)
     asyncio.run(pilot(parser.parse_args()))
