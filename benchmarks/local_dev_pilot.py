@@ -26,6 +26,7 @@ CONFIGS = {
     "baseline": ("baseline-ollama", {}), "naive": ("naive", {}), "hybrid": ("hybrid", {}),
     "rerank15": ("reranking", {}), "hops3": ("multihop", {}), "corrective": ("corrective", {}),
     "rerank5": ("reranking", {"rerank_candidates": 5}), "rerank10": ("reranking", {"rerank_candidates": 10}),
+    "single-article": ("hybrid", {}),
     "hops1": ("multihop", {"max_hops": 1}), "hops2": ("multihop", {"max_hops": 2}),
     "hops3-small": ("multihop", {"context_chars": 3000}),
     "corrective-no-retry": ("corrective", {"corrective_retry": False}),
@@ -62,23 +63,51 @@ class MeasuredLLM(LLM):
                                **{key: count - before[key] for key, count in asdict(usage).items()}})
 
 
+class SingleArticleAssistant(Assistant):
+    """Use the same hybrid pool, restricting context to the first-ranked document."""
+
+    async def hybrid(self, query):
+        hits = await super().hybrid(query)
+        return [hit for hit in hits if hit.chunk.doc_id == hits[0].chunk.doc_id]
+
+
+def dev_design(args, metadata):
+    if metadata["corpus_sha256"] != file_hash(CHUNKS):
+        raise ValueError("Dataset and local corpus differ")
+    if args.fact_numeric_dev:
+        paths = {kind: args.dataset / kind / "dev.jsonl" for kind in ("factqa", "numericqa")}
+        profiles = {kind: ("baseline", "hybrid") for kind in paths}
+        scope = "fact-numeric-dev"
+    elif args.bridge_dev:
+        paths = {"multihopqa": args.bridge_dev}
+        profiles = {"multihopqa": ("single-article", "hybrid", "hops1", "hops2", "hops3", "hops3-small")}
+        scope = "bridge-dev"
+    else:
+        paths = {kind: args.dataset / kind / "dev.jsonl" for kind in ("multihopqa", "hallucinationqa")}
+        profiles = {"multihopqa": ("hops3", "hops1", "hops2", "hops3-small"),
+                    "hallucinationqa": ("corrective", "corrective-no-retry")}
+        scope = "agentic-dev"
+    examples, jobs, hashes = [], {}, {}
+    for kind, path in paths.items():
+        partition = list(read_jsonl(path, Example))
+        if len({e.id for e in partition}) != 5 or len(partition) != 5 or any(
+            e.dataset != kind or e.split != "dev" or e.provenance["corpus_sha256"] != metadata["corpus_sha256"]
+            for e in partition
+        ):
+            raise ValueError(f"Expected five unique dev questions from this corpus in {path}")
+        hashes[kind] = file_hash(path)
+        examples.extend(partition)
+        for name in profiles[kind]:
+            jobs.update({(name, e.id): e for e in partition})
+    return examples, jobs, {"dev_file_sha256": hashes, "comparisons": scope}
+
+
 async def pilot(args):
     cfg = retrieval_settings(settings())
-    if args.agentic_dev:
+    extra = {}
+    if args.agentic_dev or args.fact_numeric_dev or args.bridge_dev:
         metadata = json.loads((args.dataset / "manifest.json").read_text())
-        if metadata["corpus_sha256"] != file_hash(CHUNKS):
-            raise ValueError("Dataset and local corpus differ")
-        examples = []
-        files = {}
-        for kind in ("multihopqa", "hallucinationqa"):
-            path = args.dataset / kind / "dev.jsonl"
-            partition = list(read_jsonl(path, Example))
-            if len(partition) != 5 or any(e.dataset != kind or e.split != "dev" for e in partition):
-                raise ValueError(f"Expected five dev questions in {path}")
-            examples.extend(partition)
-            files[kind] = file_hash(path)
-        configs = ("hops3", "corrective", "corrective-no-retry", "hops1", "hops2", "hops3-small")
-        jobs = {(name, e.id): e for name in configs for e in examples if name in COMPARISONS[e.dataset]}
+        examples, jobs, extra = dev_design(args, metadata)
     else:
         metadata, examples = load_dataset_snapshot(args.dataset, file_hash(CHUNKS))
         jobs = design(examples, baseline_only=args.baseline_only)
@@ -103,8 +132,7 @@ async def pilot(args):
         "assets": {str(path.relative_to(ROOT)): file_hash(path) for path in inputs},
         "design": {kind: [e.id for e in select_examples(examples, "dev", None, (kind,))] for kind in KINDS if any(e.dataset == kind for e in examples)},
     }
-    if args.agentic_dev:
-        manifest.update(dev_file_sha256=files, comparisons="agentic-dev")
+    manifest.update(extra)
     if manifest["weights_sha256"] != MODELS[args.model]:
         raise ValueError("Unexpected local model checksum")
     run_id = fingerprint(manifest)
@@ -123,7 +151,8 @@ async def pilot(args):
                     if (name, identity) in done:
                         continue
                     mode, changes = CONFIGS[name]
-                    assistant = Assistant(mode, llm, retrieval, cfg.retrieval.model_copy(update=changes), model="local")
+                    cls = SingleArticleAssistant if name == "single-article" else Assistant
+                    assistant = cls(mode, llm, retrieval, cfg.retrieval.model_copy(update=changes), model="local")
                     row = {"id": identity, "config": name, "dataset": item.dataset}
                     llm.trace = []
                     start = time.monotonic()
@@ -134,6 +163,12 @@ async def pilot(args):
                                    context_ids=[h.chunk.chunk_id for h in response.context],
                                    cited_ids=[c.chunk_id for c in response.sources],
                                    metrics=score(item, response, has_retrieval=mode != "baseline-ollama"))
+                        if extra:
+                            row["context_spans"] = [
+                                {"chunk_id": h.chunk.chunk_id, "doc_id": h.chunk.doc_id,
+                                 "start": h.chunk.char_start, "end": h.chunk.char_end}
+                                for h in response.context
+                            ]
                     except LLMError as error:
                         row.update(status=error.category, message=str(error))
                     row.update(seconds=time.monotonic() - start, calls=llm.trace)
@@ -154,6 +189,8 @@ if __name__ == "__main__":
     parser.add_argument("--model", choices=list(MODELS), default="qwen2.5-1.5b-instruct-q4_k_m")
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--agentic-dev", action="store_true", help="Repeat the multi-hop and corrective ablations on dev only")
+    scope.add_argument("--fact-numeric-dev", action="store_true", help="Compare baseline and Hybrid on ten dev questions")
+    scope.add_argument("--bridge-dev", type=Path, metavar="JSONL", help="Compare single-article, hybrid and agentic retrieval on five new dev chains")
     scope.add_argument("--baseline-only", action="store_true", help="Run one question of each dev kind without retrieval")
     parser.add_argument("--server-build", required=True)
     parser.add_argument("--out", required=True, type=Path)
