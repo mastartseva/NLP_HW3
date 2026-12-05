@@ -8,7 +8,7 @@ from warhammer.__main__ import CACHE, DATA, setup_retrieval
 from warhammer.assistants import REGISTRY, Assistant
 from warhammer.core import ROOT, settings
 from warhammer.e5 import encoder_profile, retrieval_settings
-from warhammer.llm import Cache, LLM, LLMError, ProviderUnavailable, models
+from warhammer.llm import LOCAL_QWEN, Cache, LLM, LLMError, ProviderUnavailable, RetryLater, models
 
 st.set_page_config(page_title="Warhammer 40K — RAG Research Platform", layout="wide")
 st.html("""<style>
@@ -30,6 +30,10 @@ if stats_file.exists():
             if value is not None:
                 column.metric(label, f"{value:,}".replace(",", "\u202f"))
 
+local_rag = st.toggle("Локальный Qwen для RAG", help=(
+    "Для QA и Compare. Требуется llama-server на этой машине, порт 18083. "
+    "Бейзлайны GPT-OSS и GigaChat используют собственные модели."
+))
 qa, compare, results, debug = st.tabs(["QA Assistant", "Compare", "Benchmark Results", "Debug"])
 
 
@@ -40,11 +44,21 @@ def retrieval_session(config_json):
 
 
 async def run_answer(name, text):
-    aliases = models()
-    aliases[REGISTRY[name].model].credentials()
-    search = retrieval_session(cfg.model_dump_json()) if REGISTRY[name].search else None
+    spec = REGISTRY[name]
+    use_local = bool(local_rag and spec.search)
+    alias = "local" if use_local else spec.model
+    aliases = {"local": LOCAL_QWEN} if use_local else models()
+    aliases[alias].credentials()
+    search = retrieval_session(cfg.model_dump_json()) if spec.search else None
     async with LLM(Cache(CACHE), aliases) as llm:
-        return await Assistant(name, llm, search, cfg.retrieval).answer(text)
+        try:
+            response = await Assistant(name, llm, search, cfg.retrieval, model=alias).answer(text)
+        except RetryLater as error:
+            if use_local and error.category == "connection_error":
+                raise ProviderUnavailable("Нет связи с локальным Qwen. Запустите llama-server на порту 18083") from error
+            raise
+    response.diagnostics["generator"] = aliases[alias].model
+    return response
 
 
 with qa:
@@ -88,7 +102,7 @@ with qa:
         if response:
             st.divider()
             st.subheader(REGISTRY[response.assistant_id].name)
-            st.caption(response.question)
+            st.caption(" · ".join(filter(None, [response.question, response.diagnostics.get("generator")])))
             st.write(response.answer)
             st.caption(f"{response.latency:.2f} с · {response.calls} API-вызовов · "
                        f"{response.cache_hits} из кеша")
@@ -135,7 +149,7 @@ with compare:
                 if isinstance(result, str):
                     st.error(result)
                     continue
-                st.caption(result.question)
+                st.caption(" · ".join(filter(None, [result.question, result.diagnostics.get("generator")])))
                 st.write(result.answer)
                 st.caption(f"{result.latency:.2f} с · {result.calls} API-вызовов · "
                            f"{result.cache_hits} из кеша")
