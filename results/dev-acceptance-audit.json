@@ -1,0 +1,162 @@
+{
+  "split": "dev",
+  "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "documents_sha256": "c52ca928c5034e26ee66e31381cb84dece6f22326f37fdf3a645244b9ea6dd8a",
+  "fresh_search_orders_compared": 15,
+  "rows_recomputed": {
+    "bm25": 5,
+    "dense": 5,
+    "hybrid": 5,
+    "hybrid@5": 5,
+    "hybrid_then_frida@5": 5,
+    "hybrid@10": 5,
+    "hybrid_then_frida@10": 5,
+    "hybrid@15": 5,
+    "hybrid_then_frida@15": 5
+  },
+  "answer_metric_checks": {
+    "reviewed-v2-dev-local.json": {
+      "counts": {
+        "attempts": 96,
+        "answers": 90,
+        "em_and_token_f1": 61,
+        "technical_errors": 6,
+        "binary_abstentions_checked": 19,
+        "numeric_answers": 6
+      },
+      "unique_questions": {
+        "factqa": 1,
+        "retrievalqa": 5,
+        "hallucinationqa": 5,
+        "multihopqa": 5,
+        "numericqa": 1
+      }
+    },
+    "reviewed-v2-dev-small.json": {
+      "counts": {
+        "attempts": 5,
+        "answers": 4,
+        "em_and_token_f1": 2,
+        "technical_errors": 1,
+        "binary_abstentions_checked": 1,
+        "numeric_answers": 1
+      },
+      "unique_questions": {
+        "factqa": 1,
+        "retrievalqa": 1,
+        "hallucinationqa": 1,
+        "multihopqa": 1,
+        "numericqa": 1
+      }
+    },
+    "reviewed-v2-agentic-dev.json": {
+      "counts": {
+        "attempts": 30,
+        "answers": 30,
+        "em_and_token_f1": 20,
+        "binary_abstentions_checked": 8
+      },
+      "unique_questions": {
+        "multihopqa": 5,
+        "hallucinationqa": 5
+      }
+    }
+  },
+  "multihop_exact": {
+    "before": 0,
+    "after": 5
+  },
+  "multihop_joint_evidence_after": 5,
+  "one_article_witnesses": [
+    {
+      "question_id": "multihopqa-124d3ed5d41b470c",
+      "answer": "Земля",
+      "article": "Терра",
+      "doc_id": "d97bd658-6500-517d-a5c4-7877c942a873",
+      "spans": [
+        {
+          "start": 5677,
+          "end": 5770,
+          "quote": "Палата Астрономикона, где десять тысяч псайкеров поддерживают маяк ценой своих жизненных сил."
+        },
+        {
+          "start": 50,
+          "end": 86,
+          "quote": "известная в древности, как **Земля**"
+        }
+      ]
+    },
+    {
+      "question_id": "multihopqa-186edbf155ea6cc1",
+      "answer": "Асахейм",
+      "article": "Фенрис",
+      "doc_id": "d04b11f7-034b-5a58-80e7-e1637b0a6e0c",
+      "spans": [
+        {
+          "start": 562,
+          "end": 629,
+          "quote": "Именно на этот мир приземлилась капсула с примархом Леманом Руссом."
+        },
+        {
+          "start": 7160,
+          "end": 7339,
+          "quote": "единственного континента планеты, известного на местном диалекте под именем «Асахейм», являются домом для огромного числа высших хищников — от адаптировавшихся к холоду мегазаурид"
+        }
+      ]
+    },
+    {
+      "question_id": "multihopqa-25d67eb7a2ffe09f",
+      "answer": "Скала",
+      "article": "Тёмные Ангелы",
+      "doc_id": "fa424f67-a607-5347-a04b-baadf3e2fc65",
+      "spans": [
+        {
+          "start": 5274,
+          "end": 5448,
+          "quote": "Капсулу одного из примархов, который позже станет известен как Лион Эль’Джонсон, выбросило на изолированную планету к северу от Ока Ужаса — мир смерти, известный как Калибан."
+        },
+        {
+          "start": 3559,
+          "end": 3616,
+          "quote": "в таинственной крепости на астероиде под названием Скала."
+        }
+      ]
+    },
+    {
+      "question_id": "multihopqa-301768c2fc47391a",
+      "answer": "Прометей",
+      "article": "Саламандры",
+      "doc_id": "d10c0ba2-b337-5347-9aca-38c2604818e8",
+      "spans": [
+        {
+          "start": 10615,
+          "end": 10706,
+          "quote": "Младенец Вулкан, подобно пылающей комете, упал среди закаленных и выносливых людей Ноктюрна"
+        },
+        {
+          "start": 1127,
+          "end": 1192,
+          "quote": "система Ноктюрн (Ноктюрн Прим, крепость легиона на луне Прометей)"
+        }
+      ]
+    },
+    {
+      "question_id": "multihopqa-83a5a0604193008e",
+      "answer": "Imperial Fists",
+      "article": "Имперские Кулаки",
+      "doc_id": "3fb9fb48-2c37-5d1f-859c-3d7378ee4e0e",
+      "spans": [
+        {
+          "start": 805,
+          "end": 839,
+          "quote": "их примарха, могучего Рогала Дорна"
+        },
+        {
+          "start": 234,
+          "end": 281,
+          "quote": "**Имперские Кулаки** (англ. **Imperial Fists**)"
+        }
+      ]
+    }
+  ]
+}

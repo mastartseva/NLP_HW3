@@ -125,12 +125,12 @@ class Assistant:
         self.retrieval = retrieval
         self.cfg = cfg
 
-    async def answer(self, question: str) -> Response:
+    async def answer(self, question: str, *, usage: Usage | None = None) -> Response:
         question = question.strip()
         if not 1 <= len(question) <= 600:
             raise ValueError("Длина вопроса должна быть от 1 до 600 символов")
         start = time.perf_counter()
-        usage = Usage()
+        usage = Usage() if usage is None else usage
         queries, retrieved, context, diagnostics = [], [], [], {}
         if self.spec.search is None:
             answer = await self.llm.complete(self.spec.model, prompt("baseline"), {"question": question},

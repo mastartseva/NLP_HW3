@@ -93,7 +93,7 @@ def arguments():
     run.add_argument("--per-kind", type=positive)
     run.add_argument("--index", type=Path, default=INDEX)
     run.add_argument("--judge", choices=["primary", "none"], default="primary")
-    run.add_argument("--calibration", type=fraction, default=0.)
+    run.add_argument("--calibration", type=fraction, help="Доля ответов для второго судьи (0.2 для --final, иначе 0)")
     run.add_argument("--out", type=Path, default=DATA / "results")
     review = commands.add_parser("human-review", help="Экспорт слепой разметки или отчёт о согласии")
     review.add_argument("--run", required=True, type=Path)
@@ -151,6 +151,10 @@ async def generation(cfg, args):
 
 
 async def benchmark(cfg, args):
+    if args.calibration is None:
+        args.calibration = .2 if args.final else 0.
+    if args.final and args.calibration <= 0:
+        raise ValueError("Для --final укажите положительную долю второго судьи через --calibration")
     if args.assistants is None:
         args.assistants = list(REGISTRY) if args.final else ["baseline-groq", "baseline-cloudru", "naive", "hybrid", "reranking"]
     if args.final and (args.split != "test" or args.per_kind or args.kind or set(args.assistants) != set(REGISTRY)
@@ -199,7 +203,9 @@ async def benchmark(cfg, args):
                     summary = report(store.rows(info["id"]), info, out)
             pending = sum(row["pending"] for row in summary)
             show({"run": info["id"], "path": str(out),
-                  "complete": sum(row["complete"] for row in summary), "pending": pending})
+                  "complete": sum(row["complete"] for row in summary), "pending": pending,
+                  "retryable_pending": sum(row["retryable_pending"] for row in summary),
+                  "content_filtered": sum(row["content_filtered"] for row in summary)})
             return 3 if pending else 0
         except Timeout as exc:
             raise ValueError(f"Этот прогон уже выполняется: {exc.lock_file}") from exc

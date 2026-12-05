@@ -31,6 +31,10 @@ def test_answer_and_retrieval_metrics():
 def test_numeric_metrics():
     assert numeric_value("−1 234,5 лет")[0] == -1234.5
     assert numeric_value("12-й поход")[0] == 12
+    assert numeric_value("X")[0] == 10
+    assert numeric_value("Ответ: VI-й легион")[0] == 6
+    assert numeric_value("I have no evidence")[0] is None
+    assert numeric_value("IIII")[0] is None
     assert numeric_value("789.М35")[0] == 789
     assert numeric_value("В сведениях пробел")[0] is None
     assert has_unit("лет после войны", "год|года|лет")
@@ -564,3 +568,142 @@ def test_full_e5_dev_workflow(monkeypatch, tmp_path):
                 assert len(list(csv.DictReader(source))) == count
     finally:
         retrieval.close()
+
+
+def test_partial_judgment_and_attempt_cost_survive_retries(tmp_path):
+    from warhammer.llm import models
+
+    class WithFailures(MockLLM):
+        def __init__(self):
+            super().__init__()
+            self.aliases = models()
+            self.failures = ["groq", "groq120"]
+
+        async def complete(self, alias, system, payload, usage, schema, **kwargs):
+            if self.failures and alias == self.failures[0]:
+                self.failures.pop(0)
+                usage.calls += 1
+                usage.input_tokens += 7
+                raise RetryLater("quota")
+            return await super().complete(alias, system, payload, usage, schema, **kwargs)
+
+    cfg = settings()
+    llm = WithFailures()
+    run = {"id": "cost-audit", "judge": "primary", "assistant_ids": ["baseline-groq"],
+           "example_counts": {"factqa": 1}, "calibration_fraction": 1}
+    store = Run(tmp_path / "audit.sqlite")
+
+    def resume():
+        asyncio.run(evaluate(llm, cfg, None, store, run, [FACT]))
+        summary, = report(store.rows(run["id"]), run, tmp_path)
+        return summary
+
+    failed_answer = resume()
+    assert failed_answer["calls"] == 1 and failed_answer["input_tokens"] == 7
+    partial = resume()
+    assert (partial["complete"], partial["answered"], partial["judged"], partial["calibration_n"]) == (0, 1, 1, 0)
+    assert partial["accuracy"] == partial["em"] == 1
+    assert partial["calls"] == partial["judge_calls"] == 2
+    assert partial["judge_input_tokens"] == 7
+    complete = resume()
+    assert complete["complete"] == complete["calibration_n"] == 1
+    assert complete["calls"] == 2 and complete["judge_calls"] == 3
+    assert resume() == complete
+
+
+def test_full_matrix_exports_and_resumes_using_synthetic_dev_ids(tmp_path):
+    import csv
+    from warhammer.core import read_jsonl, write_json
+    from warhammer.datasets import Example, KINDS
+    from warhammer.experiment import blind_reviews
+    from warhammer.llm import models
+
+    examples = []
+    for kind in KINDS:
+        template = next(read_jsonl(ROOT / f"benchmarks/reviewed-v2/{kind}/dev.jsonl", Example))
+        examples.extend(template.model_copy(update={"id": f"synthetic-{kind}-{i}"}) for i in range(10))
+    info = {"id": "synthetic", "judge": "primary", "assistant_ids": list(REGISTRY),
+            "example_counts": {kind: 10 for kind in KINDS}, "calibration_fraction": .2}
+    write_json(tmp_path / "manifest.json", info)
+    llm = MockLLM()
+    llm.aliases = models()
+    store = Run(tmp_path / "observations.sqlite3")
+    asyncio.run(evaluate(llm, settings(), MockRetrieval(), store, info, examples))
+    calls = len(llm.schemas)
+    asyncio.run(evaluate(llm, settings(), MockRetrieval(), store, info, examples))
+    assert len(llm.schemas) == calls
+    rows = store.rows(info["id"])
+    summaries = report(rows, info, tmp_path)
+    assert len({(r["assistant_id"], r["example"]) for r in rows}) == 350
+    assert len(summaries) == 35 and all(r["complete"] == r["judged"] == 10 and r["calibration_n"] == 2 for r in summaries)
+    for filename, count in (("observations.csv", 350), ("quality.csv", 7), ("rag-diagnostics.csv", 10)):
+        with (tmp_path / filename).open() as stream:
+            assert len(list(csv.DictReader(stream))) == count
+    blind, lookup = blind_reviews(tmp_path, 2)
+    assert len(blind) == len(lookup) == 70
+    assert all(row["human_correctness"] is None and "assistant" not in row for row in blind)
+
+
+def test_default_search_explains_how_to_use_the_released_index(monkeypatch, tmp_path, request):
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+
+    # This scenario starts with a cold process, after other AppTests may have cached a retriever.
+    st.cache_resource.clear()
+    request.addfinalizer(st.cache_resource.clear)
+    monkeypatch.setenv("WARHAMMER_ENCODER", "frida")
+    monkeypatch.setattr("warhammer.__main__.DATA", tmp_path)
+
+    def incomplete(config):
+        raise ValueError("Индекс ещё не завершён")
+
+    monkeypatch.setattr("warhammer.__main__.setup_retrieval", incomplete)
+    app = AppTest.from_file(ROOT / "app.py", default_timeout=15).run()
+    app.text_area[0].input("Как называется планета?")
+    next(b for b in app.button if b.label == "Найти источники без LLM").click().run()
+    assert not app.exception
+    assert any("Индекс ещё не завершён" in error.value for error in app.error)
+    assert any("WARHAMMER_ENCODER=e5" in caption.value for caption in app.caption)
+
+
+def test_generated_candidates_preserve_expected_behavior_after_resume(tmp_path):
+    from warhammer.core import read_jsonl, write_jsonl
+    from warhammer.datasets import KINDS, Review, generate
+    from warhammer.llm import models
+
+    class FixtureGenerator:
+        aliases = models()
+        calls = 0
+
+        async def complete(self, alias, system, payload, usage, schema, **kwargs):
+            self.calls += 1
+            usage.calls += 1
+            if schema is Review:
+                return Review(accepted=True, unambiguous=True, evidence_correct=True, dataset_fit=True,
+                              needs_multiple_sources=True, reason="fixture")
+            kind = payload["dataset"]
+            evidence = [Evidence(chunk_id=item["chunk_id"], quote=item["text"][:25]) for item in payload["sources"]]
+            questions = {"factqa": "В каком мире есть отмеченная в источнике база?",
+                         "retrievalqa": "Откуда взяты сведения о родном мире?",
+                         "numericqa": "Сколько миров перечисляет источник?",
+                         "hallucinationqa": "Когда база переехала в другую галактику?",
+                         "multihopqa": "Какие названия связаны двумя свидетельствами?"}
+            return Draft(question=questions[kind], gold_answer="fixture", evidence=evidence,
+                         gold_number=2 if kind == "numericqa" else None,
+                         label="false_premise" if kind == "hallucinationqa" else "answerable",
+                         explanation="Первая предпосылка противоречит источнику.",
+                         reasoning_steps=["Определить мир", "Прочитать название базы"], gold_points=["Мир", "База"])
+
+    chunks = tmp_path / "chunks.jsonl"
+    text = "Источник содержит сведения о расположении базы в этом мире. " * 3
+    write_jsonl(chunks, [CHUNK.model_copy(update={"doc_id": str(i), "chunk_id": str(i), "text": text,
+                                                 "char_end": len(text)}) for i in (1, 2)])
+    llm = FixtureGenerator()
+    out = tmp_path / "generated"
+    for _ in range(2):
+        asyncio.run(generate(llm, chunks, out, settings().benchmark, 1, "synthetic"))
+    assert llm.calls == 2 * len(KINDS)
+    rows = list(read_jsonl(out / "generation.jsonl"))
+    assert len(rows) == len(KINDS) and all(row["accepted"] for row in rows)
+    question = next(row["example"] for row in rows if row["dataset"] == "hallucinationqa")
+    assert question["provenance"]["expected_behavior"] == "correct" and not question["should_abstain"]

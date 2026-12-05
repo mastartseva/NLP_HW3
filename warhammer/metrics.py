@@ -5,6 +5,7 @@ from collections import Counter
 from pydantic import BaseModel, Field, model_validator
 
 from .assistants import context_payload
+from .datasets import read_literal
 from .llm import InvalidLLMOutput, Usage, prompt
 from .retrieval import terms
 
@@ -54,9 +55,22 @@ def retrieval_metrics(ranked, gold, ks=(1, 3, 5, 10)):
 NUMBER = re.compile(r"(?<![\w/.,])[-+−]?\d+(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d+)?(?![\w/]|[.,]\d)")
 
 
+# Standalone Roman ordinals also occur in the corpus, e.g. X for the Tenth Legion.
+ROMAN_ANSWER = re.compile(
+    r"^\s*(?:(?i:ответ)\s*[:—-]\s*)?(?P<number>[IVXLCDM]+)"
+    r"(?=\s*[.!]?\s*$|[-‑](?i:й|ый|ой)\b|\s+(?i:легион|поход|век|номер)\b)"
+)
+
+
 def numeric_value(answer):
     # Take the first numeric value; prompts put the result before explanations.
     clean = answer.replace("**", "").replace("`", "")
+    roman = ROMAN_ANSWER.match(clean)
+    if roman:
+        try:
+            return read_literal(roman["number"]), clean[roman.end():].strip()
+        except ValueError:
+            pass
     match = NUMBER.search(clean)
     if match:
         value = re.sub(r"\s", "", match[0]).replace(",", ".").replace("−", "-")
