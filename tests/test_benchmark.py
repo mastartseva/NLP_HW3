@@ -534,7 +534,7 @@ def test_full_e5_dev_workflow(monkeypatch, tmp_path):
 
     monkeypatch.setenv("WARHAMMER_ENCODER", "e5")
     cfg = retrieval_settings(settings())
-    _, rows = load_dataset_snapshot(ROOT / "benchmarks/candidate-v2", file_hash(CHUNKS))
+    _, rows = load_dataset_snapshot(ROOT / "benchmarks/reviewed-v2", file_hash(CHUNKS))
     examples = select_examples(rows, "dev", 1)
     retrieval = setup_retrieval(cfg, ROOT / "data/index-e5")
     monkeypatch.setattr("warhammer.__main__.setup_retrieval", lambda _: retrieval)

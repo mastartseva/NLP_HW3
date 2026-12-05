@@ -143,7 +143,7 @@ def render_results():
     reports_dir = DATA / "results"
     paths = sorted(reports_dir.rglob("summary.json"))
     available_splits = {}
-    candidate_dev = ROOT / "results/candidate-v2-retrieval-dev-e5.json"
+    candidate_dev = ROOT / "results/reviewed-v2-retrieval-dev-e5.json"
     if encoder_profile() == "e5" and candidate_dev.is_file():
         available_splits["Набор v2 · dev"] = candidate_dev
     for split in ("dev", "test"):
@@ -175,8 +175,24 @@ def render_results():
         st.dataframe(rows, hide_index=True)
         chart = pd.DataFrame(rows).pivot(index="Поиск", columns="Уровень", values="Recall@5")
         st.bar_chart(chart, y_label="Recall@5")
+    pilot_path = ROOT / "results/reviewed-v2-dev-comparison.csv"
+    if pilot_path.is_file():
+        with st.expander("Локальный dev-пилот Qwen2.5"):
+            groups = {"Пять общих вопросов": "pilot", "RetrievalQA": "retrievalqa",
+                      "MultiHopQA": "multihopqa", "HallucinationQA": "hallucinationqa"}
+            group = st.radio("Сравнение конфигураций", list(groups), horizontal=True)
+            frame = pd.read_csv(pilot_path)
+            columns = {"model": "Модель", "config": "Конфигурация", "attempted": "Попыток",
+                       "editorial_correct": "Верных ответов", "errors": "Ошибок формата",
+                       "median_seconds_attempted": "Медиана, с", "requests": "Вызовов LLM"}
+            st.dataframe(frame.loc[frame["group"] == groups[group], list(columns)].rename(columns=columns),
+                         width="stretch", hide_index=True)
+            st.caption("Каждая конфигурация получила те же пять dev-вопросов в своей группе. "
+                       "Правильность проверена по тексту ответа и эталону.")
+            st.download_button("Скачать все сравнения в CSV", pilot_path.read_bytes(),
+                               file_name=pilot_path.name, mime="text/csv")
     if not paths:
-        st.info("Сохранённых прогонов ассистентов пока нет.")
+        st.info("В локальном каталоге пока нет отчётов команды benchmark.")
     else:
         pick = st.selectbox("Прогон", paths, format_func=lambda path: str(path.parent.relative_to(reports_dir)))
         entries = json.loads(pick.read_text())
