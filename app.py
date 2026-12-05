@@ -74,6 +74,9 @@ with qa:
                     st.warning(f"{error}. Для локального поиска выберите «Найти источники без LLM».")
                 except (LLMError, OSError, ValueError, RuntimeError) as error:
                     st.error(str(error))
+                    if encoder_profile() == "e5" and not (DATA / "index-e5/checkpoint.json").is_file():
+                        st.link_button("Скачать готовый индекс E5 и корпус",
+                                       "https://github.com/mastartseva/NLP_HW3/releases/tag/e5-index-v1")
         response = st.session_state.get("response")
         local_search = st.session_state.get("local_search")
         if local_search:
@@ -143,7 +146,7 @@ def render_results():
     reports_dir = DATA / "results"
     paths = sorted(reports_dir.rglob("summary.json"))
     available_splits = {}
-    candidate_dev = ROOT / "results/reviewed-v2-retrieval-dev-e5.json"
+    candidate_dev = ROOT / "results/full-index-e5-dev.json"
     if encoder_profile() == "e5" and candidate_dev.is_file():
         available_splits["Набор v2 · dev"] = candidate_dev
     for split in ("dev", "test"):
@@ -166,6 +169,10 @@ def render_results():
         embed = run.get("embedding")
         if embed:
             st.caption(f"Векторная модель · {embed['model']}")
+        checks = run.get("exact_dense")
+        if checks:
+            st.caption(f"Для {len(checks)} запросов оценки первой десятки сверены с полным перебором "
+                       f"{checks[0]['compared']:,} векторов.".replace(",", " "))
         rows = []
         for method, values in run["summary"].items():
             for namespace, level in [("doc", "Документы"), ("chunk", "Чанки")]:
@@ -175,6 +182,21 @@ def render_results():
         st.dataframe(rows, hide_index=True)
         chart = pd.DataFrame(rows).pivot(index="Поиск", columns="Уровень", values="Recall@5")
         st.bar_chart(chart, y_label="Recall@5")
+    frida_path = ROOT / "results/frida-candidates-dev.json"
+    if frida_path.is_file():
+        with st.expander("Что изменилось после переранжирования FRIDA"):
+            frida_run = json.loads(frida_path.read_text())
+            st.caption(f"RetrievalQA dev · {frida_run['questions']} вопросов. "
+                       "Гибрид BM25 и E5 ищет по полному корпусу. FRIDA меняет порядок кандидатов.")
+            pairs = []
+            for depth in frida_run["candidate_depths"]:
+                for method, label in (("hybrid", "BM25 + E5"), ("hybrid_then_frida", "С FRIDA")):
+                    scores = frida_run["groups"][f"{method}@{depth}"]["summary"]
+                    pairs.append({"Кандидатов": depth, "Поиск": label, "Recall@5 статей": scores["doc_recall@5"],
+                                  "Recall@5 фрагментов": scores["chunk_recall@5"], "MRR статей": scores["doc_mrr"]})
+            st.dataframe(pairs, width="stretch", hide_index=True)
+            st.download_button("Скачать ранги до и после FRIDA", frida_path.read_bytes(),
+                               file_name=frida_path.name, mime="application/json")
     pilot_path = ROOT / "results/reviewed-v2-dev-comparison.csv"
     if pilot_path.is_file():
         with st.expander("Локальный dev-пилот Qwen2.5"):

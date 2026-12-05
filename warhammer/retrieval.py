@@ -39,9 +39,12 @@ class Frida:
         self.torch = torch
         self.cfg = cfg
         torch.set_num_threads(min(4, torch.get_num_threads()))
-        self.device = "mps" if cfg.device == "auto" and torch.backends.mps.is_available() else cfg.device
+        self.device = cfg.device
         if self.device == "auto":
-            self.device = "cpu"
+            if torch.backends.mps.is_available():
+                self.device = "mps"
+            else:
+                self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.lock = threading.Lock()
         self.tokenizer = tokenizer_for(cfg)
         name, kwargs = model_location(cfg)
