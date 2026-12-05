@@ -1,7 +1,7 @@
 import asyncio
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pydantic import BaseModel, Field
 
@@ -108,9 +108,11 @@ def citation_validator(size):
 
 
 class Assistant:
-    def __init__(self, name, llm, retrieval, cfg):
+    def __init__(self, name, llm, retrieval, cfg, *, model=None):
         self.name = name
         self.spec = (REGISTRY | OPTIONAL)[name]
+        if model is not None:
+            self.spec = replace(self.spec, model=model)
         self.llm = llm
         self.retrieval = retrieval
         self.cfg = cfg
@@ -124,7 +126,7 @@ class Assistant:
         queries, retrieved, context, diagnostics = [], [], [], {}
         if self.spec.search is None:
             answer = await self.llm.complete(self.spec.model, prompt("baseline"), {"question": question},
-                                             usage, Answer, validate=citation_validator(0))
+                                             usage, Answer, validate=citation_validator(0), citation_count=0)
         else:
             retrieved, queries, diagnostics = await self.retrieve(question, usage)
             context = self.fit_context(retrieved, diagnostics.get("evidence_windows"))
