@@ -4,7 +4,7 @@ from collections import defaultdict
 import numpy as np
 
 from .core import Chunk, file_hash, read_jsonl
-from .experiment import load_dataset_snapshot, select_examples
+from .experiment import check_split_access, load_dataset_snapshot, select_examples
 from .metrics import retrieval_metrics
 from .retrieval import BM25
 
@@ -12,6 +12,7 @@ from .retrieval import BM25
 def run_search_eval(dataset, chunks_file, split, limit, k, retriever=None):
     corpus_sha = file_hash(chunks_file)
     dataset_meta, rows = load_dataset_snapshot(dataset, corpus_sha)
+    check_split_access(dataset_meta, split)
     examples = select_examples(rows, split, limit, ("retrievalqa",))
     bm25 = retriever.bm25 if retriever else BM25(list(read_jsonl(chunks_file, Chunk)))
     searches = {"bm25": bm25.search}

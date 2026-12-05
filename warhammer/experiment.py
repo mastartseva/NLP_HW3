@@ -1,21 +1,22 @@
 import hashlib
 import json
 import logging
+import math
 import sqlite3
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
 
 from .assistants import OPTIONAL, REGISTRY, Assistant
-from .core import ROOT, Response, canonical, file_hash, fingerprint, read_jsonl, write_json
+from .core import ROOT, Response, canonical, file_hash, fingerprint, read_jsonl, write_json, write_jsonl
 from .datasets import Example, KINDS
-from .llm import InvalidLLMOutput, LLMError, RetryLater, Usage
+from .llm import ContentFiltered, InvalidLLMOutput, LLMError, RetryLater, Usage
 from .metrics import Judgment, judge, ratio, score
 
 SUMMARY_FIELDS = {
-    "factqa": "accuracy", "retrievalqa": "doc_mrr", "hallucinationqa": "hallucination_rate",
-    "multihopqa": "point_f1", "numericqa": "numeric_em",
+    "factqa": "accuracy", "retrievalqa": "accuracy", "hallucinationqa": "hallucination_rate",
+    "multihopqa": "accuracy", "numericqa": "numeric_em",
 }
 
 
@@ -80,6 +81,11 @@ def load_dataset_snapshot(path, corpus_sha):
     return metadata, rows
 
 
+def check_split_access(metadata, split):
+    if split == "test" and metadata.get("status") == "candidate":
+        raise ValueError("Оценка test закрыта до ревью набора и выпуска status=released")
+
+
 def select_examples(rows, split, maximum, kinds=KINDS):
     selected = []
     for kind in kinds:
@@ -90,9 +96,9 @@ def select_examples(rows, split, maximum, kinds=KINDS):
     return selected
 
 
-def manifest(cfg, examples, split, corpus_sha, indexes, llm, assistants, judge_mode, calibration):
-    assets = sorted([ROOT / "requirements.txt", *ROOT.glob("prompts/*.txt"), *ROOT.glob("warhammer/*.py")])
-    result = {"config": cfg.model_dump(mode="json"), "split": split, "examples": [x.id for x in examples],
+def manifest(cfg, examples, split, corpus_sha, indexes, llm, assistants, judge_mode, calibration, snapshot_version=None):
+    assets = sorted([*ROOT.glob("requirements*.txt"), *ROOT.glob("prompts/*.txt"), *ROOT.glob("warhammer/*.py")])
+    result = {"dataset_version": snapshot_version, "config": cfg.model_dump(mode="json"), "split": split, "examples": [x.id for x in examples],
               "dataset_sha256": fingerprint([x.model_dump(mode="json") for x in examples]),
               "corpus_sha256": corpus_sha, "index": indexes, "assistant_ids": assistants,
               "models": {key: spec.identity() for key, spec in llm.aliases.items()},
@@ -101,14 +107,24 @@ def manifest(cfg, examples, split, corpus_sha, indexes, llm, assistants, judge_m
     return {**result, "id": fingerprint(result)[:24]}
 
 
+def calibration_examples(examples, seed, fraction):
+    selected = set()
+    for kind in KINDS:
+        group = [item.id for item in examples if item.dataset == kind]
+        group.sort(key=lambda key: hashlib.sha256(f"{seed}/{key}".encode()).digest())
+        selected.update(group[:math.ceil(fraction * len(group))])
+    return selected
+
+
 async def evaluate(llm, cfg, retrieval, store, metadata, examples):
     run_id = metadata["id"]
+    calibration = calibration_examples(examples, cfg.benchmark.seed, metadata["calibration_fraction"])
     blocked = set()
     for dataset in KINDS:
         for example in (item for item in examples if item.dataset == dataset):
             for name in metadata["assistant_ids"]:
                 row = store.get(run_id, name, example.id)
-                if row.get("status") == "complete":
+                if row.get("status") in {"complete", "content_filtered"}:
                     continue
                 row.update(assistant_id=name, dataset=dataset, example=example.id,
                            question=example.question, gold_answer=example.gold_answer, status="partial")
@@ -135,9 +151,7 @@ async def evaluate(llm, cfg, retrieval, store, metadata, examples):
                         row.update(judge=verdict.model_dump(mode="json"), judge_usage=vars(usage))
                         store.save(run_id, name, example.id, row)
                     stage = "alternate_judge"
-                    seed = hashlib.sha256(f"{cfg.benchmark.seed}/{example.id}".encode()).digest()
-                    calibration = int.from_bytes(seed[:8], "big") / 2**64 < metadata["calibration_fraction"]
-                    if calibration and verdict and "alternate_judge" not in row:
+                    if example.id in calibration and verdict and "alternate_judge" not in row:
                         alias = cfg.benchmark.alternate_judge
                         if alias in blocked:
                             continue
@@ -151,14 +165,16 @@ async def evaluate(llm, cfg, retrieval, store, metadata, examples):
                     row.update(status="complete", metrics=score(example, response, verdict, spec.search is not None))
                     row.pop("error", None)
                 except LLMError as exc:
-                    row["error"] = {"stage": stage, "message": str(exc)}
+                    row["error"] = {"stage": stage, "category": exc.category, "message": str(exc)}
+                    if isinstance(exc, ContentFiltered):
+                        row["status"] = "content_filtered"
                     if isinstance(exc, RetryLater):
                         if exc.retry_after is not None:
                             row["error"]["retry_after_seconds"] = exc.retry_after
                         blocked.add(alias)
                         logging.warning("%s; %s пока пропущен, остальные маршруты продолжают работу", exc, alias)
                     store.save(run_id, name, example.id, row)
-                    if not isinstance(exc, (InvalidLLMOutput, RetryLater)):
+                    if not isinstance(exc, (InvalidLLMOutput, RetryLater, ContentFiltered)):
                         raise
                     continue
                 store.save(run_id, name, example.id, row)
@@ -202,6 +218,11 @@ def report(rows, metadata, out: Path):
             summary.append({"assistant": name, "dataset": dataset, "mode": metadata["judge"], "expected": total,
                             "complete": len(completed), "answered": len(responses),
                             "pending": total - len(completed), "success_ratio": ratio(len(completed), total),
+                            "judged": sum("judge" in r for r in completed),
+                            "judge_incorrect": sum(r.get("judge", {}).get("correctness") == 0 for r in completed),
+                            "error_categories": dict(Counter(r["error"].get("category", "unclassified")
+                                                             for r in entries if r.get("error"))),
+                            "content_filtered": sum(r["status"] == "content_filtered" for r in entries),
                             "errors": sum(bool(r.get("error")) for r in entries),
                             "latency_mean": float(np.mean(latencies)) if latencies else None,
                             "latency_median": float(np.median(latencies)) if latencies else None,
@@ -217,7 +238,8 @@ def report(rows, metadata, out: Path):
                             "metric_counts": counts, **averages})
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / "summary.json", summary)
-    fields = [("FactQA Accuracy", "factqa", "accuracy"), ("Retrieval MRR (doc)", "retrievalqa", "doc_mrr"),
+    fields = [("FactQA Accuracy", "factqa", "accuracy"), ("RetrievalQA Accuracy", "retrievalqa", "accuracy"),
+              ("MultiHop Accuracy", "multihopqa", "accuracy"), ("Retrieval MRR (doc)", "retrievalqa", "doc_mrr"),
               ("Hallucination Rate", "hallucinationqa", "hallucination_rate"),
               ("MultiHop F1", "multihopqa", "point_f1"), ("MultiHop Exact Match", "multihopqa", "em"),
               ("MultiHop Joint Evidence Recall", "multihopqa", "joint_evidence_recall"),
@@ -226,8 +248,33 @@ def report(rows, metadata, out: Path):
                                               if r["assistant"] == name and r["dataset"] == kind), None)
                                    for label, kind, metric in fields}}
             for name in metadata["assistant_ids"]]
+    quality_columns = ["assistant", "FactQA Accuracy", "RetrievalQA Accuracy", "Hallucination Rate",
+                       "MultiHop Accuracy", "Numeric EM"]
+    pd.DataFrame(wide, columns=quality_columns).to_csv(out / "quality.csv", index=False, na_rep="N/A")
     pd.DataFrame(wide).to_csv(out / "comparison.csv", index=False, na_rep="N/A")
+    diagnostics = []
+    for name in metadata["assistant_ids"]:
+        if not (REGISTRY | OPTIONAL)[name].search:
+            continue
+        by_kind = {entry["dataset"]: entry for entry in summary if entry["assistant"] == name}
+        for kind, keys in (("retrievalqa", ("doc_recall@5", "doc_mrr")),
+                           ("multihopqa", ("evidence_recall", "joint_evidence_recall"))):
+            if kind in by_kind:
+                entry = by_kind[kind]
+                diagnostics.append({"assistant": name, "dataset": kind, "complete": entry["complete"],
+                                    "expected": entry["expected"], "latency_mean": entry["latency_mean"],
+                                    **{key: entry.get(key) for key in keys}})
+    pd.DataFrame(diagnostics, columns=["assistant", "dataset", "complete", "expected", "doc_recall@5",
+                                      "doc_mrr", "evidence_recall", "joint_evidence_recall",
+                                      "latency_mean"]).to_csv(out / "rag-diagnostics.csv", index=False, na_rep="N/A")
     pd.DataFrame(summary).drop(columns="metric_counts").to_csv(out / "metrics.csv", index=False, na_rep="N/A")
+    write_jsonl(out / "observations.jsonl", rows)
+    cells = [{key: row[key] for key in ("assistant_id", "dataset", "example", "status")}
+             | {"answer": row.get("response", {}).get("answer"), "error_category": row.get("error", {}).get("category")}
+             | row.get("metrics", {}) for row in rows]
+    columns = ["assistant_id", "dataset", "example", "status", "answer", "error_category"]
+    frame = pd.DataFrame(cells) if cells else pd.DataFrame(columns=columns)
+    frame.to_csv(out / "observations.csv", index=False, na_rep="N/A")
     write_json(out / "errors.json", [
         {key: row[key] for key in ("assistant_id", "dataset", "example", "question", "gold_answer")}
         | {"answer": row.get("response", {}).get("answer"), "error": row.get("error"),
@@ -247,7 +294,8 @@ def blind_reviews(out, per_group):
         groups[row["assistant_id"], row["dataset"]].append(row)
     result, lookup = [], {}
     for (assistant, dataset), group in sorted(groups.items()):
-        ordered = sorted(group, key=lambda row: fingerprint([info["id"], row["example"]]))
+        ordered = sorted(group, key=lambda row: ("alternate_judge" not in row,
+                                                 fingerprint([info["id"], row["example"]])))
         for row in ordered[:per_group]:
             review_id = fingerprint([info["id"], assistant, row["example"]])[:18]
             result.append({"review_id": review_id, "dataset": dataset, "question": row["question"],
@@ -256,6 +304,8 @@ def blind_reviews(out, per_group):
                            "human_correctness": None, "comment": ""})
             lookup[review_id] = {"assistant": assistant, "example": row["example"],
                                  "judge_correctness": row["judge"]["correctness"]}
+            if "alternate_judge" in row:
+                lookup[review_id]["alternate_correctness"] = row["alternate_judge"]["correctness"]
     return sorted(result, key=lambda row: row["review_id"]), lookup
 
 
@@ -264,6 +314,7 @@ def human_agreement(out, labels, per_group):
     grouped = defaultdict(list)
     reviewed = set()
     disagreements = []
+    alternate_matches = []
     for row in read_jsonl(labels):
         value = row["human_correctness"]
         if value is None:
@@ -275,9 +326,14 @@ def human_agreement(out, labels, per_group):
         original = lookup[review_id]
         match = value == original["judge_correctness"]
         grouped[original["assistant"]].append(match)
-        if not match:
+        alternate = original.get("alternate_correctness")
+        if alternate is not None:
+            alternate_matches.append(value == alternate)
+        if not match or (alternate is not None and value != alternate):
             disagreements.append({**original, "review_id": review_id, "human_correctness": value,
                                   "comment": row.get("comment", "")})
     return {"n": len(reviewed), "agreement": ratio(sum(map(sum, grouped.values())), len(reviewed)),
+            "alternate_n": len(alternate_matches),
+            "alternate_agreement": ratio(sum(alternate_matches), len(alternate_matches)),
             "by_assistant": {model: {"n": len(matches), "agreement": ratio(sum(matches), len(matches))}
                              for model, matches in sorted(grouped.items())}, "disagreements": disagreements}

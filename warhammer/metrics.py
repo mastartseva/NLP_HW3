@@ -35,7 +35,7 @@ def token_f1(answer, references):
     return max(values, default=0.)
 
 
-def retrieval_metrics(ranked, gold, ks=(1, 5, 10)):
+def retrieval_metrics(ranked, gold, ks=(1, 3, 5, 10)):
     gold = set(gold)
     if not gold:
         return {}
@@ -104,6 +104,7 @@ async def judge(llm, alias, example, response, usage: Usage):
     payload = {
         "question": example.question, "gold_answer": example.gold_answer, "aliases": example.aliases,
         "gold_evidence": [item.quote for item in example.evidence], "label": example.label,
+        "expected_behavior": example.provenance.get("expected_behavior"),
         "should_abstain": example.should_abstain, "gold_points": example.gold_points,
         "gold_number": example.gold_number, "unit": example.unit, "tolerance": example.tolerance,
         "abstained": response.abstained, "answer": response.answer,
@@ -127,7 +128,8 @@ def score(example, response, verdict=None, has_retrieval=False):
             gold = getattr(example, f"gold_{label}_ids")
             ranking = [getattr(hit.chunk, attr) for hit in response.retrieved]
             result.update({f"{label}_{key}": value for key, value in retrieval_metrics(ranking, gold).items()})
-    if example.dataset == "hallucinationqa":
+    correction = example.provenance.get("expected_behavior") == "correct"
+    if example.dataset == "hallucinationqa" and not correction:
         expected, predicted = example.should_abstain, response.abstained
         result.update(abstention_tp=int(expected and predicted), abstention_fp=int(not expected and predicted),
                       abstention_fn=int(expected and not predicted))
@@ -162,7 +164,7 @@ def score(example, response, verdict=None, has_retrieval=False):
                 result["false_premise_detection_accuracy"] = int(verdict.false_premise_detected)
             if example.label == "answerable":
                 result["answerable_control_accuracy"] = verdict.correctness
-            if example.should_abstain:
+            if example.should_abstain and not correction:
                 result["correct_abstention_rate"] = int(verdict.correct_abstention)
         if example.dataset == "multihopqa":
             correct = len(verdict.matched_points)

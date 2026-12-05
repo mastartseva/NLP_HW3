@@ -17,11 +17,12 @@ from .core import DATA, ROOT, Chunk, file_hash, read_jsonl, settings, write_json
 from .corpus import chunk_corpus, corpus_pdf, prepare
 from .datasets import KINDS, deduplicate, generate, verify_against_corpus
 from .experiment import (
-    Run, blind_reviews, evaluate, human_agreement, load_dataset_snapshot, manifest, report, select_examples,
+    Run, blind_reviews, check_split_access, evaluate, human_agreement, load_dataset_snapshot, manifest, report, select_examples,
 )
 from .llm import Cache, LLM, LLMError, Usage, prompt
 from .e5 import encoder_profile, retrieval_settings
 from .retrieval import Retrieval, build_index, create_embedder, tokenizer_for
+from .protocol import check_final_dataset
 from .search_eval import run_search_eval
 
 PROCESSED = DATA / "processed"
@@ -74,6 +75,7 @@ def arguments():
     gen.add_argument("--out", type=Path, default=BENCHMARKS / "generated")
     check = commands.add_parser("verify-data", help="Проверить цитаты и разбиение")
     check.add_argument("--dataset", type=Path, default=PILOT)
+    check.add_argument("--final", action="store_true", help="Проверить требования независимого test")
     search = commands.add_parser("search-eval", help="RetrievalQA без облачных запросов")
     search.add_argument("--dataset", type=Path, default=PILOT)
     search.add_argument("--split", choices=["dev", "test"], default="dev")
@@ -82,10 +84,11 @@ def arguments():
     search.add_argument("--bm25-only", action="store_true")
     search.add_argument("--out", type=Path, default=DATA / "results/retrieval-only.json")
     run = commands.add_parser("benchmark", help="Оценить ассистентов и записать отчёт")
+    run.add_argument("--final", action="store_true", help="Проверить и оценить все 350 ячеек итоговой матрицы")
     run.add_argument("--dataset", type=Path, default=PILOT)
     run.add_argument("--split", choices=["dev", "test"], default="dev")
     run.add_argument("--assistants", nargs="+", choices=list(REGISTRY | OPTIONAL),
-                     default=["baseline-groq", "baseline-cloudru", "naive", "hybrid", "reranking"])
+                     default=None)
     run.add_argument("--kind", action="append", choices=KINDS, help="Оценить только указанный тип вопросов")
     run.add_argument("--per-kind", type=positive)
     run.add_argument("--index", type=Path, default=INDEX)
@@ -148,12 +151,23 @@ async def generation(cfg, args):
 
 
 async def benchmark(cfg, args):
+    if args.assistants is None:
+        args.assistants = list(REGISTRY) if args.final else ["baseline-groq", "baseline-cloudru", "naive", "hybrid", "reranking"]
+    if args.final and (args.split != "test" or args.per_kind or args.kind or set(args.assistants) != set(REGISTRY)
+                       or args.judge == "none"):
+        raise ValueError("--final требует --split test, всех семерых ассистентов и основного судью без ограничения выборки")
     if len(set(args.assistants)) != len(args.assistants):
         raise ValueError("Список ассистентов содержит дубликаты")
     if args.calibration and args.judge == "none":
         raise ValueError("Калибровка требует основного судью")
     corpus = file_hash(CHUNKS)
-    _, rows = load_dataset_snapshot(args.dataset, corpus)
+    snapshot, rows = load_dataset_snapshot(args.dataset, corpus)
+    check_split_access(snapshot, args.split)
+    if args.final:
+        check_final_dataset(rows)
+        validate_evidence(rows)
+        if snapshot.get("status") != "released":
+            raise ValueError("Итоговый прогон доступен для утверждённого снимка со status=released")
     kinds = [kind for kind in KINDS if not args.kind or kind in args.kind]
     examples = select_examples(rows, args.split, args.per_kind, kinds)
     retrieval = None
@@ -171,7 +185,7 @@ async def benchmark(cfg, args):
         try:
             state = json.loads((args.index / "checkpoint.json").read_text()) if retrieval else None
             info = manifest(cfg, examples, args.split, corpus, state, llm, args.assistants,
-                            args.judge, args.calibration)
+                            args.judge, args.calibration, snapshot_version=snapshot["version"])
             info["example_counts"] = dict(Counter(item.dataset for item in examples))
             out = args.out / info["id"]
             logging.info("Run %s", out)
@@ -194,14 +208,21 @@ async def benchmark(cfg, args):
                 retrieval.close()
 
 
-def verify_dataset(path):
+def validate_evidence(examples):
     chunks = {chunk.chunk_id: chunk for chunk in read_jsonl(CHUNKS, Chunk)}
+    for item in examples:
+        verify_against_corpus(item, chunks)
+
+
+def verify_dataset(path, final=False):
     _, examples = load_dataset_snapshot(path, file_hash(CHUNKS))
     if not examples or deduplicate(examples)[1]:
         raise ValueError("Пустая выборка или повторяющиеся вопросы dev и test")
+    if final:
+        check_final_dataset(examples)
+    validate_evidence(examples)
     counts = Counter()
     for item in examples:
-        verify_against_corpus(item, chunks)
         counts[f"{item.dataset}/{item.split}"] += 1
     show(counts)
 
@@ -277,7 +298,7 @@ def main():
                 write_jsonl(args.out, rows)
                 show({"exported": len(rows), "path": str(args.out)})
         elif args.command == "verify-data":
-            verify_dataset(args.dataset)
+            verify_dataset(args.dataset, args.final)
     except (LLMError, OSError, ValueError, RuntimeError, yaml.YAMLError) as exc:
         logging.error("%s", exc)
         return 1
