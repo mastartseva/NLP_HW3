@@ -78,6 +78,10 @@ class Model:
         return info
 
 
+LOCAL_QWEN = Model("http://127.0.0.1:18083/v1", "qwen2.5-1.5b-instruct-q4_k_m", None, None,
+                   json_mode=True, json_schema=True)
+
+
 def models():
     aliases = yaml.safe_load((ROOT / "configs/models.yaml").read_text(encoding="utf-8"))
     result = {}

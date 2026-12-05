@@ -466,6 +466,75 @@ def test_streamlit_search_answer_debug_and_compare(monkeypatch, tmp_path):
     assert "response" not in app.session_state
 
 
+def test_streamlit_local_rag_calls_model_and_keeps_cloud_baselines(monkeypatch, tmp_path):
+    import json
+    import threading
+    from dataclasses import replace
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+    from warhammer.llm import LOCAL_QWEN
+
+    requests = []
+
+    class ChatHandler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            requests.append((self.path, body))
+            answer = {"answer": "Фенрис", "abstained": False, "citations": [1]}
+            payload = json.dumps({"id": "local-ci", "object": "chat.completion", "created": 1,
+                                  "model": body["model"], "choices": [{"index": 0, "finish_reason": "stop",
+                                  "message": {"role": "assistant", "content": json.dumps(answer)}}]}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), ChatHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    st.cache_resource.clear()
+    try:
+        model = replace(LOCAL_QWEN, endpoint=f"http://127.0.0.1:{server.server_port}/v1")
+        monkeypatch.setattr("warhammer.llm.LOCAL_QWEN", model)
+        monkeypatch.setattr("warhammer.__main__.CACHE", tmp_path / "ui.sqlite")
+        monkeypatch.setattr("warhammer.__main__.setup_retrieval", lambda _: MockRetrieval())
+        for group in ("GROQ", "CLOUDRU"):
+            monkeypatch.setenv(f"{group}_FREE_CONFIRMED", "false")
+        app = AppTest.from_file(ROOT / "app.py", default_timeout=20).run()
+        app.toggle[0].set_value(True)
+        app.selectbox[0].set_value("hybrid")
+        app.text_area[0].input(FACT.question)
+
+        def submit():
+            next(b for b in app.button if b.label == "Получить ответ").click().run()
+
+        submit()
+        assert not app.exception and not app.error
+        response = app.session_state["response"]
+        assert response.answer == "Фенрис" and response.sources == [CHUNK]
+        assert response.diagnostics["generator"] == model.model
+        assert len(requests) == 1
+        path, body = requests[0]
+        assert path == "/v1/chat/completions" and body["model"] == model.model
+        assert body["response_format"]["type"] == "json_schema"
+        assert CHUNK.text in body["messages"][1]["content"]
+
+        for name, group in (("baseline-groq", "GROQ"), ("baseline-cloudru", "CLOUDRU")):
+            app.selectbox[0].set_value(name)
+            submit()
+            assert "response" not in app.session_state
+            assert any(group in warning.value for warning in app.warning)
+        assert len(requests) == 1
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+        st.cache_resource.clear()
+
+
 def test_streamlit_all_registered_assistants(monkeypatch, tmp_path):
     from streamlit.testing.v1 import AppTest
 
