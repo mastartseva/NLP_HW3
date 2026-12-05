@@ -44,6 +44,7 @@ class E5:
     device = "cpu"
 
     def __init__(self, cfg):
+        self.cfg = cfg
         try:
             import onnxruntime as ort
         except ImportError as exc:

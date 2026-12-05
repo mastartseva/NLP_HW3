@@ -40,7 +40,8 @@ class RetrievalConfig(BaseModel):
     rerank_candidates: int = Field(gt=0)
     rerank_excerpt_chars: int = Field(gt=0)
     context_chars: int = Field(gt=0)
-    max_hops: int = Field(ge=2, le=5)
+    corrective_retry: bool = True
+    max_hops: int = Field(ge=1, le=5)
 
 
 class BenchmarkConfig(BaseModel):

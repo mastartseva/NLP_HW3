@@ -143,6 +143,9 @@ def render_results():
     reports_dir = DATA / "results"
     paths = sorted(reports_dir.rglob("summary.json"))
     available_splits = {}
+    candidate_dev = ROOT / "results/candidate-v2-retrieval-dev-e5.json"
+    if encoder_profile() == "e5" and candidate_dev.is_file():
+        available_splits["Набор v2 · dev"] = candidate_dev
     for split in ("dev", "test"):
         names = ([f"retrieval-e5-{split}.json"] if encoder_profile() == "e5" else
                  [f"retrieval-full-{split}.json", f"retrieval-{split}-local.json"])
@@ -186,7 +189,8 @@ def render_results():
             from warhammer.experiment import SUMMARY_FIELDS
             selected_dataset = st.selectbox("Метрика по датасету", subset)
             dataset_rows = frame.loc[frame.dataset == selected_dataset]
-            metrics = [SUMMARY_FIELDS[selected_dataset], "em", "joint_evidence_recall", "all_context_quotes", "abstention_f1"]
+            metrics = [SUMMARY_FIELDS[selected_dataset], "em", "doc_mrr", "point_f1", "joint_evidence_recall",
+                       "all_context_quotes", "abstention_f1"]
             available = list(dict.fromkeys(metric for metric in metrics
                                           if metric in dataset_rows and dataset_rows[metric].notna().any()))
             if available:

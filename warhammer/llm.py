@@ -18,15 +18,20 @@ from .core import ROOT, Answer, canonical, fingerprint
 
 
 class LLMError(RuntimeError):
-    pass
+    category = "provider_error"
 
 
 class ProviderUnavailable(LLMError):
     pass
 
 
+class ContentFiltered(LLMError):
+    category = "content_filter"
+
+
 class RetryLater(LLMError):
-    def __init__(self, message, retry_after=None):
+    def __init__(self, message, retry_after=None, category="rate_limit"):
+        self.category = category
         super().__init__(message)
         self.retry_after = retry_after
 
@@ -46,7 +51,7 @@ def retry_delay(header):
 
 
 class InvalidLLMOutput(LLMError):
-    pass
+    category = "invalid_output"
 
 
 @dataclass(frozen=True)
@@ -248,17 +253,21 @@ class LLM:
                     if not reply.choices:
                         raise InvalidLLMOutput(f"{alias}: отсутствует ответ")
                     choice = reply.choices[0]
+                    if choice.finish_reason == "content_filter":
+                        raise ContentFiltered(f"{alias}: провайдер отфильтровал ответ")
                     content = choice.message.content
                     if choice.finish_reason not in {None, "stop"} or not content or not content.strip():
                         raise InvalidLLMOutput(f"{alias}: пустой или незавершённый ответ ({choice.finish_reason})")
                     value = decode(content)
                 except APIStatusError as exc:
+                    if exc.code in {"content_filter", "content_policy_violation"}:
+                        raise ContentFiltered(f"{alias}: запрос отклонён фильтром провайдера") from None
                     if exc.status_code == 429:
                         retry_after = retry_delay(exc.response.headers.get("retry-after"))
                         last_error = RetryLater(f"{alias}: достигнут лимит API (HTTP 429)", retry_after)
                     elif exc.status_code >= 500:
                         retry_after = retry_delay(exc.response.headers.get("retry-after"))
-                        last_error = RetryLater(f"{alias}: временная ошибка API (HTTP {exc.status_code})", retry_after)
+                        last_error = RetryLater(f"{alias}: временная ошибка API (HTTP {exc.status_code})", retry_after, "server_error")
                     elif (exc.status_code == 400 and schema is not None
                           and alias in {"groq", "groq120"}
                           and exc.code in {"tool_use_failed", "json_validate_failed"}):
@@ -268,7 +277,7 @@ class LLM:
                     else:
                         raise LLMError(f"{alias}: HTTP {exc.status_code}") from None
                 except APIConnectionError:
-                    last_error = RetryLater(f"{alias}: ошибка соединения или тайм-аут")
+                    last_error = RetryLater(f"{alias}: ошибка соединения или тайм-аут", category="connection_error")
                 except InvalidLLMOutput as exc:
                     last_error = exc
                 else:

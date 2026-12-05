@@ -402,7 +402,7 @@ class Assistant:
                                         usage, ContextCheck, max_tokens=500)
         queries, merged = [question], initial
         rewrite = check.next_query.strip()
-        if not check.sufficient and rewrite and rewrite.casefold() != question.casefold():
+        if self.cfg.corrective_retry and not check.sufficient and rewrite and rewrite.casefold() != question.casefold():
             queries.append(rewrite)
             second = await self.hybrid(rewrite)
             merged = fuse([initial, second], self.cfg.rank_depth, self.cfg.rrf_c)

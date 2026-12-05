@@ -85,3 +85,43 @@ def test_retry_after_date_and_invalid_values():
     assert 3590 < retry_delay(format_datetime(deadline, usegmt=True)) <= 3600
     for header in (None, "-10", "NaN", "Infinity", "invalid"):
         assert retry_delay(header) == 2.0
+
+
+@pytest.mark.parametrize("status,body", [
+    (200, {"id": "fixture", "object": "chat.completion", "created": 0, "model": "fixture",
+           "choices": [{"index": 0, "finish_reason": "content_filter",
+                        "message": {"role": "assistant", "content": ""}}]}),
+    (400, {"error": {"code": "content_policy_violation", "message": "policy"}}),
+])
+def test_filtered_answer_is_unscored_and_skipped_on_resume(status, body, pilot, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("CLOUDRU_FREE_CONFIRMED", "true")
+    monkeypatch.setenv("CLOUDRU_API_KEY", "fixture")
+    requests = []
+
+    def transport(request):
+        requests.append(request)
+        return httpx.Response(status, json=body)
+
+    monkeypatch.setattr("warhammer.llm.AsyncOpenAI", lambda **kw: AsyncOpenAI(
+        **kw, http_client=httpx.AsyncClient(transport=httpx.MockTransport(transport))))
+    out = tmp_path / "runs"
+    monkeypatch.setattr(sys, "argv", ["warhammer", "benchmark", "--dataset", str(pilot), "--out", str(out),
+                                     "--assistants", "baseline-cloudru", "--judge", "none"])
+    assert cli.main() == 3
+    folder = out / json.loads(capsys.readouterr().out)["run"]
+    assert cli.main() == 3 and len(requests) == 1
+    row, = json.loads((folder / "summary.json").read_text())
+    assert row["content_filtered"] == row["pending"] == 1 and row["complete"] == 0
+    assert row["metric_counts"] == {}
+    error, = json.loads((folder / "errors.json").read_text())
+    assert error["error"]["category"] == "content_filter"
+
+
+def test_final_run_rejects_unreleased_candidate_before_api(monkeypatch, caplog):
+    folder = cli.ROOT / "benchmarks/candidate-v2"
+    monkeypatch.setattr(cli, "validate_evidence", lambda rows: None)
+    # The corpus hash is supplied by the immutable snapshot; this CI check needs no downloaded corpus.
+    monkeypatch.setattr(cli, "file_hash", lambda path: json.loads((folder / "manifest.json").read_text())["corpus_sha256"])
+    monkeypatch.setattr(sys, "argv", ["warhammer", "benchmark", "--final", "--dataset", str(folder), "--split", "test"])
+    assert cli.main() == 1
+    assert "status=released" in caplog.text

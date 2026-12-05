@@ -72,6 +72,10 @@ class Draft(BaseModel):
     derivation: NumericOperation | None = None
 
 
+def expected_behavior(label):
+    return {"answerable": "answer", "false_premise": "correct"}.get(label, "abstain")
+
+
 class Example(Draft):
     id: str
     dataset: Kind
@@ -83,12 +87,15 @@ class Example(Draft):
 
     @model_validator(mode="after")
     def semantics(self):
-        if self.should_abstain != (self.label != "answerable"):
+        behavior = self.provenance.get("expected_behavior")
+        if behavior is not None and behavior != expected_behavior(self.label):
+            raise ValueError("Ожидаемое поведение не соответствует типу вопроса")
+        if self.should_abstain != (behavior == "abstain" if behavior else self.label != "answerable"):
             raise ValueError("Несогласованный флаг отказа")
-        if self.dataset != "hallucinationqa" and self.should_abstain:
+        if self.dataset != "hallucinationqa" and self.label != "answerable":
             raise ValueError("Неответимые вопросы допускаются только в HallucinationQA")
         if (self.label in {"answerable", "false_premise"} and not self.evidence
-                or self.should_abstain and not self.explanation):
+                or self.label != "answerable" and not self.explanation):
             raise ValueError("Нужны цитаты или объяснение отказа")
         if self.dataset == "multihopqa" and (
             len(self.gold_doc_ids) < 2 or len(self.gold_points) < 2 or len(self.reasoning_steps) < 2
@@ -133,7 +140,8 @@ def as_example(kind, candidate: Draft, pool: dict[str, Chunk], provenance, known
     key = fingerprint([kind, terms(candidate.question)])
     return Example(**payload, id=f"{kind}-{key[:16]}", dataset=kind, gold_doc_ids=sorted(documents),
                    gold_chunk_ids=sorted({item.chunk_id for item in candidate.evidence}),
-                   should_abstain=candidate.label != "answerable", provenance=provenance)
+                   should_abstain=(provenance["expected_behavior"] == "abstain" if "expected_behavior" in provenance
+                                   else candidate.label != "answerable"), provenance=provenance)
 
 
 def verify_against_corpus(example, chunks):

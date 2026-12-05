@@ -146,11 +146,12 @@ class MockLLM:
         if schema.__name__ == "Answer":
             value = Answer(answer="Фенрис", abstained=False, citations=[1] if "context" in payload else [])
         elif schema is Ranking:
-            value = Ranking.model_validate({"candidates": [{"id": 1, "score": 3}]})
+            value = Ranking.model_validate({"candidates": [{"id": c["id"], "score": 3} for c in payload["candidates"]]})
         else:
             data = {
                 "Bridge": {"source_id": 1, "anchor": "Фенрис", "next_query": "Фенрис Леман Русс"},
                 "Hop": {"done": len(payload.get("queries", [])) > 1, "next_query": "Фенрис Леман Русс", "bridge": "Фенрис"},
+                "WorldLink": {"supported": False, "mention": "", "quote": ""},
                 "ContextCheck": {"sufficient": False, "next_query": "Фенрис Волки", "reason": "не хватает факта"},
                 "Verification": {"supported": False, "revised": {"answer": "Фенрис", "abstained": False, "citations": [1]}},
                 "Judgment": {"correctness": 1, "completeness": 1., "answer_relevance": 1.,
@@ -450,3 +451,114 @@ def test_streamlit_search_answer_debug_and_compare(monkeypatch, tmp_path):
     app.text_area[0].input(" ")
     click("Получить ответ")
     assert "response" not in app.session_state
+
+
+def test_streamlit_all_registered_assistants(monkeypatch, tmp_path):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setattr("warhammer.__main__.CACHE", tmp_path / "llm.sqlite")
+    monkeypatch.setattr("warhammer.__main__.setup_retrieval", lambda _: MockRetrieval())
+    monkeypatch.setattr("warhammer.llm.Model.credentials", lambda _: "fixture")
+    monkeypatch.setattr("warhammer.llm.LLM.complete", MockLLM().complete)
+    app = AppTest.from_file(ROOT / "app.py", default_timeout=15).run()
+    for name, spec in REGISTRY.items():
+        app.selectbox[0].set_value(name)
+        app.text_area[0].input(FACT.question)
+        next(b for b in app.button if b.label == "Получить ответ").click().run()
+        assert not app.exception
+        response = app.session_state["response"]
+        assert response.assistant_id == name and bool(response.sources) == bool(spec.search)
+
+
+def test_controlled_retrieval_ablations():
+    cfg = settings().retrieval
+    llm = MockLLM()
+    one = asyncio.run(Assistant("multihop", llm, MockRetrieval(), cfg.model_copy(
+        update={"max_hops": 1})).answer(FACT.question))
+    assert len(one.queries) == 1
+    without_retry = asyncio.run(Assistant("corrective", llm, MockRetrieval(), cfg.model_copy(
+        update={"corrective_retry": False})).answer(FACT.question))
+    assert len(without_retry.queries) == 1 and "Verification" in llm.schemas
+
+
+def test_correction_is_distinct_from_abstention():
+
+    correction = as_example("hallucinationqa", Draft(
+        question="Почему на Фенрисе совсем нет зверей?", gold_answer="На Фенрисе живут звери.",
+        label="false_premise", explanation="Цитата исправляет предпосылку.", evidence=FACT.evidence),
+        {"c1": CHUNK}, {"expected_behavior": "correct"})
+    assert not correction.should_abstain
+    result = score(correction, Response(assistant_id="naive", question=correction.question,
+                                        answer=correction.gold_answer, abstained=False))
+    assert "abstention_fn" not in result
+
+
+def test_human_review_uses_double_judged_answers(tmp_path):
+    from warhammer.core import write_json, write_jsonl
+    from warhammer.experiment import blind_reviews, human_agreement
+
+    write_json(tmp_path / "manifest.json", {"id": "double"})
+    store = Run(tmp_path / "observations.sqlite3")
+    for example in ("single", "calibrated"):
+        row = {"assistant_id": "naive", "dataset": "factqa", "example": example,
+               "question": "Q", "gold_answer": "A", "judge": {"correctness": 1},
+               "response": {"answer": "A", "context": []}}
+        if example == "calibrated":
+            row["alternate_judge"] = {"correctness": 0}
+        store.save("double", "naive", example, row)
+
+    reviews, lookup = blind_reviews(tmp_path, 1)
+    assert len(reviews) == 1 and lookup[reviews[0]["review_id"]]["example"] == "calibrated"
+    assert "alternate_correctness" not in reviews[0] and "assistant" not in reviews[0]
+    reviews[0]["human_correctness"] = 1
+    labels = tmp_path / "labels.jsonl"
+    write_jsonl(labels, reviews)
+    result = human_agreement(tmp_path, labels, 1)
+    assert result["agreement"] == 1 and result["alternate_agreement"] == 0
+    assert result["alternate_n"] == len(result["disagreements"]) == 1
+
+
+def test_full_e5_dev_workflow(monkeypatch, tmp_path):
+    """Opt-in acceptance check with local corpus, real index and simulated LLMs."""
+    import csv
+    import os
+    from streamlit.testing.v1 import AppTest
+    from warhammer.__main__ import CHUNKS, setup_retrieval
+    from warhammer.core import file_hash, read_jsonl
+    from warhammer.e5 import retrieval_settings
+    from warhammer.experiment import load_dataset_snapshot, select_examples
+    from warhammer.llm import LLM
+
+    if os.environ.get("WARHAMMER_FULL_CORPUS_TEST") != "1":
+        pytest.skip("Set WARHAMMER_FULL_CORPUS_TEST=1 with the full local E5 index installed")
+
+    monkeypatch.setenv("WARHAMMER_ENCODER", "e5")
+    cfg = retrieval_settings(settings())
+    _, rows = load_dataset_snapshot(ROOT / "benchmarks/candidate-v2", file_hash(CHUNKS))
+    examples = select_examples(rows, "dev", 1)
+    retrieval = setup_retrieval(cfg, ROOT / "data/index-e5")
+    monkeypatch.setattr("warhammer.__main__.setup_retrieval", lambda _: retrieval)
+    monkeypatch.setattr(Model, "credentials", lambda self: "fixture")
+    monkeypatch.setattr(LLM, "complete", MockLLM().complete)
+    try:
+        app = AppTest.from_file(ROOT / "app.py", default_timeout=60).run()
+        for name, spec in REGISTRY.items():
+            app.selectbox[0].set_value(name)
+            app.text_area[0].input(examples[0].question)
+            next(button for button in app.button if button.label == "Получить ответ").click().run()
+            assert not app.exception and not app.error
+            response = app.session_state["response"]
+            assert response.assistant_id == name and bool(response.context) == bool(spec.search)
+
+        store = Run(tmp_path / "dev.sqlite3")
+        info = {"id": "fixture", "judge": "primary", "assistant_ids": list(REGISTRY),
+                "example_counts": {example.dataset: 1 for example in examples}, "calibration_fraction": 0}
+        asyncio.run(evaluate(MockLLM(), cfg, retrieval, store, info, examples))
+        summaries = report(store.rows("fixture"), info, tmp_path)
+        assert len(summaries) == 35 and all(row["complete"] == 1 for row in summaries)
+        assert len(list(read_jsonl(tmp_path / "observations.jsonl"))) == 35
+        for filename, count in (("quality.csv", 7), ("rag-diagnostics.csv", 10), ("observations.csv", 35)):
+            with (tmp_path / filename).open() as source:
+                assert len(list(csv.DictReader(source))) == count
+    finally:
+        retrieval.close()
