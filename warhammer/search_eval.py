@@ -14,6 +14,10 @@ def run_search_eval(dataset, chunks_file, split, limit, k, retriever=None):
     dataset_meta, rows = load_dataset_snapshot(dataset, corpus_sha)
     check_split_access(dataset_meta, split)
     examples = select_examples(rows, split, limit, ("retrievalqa",))
+    return evaluate_queries(examples, chunks_file, split, k, retriever, dataset_meta["version"], corpus_sha)
+
+
+def evaluate_queries(examples, chunks_file, split, k, retriever, version, corpus_sha, saved_depth=10):
     bm25 = retriever.bm25 if retriever else BM25(list(read_jsonl(chunks_file, Chunk)))
     searches = {"bm25": bm25.search}
     if retriever:
@@ -34,7 +38,7 @@ def run_search_eval(dataset, chunks_file, split, limit, k, retriever=None):
             observations.append({"query_id": example.id, "question": example.question, "retriever": method,
                                  "gold_doc_ids": example.gold_doc_ids, "gold_chunk_ids": example.gold_chunk_ids,
                                  "latency_seconds": elapsed, "metrics": metrics,
-                                 "top_results": ranked[:10]})
+                                 "top_results": ranked[:saved_depth]})
     summary = {}
     for method in searches:
         aggregates = defaultdict(list)
@@ -45,5 +49,5 @@ def run_search_eval(dataset, chunks_file, split, limit, k, retriever=None):
                 aggregates["latency_seconds"].append(row["latency_seconds"])
         summary[method] = {key: float(np.mean(values)) for key, values in aggregates.items()}
     return {"schema": "retrieval-eval-v1", "split": split, "dataset": "RetrievalQA", "depth": k,
-            "dataset_version": dataset_meta["version"], "corpus_sha256": corpus_sha,
+            "dataset_version": version, "corpus_sha256": corpus_sha,
             "examples": len(examples), "summary": summary, "observations": observations}

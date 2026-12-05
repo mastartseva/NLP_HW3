@@ -74,6 +74,9 @@ with qa:
                     st.warning(f"{error}. Для локального поиска выберите «Найти источники без LLM».")
                 except (LLMError, OSError, ValueError, RuntimeError) as error:
                     st.error(str(error))
+                    if encoder_profile() == "e5" and not (DATA / "index-e5/checkpoint.json").is_file():
+                        st.link_button("Скачать готовый индекс E5 и корпус",
+                                       "https://github.com/mastartseva/NLP_HW3/releases/tag/e5-index-v1")
         response = st.session_state.get("response")
         local_search = st.session_state.get("local_search")
         if local_search:
@@ -143,7 +146,7 @@ def render_results():
     reports_dir = DATA / "results"
     paths = sorted(reports_dir.rglob("summary.json"))
     available_splits = {}
-    candidate_dev = ROOT / "results/reviewed-v2-retrieval-dev-e5.json"
+    candidate_dev = ROOT / "results/full-index-e5-dev.json"
     if encoder_profile() == "e5" and candidate_dev.is_file():
         available_splits["Набор v2 · dev"] = candidate_dev
     for split in ("dev", "test"):
@@ -166,6 +169,10 @@ def render_results():
         embed = run.get("embedding")
         if embed:
             st.caption(f"Векторная модель · {embed['model']}")
+        checks = run.get("exact_dense")
+        if checks:
+            st.caption(f"Для {len(checks)} запросов оценки первой десятки сверены с полным перебором "
+                       f"{checks[0]['compared']:,} векторов.".replace(",", " "))
         rows = []
         for method, values in run["summary"].items():
             for namespace, level in [("doc", "Документы"), ("chunk", "Чанки")]:

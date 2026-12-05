@@ -143,3 +143,75 @@ def test_e5_profile_keeps_frida_corpus_and_index_separate(monkeypatch, tmp_path)
     chunks = tmp_path / "chunks.jsonl"
     write_jsonl(chunks, [chunk("Фенрис", "Волки", 1)])
     assert index_identity(chunks, cfg.embedding) != index_identity(chunks, alt.embedding)
+
+
+def test_partitioned_index_verifies_ids_vectors_and_assembly(tmp_path, monkeypatch):
+    from benchmarks import frida_build
+
+    rows = [chunk("Город", f"Статья {i}", i) for i in range(5)]
+    source = tmp_path / "chunks.jsonl"
+    write_jsonl(source, rows)
+    cfg = settings().embedding.model_copy(update={"dimension": 2, "batch_size": 2})
+    directory = tmp_path / "parts"
+
+    class Encoder:
+        device = "cpu"
+
+        def encode(self, texts, task):
+            assert task == "search_document"
+            return np.tile(np.array([0.0, 1.0], dtype=np.float32), (len(texts), 1))
+
+    monkeypatch.setattr(frida_build, "Frida", lambda cfg: Encoder())
+    for part in (1, 0):
+        frida_build.encode_part(source, directory, part, 2, cfg)
+    receipt = frida_build.assemble(source, directory, 2, cfg, tmp_path / "index")
+    assert receipt["verified_ids_payloads_vectors"] == len(rows)
+    with np.load(directory / "part-1.npz") as saved:
+        wrong = {key: saved[key] for key in saved.files}
+    wrong["ids"] = wrong["ids"][::-1]
+    np.savez(directory / "part-1.npz", **wrong)
+    with pytest.raises(ValueError, match="partition 1"):
+        frida_build.assemble(source, directory, 2, cfg, tmp_path / "invalid")
+    assert not (tmp_path / "invalid").exists()
+
+
+def test_exact_search_checks_all_vectors_and_accepts_ties(tmp_path):
+    from types import SimpleNamespace
+    from benchmarks.full_index_dev import exact_checks
+
+    cfg = settings()
+    cfg.embedding.dimension = 2
+    chunks = tmp_path / "chunks.jsonl"
+    write_jsonl(chunks, [chunk("Фенрис", "Лёд", 1), chunk("Ваал", "Пустыня", 2),
+                         chunk("Ультрамар", "Миры", 3)])
+    index = tmp_path / "index"
+    build_index(index, chunks, cfg.embedding, ToyEmbedder())
+    retrieval = Retrieval(index, chunks, cfg.embedding, cfg.retrieval, embedder=ToyEmbedder())
+    try:
+        example = SimpleNamespace(id="dev-1", question="Фенрис")
+        hits = retrieval.dense(example.question, 10)
+        ranked = [{"chunk_id": hit.chunk.chunk_id, "scores": hit.scores} for hit in hits]
+        observation = {"query_id": example.id, "retriever": "dense", "top_results": ranked}
+        checked, = exact_checks(retrieval, [example], [observation])
+        assert checked["compared"] == checked["top_k"] == 3
+        ranked.reverse()
+        with pytest.raises(ValueError, match="top-10 differs"):
+            exact_checks(retrieval, [example], [observation])
+    finally:
+        retrieval.close()
+
+
+def test_candidate_reranking_holds_pool_constant_at_each_depth():
+    from types import SimpleNamespace
+    from benchmarks.frida_candidates import compare
+
+    rows = [chunk(str(i), f"Article {i}", i) for i in range(15)]
+    ids = [row.chunk_id for row in rows]
+    item = SimpleNamespace(id="dev", gold_doc_ids=[rows[8].doc_id], gold_chunk_ids=[ids[8]])
+    vectors = {key: np.array([1., 0.]) if i == 8 else np.array([0., 1.]) for i, key in enumerate(ids)}
+    results = compare({"dev": ids}, [item], {c.chunk_id: c for c in rows}, vectors, [np.array([1., 0.])])
+    assert results["hybrid_then_frida@5"]["summary"]["chunk_recall@1"] == 0
+    assert results["hybrid_then_frida@10"]["summary"]["chunk_recall@1"] == 1
+    assert results["hybrid@10"]["summary"]["chunk_recall@1"] == 0
+    for k in (5, 10, 15):
+        assert set(results[f"hybrid_then_frida@{k}"]["rows"][0]["ranked"]) == set(ids[:k])
