@@ -23,7 +23,7 @@
   },
   "version": "65ea592b06e4a1388a7a90b61adf82f44213a1e52ab45a559219410f879935d4",
   "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
-  "status": "candidate",
-  "provenance": "Corpus and editorial review of all 50 held-out questions. Independent human review pending.",
+  "status": "released",
+  "provenance": "Corpus and editorial review of all 50 held-out questions. All five held-out sets approved by Elizaveta Ermolina on 2026-12-07 after corpus and evidence checks. Single-document alternatives remain unexcluded for two MultiHopQA questions.",
   "parent_version": "141da43dbade149a934ab175dee5bf98a277ecdaf947ccd8459c0f5850de8b95"
 }
