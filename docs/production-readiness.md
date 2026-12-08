@@ -67,7 +67,7 @@ python -m warhammer verify-data --dataset benchmarks/reviewed-v3 --final
 WARHAMMER_ENCODER=e5 python -m warhammer search-eval --dataset benchmarks/reviewed-v3 --split dev --out data/results/reviewed-v3-retrieval-dev-e5.json
 ```
 
-Следующий облачный пилот использует пять dev-вопросов, семь ассистентов и основного судью. Для него нужны рабочие доступы Groq и Cloud.ru. При исчерпании временной квоты повтор команды с той же конфигурацией продолжит сохранённый прогон.
+Финальный облачный benchmark уже завершён: 350/350 ячеек reviewed-v3 обработаны и оценены основным судьёй. Сводные метрики и CSV/JSON-экспорты опубликованы в [results/final-run-v3](../results/final-run-v3/README.md). Этот запуск использовал кэш: 128 новых API-вызовов и 921 cache hit, поэтому расход токенов не включает историю генерации ранее закешированных ответов.
 
 ```bash
 WARHAMMER_ENCODER=e5 python -m warhammer benchmark --dataset benchmarks/reviewed-v3 --split dev --per-kind 1 --assistants baseline-groq baseline-cloudru naive hybrid reranking multihop corrective
@@ -79,4 +79,4 @@ WARHAMMER_ENCODER=e5 python -m warhammer benchmark --dataset benchmarks/reviewed
 WARHAMMER_ENCODER=e5 python -m warhammer benchmark --dataset benchmarks/reviewed-v3 --split test --final --calibration .2
 ```
 
-При 350 ответах эта доля направляет 70 ответов второму судье, по два вопроса на тип для каждой системы. После запуска экспортировать слепую проверку через `human-review --per-group 2`, внести реальные оценки и разобрать разногласия. Экспорт для человека в первую очередь берёт те же ячейки, которые оценили оба судьи. Имя ассистента и вердикты ему скрыты. Критерий публикации итогов — 350 пар с ответом и основным вердиктом, отчёт о покрытии, отдельная калибровка и ручное ревью. Затем обновить [презентацию](warhammer-rag.pptx) и повторить пользовательский сценарий на итоговом прогоне.
+В завершённом запуске второй судья проверил 70 ответов (20% матрицы), по два вопроса каждого типа на систему. Совпадение с основным судьёй — 66/70 (94,3%); четыре разногласия остаются на слепой ручной разбор. Независимое ревью вопросов Элизаветы Ермолиной проведено до бенчмарка и зафиксировано отдельно. Следующий шаг — выгрузить слепую проверку через `human-review --per-group 2`, внести человеческие оценки и разрешить разногласия; затем перенести результаты в [презентацию](warhammer-rag.pptx) и пройти защитное демо.
