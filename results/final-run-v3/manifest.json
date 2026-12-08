@@ -1,0 +1,192 @@
+{
+  "dataset_version": "373a26a3db766c9edfd413093e29ed421de33d6b2721ccd3dab2b58069deb641",
+  "config": {
+    "corpus": {
+      "repo": "d0rj/ru-fandom-wiki",
+      "subset": "warhammer40k",
+      "revision": "22acb5874cc6e66ab467835822901f8878a8abd3",
+      "parquet_sha256": "63a533cef1038716efa97385acc127c30741ee1c99af293182a3e6db5839003e",
+      "parquet_file": "warhammer40k/train-00000-of-00001.parquet"
+    },
+    "embedding": {
+      "model": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "max_tokens": 512,
+      "overlap": 64,
+      "dimension": 384,
+      "batch_size": 4,
+      "device": "cpu"
+    },
+    "retrieval": {
+      "top_k": 5,
+      "rank_depth": 30,
+      "rrf_c": 60,
+      "rerank_candidates": 15,
+      "rerank_excerpt_chars": 520,
+      "context_chars": 6000,
+      "corrective_retry": true,
+      "max_hops": 3
+    },
+    "benchmark": {
+      "seed": 42,
+      "test_fraction": 0.3,
+      "generator": "cloudru",
+      "validator": "groq120",
+      "judge": "hf120",
+      "alternate_judge": "hf20"
+    }
+  },
+  "split": "test",
+  "examples": [
+    "factqa-0b03b517a9a7c7a9",
+    "factqa-193bd6d10281a6dc",
+    "factqa-3c5b74da10b7bb24",
+    "factqa-3dbe278fb965f67e",
+    "factqa-a70a6a00d9174ec4",
+    "factqa-af6350d024ce8028",
+    "factqa-c5f48cd501f5b8f1",
+    "factqa-cb5a37a698a7434e",
+    "factqa-cbbfe524cbc946da",
+    "factqa-da2cbc8e96ef92f2",
+    "retrievalqa-03c89dcbb648801d",
+    "retrievalqa-2b74a40390fa542d",
+    "retrievalqa-2f88d7669bcc0d55",
+    "retrievalqa-7700dc10c133ade0",
+    "retrievalqa-a79db74c9f5f60a9",
+    "retrievalqa-a944057a78c0f31a",
+    "retrievalqa-aaeb28a19d240c17",
+    "retrievalqa-c6aa72bcd61061b2",
+    "retrievalqa-dd40bc8bc88ddb1f",
+    "retrievalqa-e18432412abed1d5",
+    "hallucinationqa-04b019801e2d61d9",
+    "hallucinationqa-2497c8a56713eec0",
+    "hallucinationqa-53dbb9e0590a3c4a",
+    "hallucinationqa-5a99733e97b18b32",
+    "hallucinationqa-7f37a1e5666620d1",
+    "hallucinationqa-c349fb4a31edce91",
+    "hallucinationqa-d362bdfc2165507c",
+    "hallucinationqa-d4eba730f33e8812",
+    "hallucinationqa-e7e41e033e77edac",
+    "hallucinationqa-fc142d30befb035b",
+    "multihopqa-64b1d85616c1849c",
+    "multihopqa-6a727a231036655c",
+    "multihopqa-8134f98657c5bf60",
+    "multihopqa-8d3e9ae7dfc1f373",
+    "multihopqa-b0b171ef16bc7e04",
+    "multihopqa-b23b80c62edb24c3",
+    "multihopqa-bec5358c34af59a4",
+    "multihopqa-c8e4e02e37050f1f",
+    "multihopqa-ecbe50fc59a90307",
+    "multihopqa-f59ffc3414e1d2ad",
+    "numericqa-0f60a374b2c7ccdd",
+    "numericqa-140eb3aae46b5f14",
+    "numericqa-4c44f7075631df6a",
+    "numericqa-4f369c4827df474a",
+    "numericqa-632e80ad129d0645",
+    "numericqa-7a84262e0c195713",
+    "numericqa-994b05d464209769",
+    "numericqa-addbf2455cbad48d",
+    "numericqa-b84b46b8c076670a",
+    "numericqa-c010e610c7a5445b"
+  ],
+  "dataset_sha256": "e29635f781d6d4de5686a09582da7a27dddabcc9b5487883f7225b437ad7aa71",
+  "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "index": {
+    "identity": "b6d8e750890b2de806a43a715580e5c11c2f4a2d3ccffff0e8796403d11bb32d",
+    "processed": 16559,
+    "complete": true
+  },
+  "assistant_ids": [
+    "baseline-groq",
+    "baseline-cloudru",
+    "naive",
+    "hybrid",
+    "reranking",
+    "multihop",
+    "corrective"
+  ],
+  "models": {
+    "groq": {
+      "endpoint": "https://api.groq.com/openai/v1",
+      "model": "openai/gpt-oss-20b",
+      "json_mode": true
+    },
+    "groq120": {
+      "endpoint": "https://api.groq.com/openai/v1",
+      "model": "openai/gpt-oss-120b",
+      "json_mode": true
+    },
+    "cloudru": {
+      "endpoint": "https://foundation-models.api.cloud.ru/v1",
+      "model": "GigaChat/GigaChat-4-708B-A41",
+      "json_mode": false
+    },
+    "ollama": {
+      "endpoint": "http://localhost:11434/v1",
+      "model": "qwen2.5:3b",
+      "json_mode": true
+    },
+    "hf20": {
+      "endpoint": "https://router.huggingface.co/v1",
+      "model": "openai/gpt-oss-20b",
+      "json_mode": true
+    },
+    "hf120": {
+      "endpoint": "https://router.huggingface.co/v1",
+      "model": "openai/gpt-oss-120b",
+      "json_mode": true
+    }
+  },
+  "judge": "primary",
+  "calibration_fraction": 0.2,
+  "assets": {
+    "prompts/baseline.txt": "083c4bef252a8e97c0809ae7a5b54852c7ee3e800d5b0ccb93cbf1b942fcd816",
+    "prompts/bridge.txt": "9a52a5d21445f404cbb0b2fe0cf25d6017a5e8acb60d9604aa55e8884288e8e4",
+    "prompts/context_check.txt": "f40420143bee66e7966236c9eb4a39f4474d686b5ea9fc4e14d0de0c79121fe3",
+    "prompts/generate_factqa.txt": "cb9b6d2899692f0f31b45c60c0e5786bb7c435a0624f739ffde6efec3fcbecd3",
+    "prompts/generate_hallucinationqa.txt": "d024fec0509867cc3f1cdbb4cbea71bc0c6a6f206c20a1e53b759f8767ae0564",
+    "prompts/generate_multihopqa.txt": "231628f910ce5e555b4b0aefae75491aee6d4e9b3332a2f5d568afe1abf3b2ac",
+    "prompts/generate_numericqa.txt": "b362fce14e98c67ff7b2a3bffed8778df0ab9e23f001dfa6c18891b442e72572",
+    "prompts/generate_retrievalqa.txt": "e1fa20a1068a7a48d90fc343877af990daf03824a93a6f7ad466dc548dd12e31",
+    "prompts/grounded.txt": "e6914302ab1cf0938a27f57f36cfe828f0ddae63cfd0d07615cb9794b1afbfd5",
+    "prompts/hop.txt": "fdba5803bfee894123dc512753de9e3a25e4c8a18ba71093c1994f5d549aa229",
+    "prompts/judge_common.txt": "4e99542edda43a6cc96d6017431277571d87e58d42952a05c9479ae010c817bc",
+    "prompts/judge_factqa.txt": "a7ceac136a354e43841d3190c31db3545811131d08aa93c5967aed09511142b1",
+    "prompts/judge_hallucinationqa.txt": "8c8c544fd1a9d6361f27cdcb6d4d6d872fd2e4dc9f13faf28a216e350743f2d8",
+    "prompts/judge_multihopqa.txt": "4e40fd6e74f0d923149ac1039b9dd43d8832ccb54069734aed30f15b37004808",
+    "prompts/judge_numericqa.txt": "37d612696a50697b63519255e680c5bf2b5f1e46626b76c52f6590165c35a11a",
+    "prompts/judge_retrievalqa.txt": "d7517e780dfd837c9a39e0c2933a75e142b0b70e2c3858edf3552611bcceaaa0",
+    "prompts/rerank.txt": "6e845cfca86a99803955d52ba872bad0960fb36740ca513c35284e5518a7f722",
+    "prompts/smoke.txt": "27a0ab38a989b3d895f780b58073df2954893106f98bf487cb40ef561111a296",
+    "prompts/validate.txt": "f0c92c167b6b281c8f9c86604c412b0287f17765943230540aa316d44917f784",
+    "prompts/verify.txt": "cba4ccd84b398512a99122bb809e7fb6625de3975da5642e623cd4ed23d016a4",
+    "prompts/world_bridge.txt": "588349cf60bb24aef4ee797d28555edf4e9582bab63d7ea2cfed9be8f779e751",
+    "prompts/world_link.txt": "7da3fcfa7f92db5d9f0ca66f4a73477220aee13181721f8891adeafe2fd1f1e3",
+    "requirements-dev.txt": "11b0006f4e3d389726c8528c5b6797083f14aeaf1ea854cb961f975ad0ae3b39",
+    "requirements-e5.txt": "3f164c44e0df4919bf519d148c92b539b9fced05c06bcd6ae4409c9bb2df4440",
+    "requirements.txt": "d49e772e4bd9a7a63d4399b310b58f05decc39e8b3dc95e56c2b8002ba1333e9",
+    "warhammer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "warhammer/__main__.py": "b84f65bd433ef6eeaeb8bd247b9e97dd107aa96884bfebb4b07e74b33e7a2c88",
+    "warhammer/assistants.py": "10f5db7d5638d314bee7061a99e9edb90df5da912d3e427a3725e790bab3091a",
+    "warhammer/core.py": "3634d591375459447afa0ef15c3d7f4ecb2ed946f73a8c677ee38e70ecccd49f",
+    "warhammer/corpus.py": "61fc42d226c9247dff53dc1b55aa9dd78c1f7d1dfd331c41cfa24a389f36b216",
+    "warhammer/datasets.py": "0e2f96d8b8eb1df2ab774ef0d7d92c11eec6ef856ba9206219da1cd5f0fe3e1f",
+    "warhammer/e5.py": "dbbf1609b01bfa30cc9ff469f725d7a0fbc8b9e4d5844ebded435ffc58763d07",
+    "warhammer/evidence.py": "4194896a17a49cd44744ff5449feda8ab1ae23a9582a78c1a5c692899e6ded84",
+    "warhammer/experiment.py": "043b049669e5d81d886425268dda40e93c1fb700241ebcf02ac525a49520c4a8",
+    "warhammer/index_check.py": "f7531fa12206336e0324b053e416b4fba1eaf04a5b025e6e12274a9d8cf64971",
+    "warhammer/llm.py": "ddcde074854429734c990e879d94386db975c7cc6361691cac707d8ec5ecc4a6",
+    "warhammer/metrics.py": "07a3cacb653e80558ab012a811bfb36ae0ac78e80c8e644224a52c28239f61e7",
+    "warhammer/protocol.py": "6c892d447b6e42430a1c2cd61c8dea6d389567ed87dc3b282eb59fbed795470f",
+    "warhammer/retrieval.py": "6f17295156f4a1691801246484159ffdaccd9a73b677951d06f460440de9ca68",
+    "warhammer/search_eval.py": "d4088a52e33d785b073b6e8762edc72d30fea35600c8c0037241748adb0d7a70"
+  },
+  "id": "e68363babd06aab4814f77cf",
+  "example_counts": {
+    "factqa": 10,
+    "retrievalqa": 10,
+    "hallucinationqa": 10,
+    "multihopqa": 10,
+    "numericqa": 10
+  }
+}
