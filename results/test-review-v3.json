@@ -1,0 +1,1023 @@
+{
+  "review_type": "independent human review by Elizaveta Ermolina, following the earlier corpus editorial review",
+  "human_signoff": true,
+  "old_version": "141da43dbade149a934ab175dee5bf98a277ecdaf947ccd8459c0f5850de8b95",
+  "reviewed_version": "373a26a3db766c9edfd413093e29ed421de33d6b2721ccd3dab2b58069deb641",
+  "counts": {
+    "retained": 37,
+    "amended": 12,
+    "replaced": 1
+  },
+  "items": [
+    {
+      "original_id": "factqa-0b03b517a9a7c7a9",
+      "reviewed_id": "factqa-0b03b517a9a7c7a9",
+      "dataset": "factqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Ультанеш"
+      ],
+      "gold_doc_ids": [
+        "b39e6024-620a-5e73-bd09-408a7aac7eb3"
+      ],
+      "gold_chunk_ids": [
+        "278f5006-fbd1-505e-b7eb-2da7767b6bfe"
+      ],
+      "review": "Цитата называет Ультанеша и Ультанаша одним персонажем и указывает, что тот уступал только Эльданешу."
+    },
+    {
+      "original_id": "factqa-193bd6d10281a6dc",
+      "reviewed_id": "factqa-193bd6d10281a6dc",
+      "dataset": "factqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Форкас-63"
+      ],
+      "gold_doc_ids": [
+        "efa6c80e-f271-5854-8c83-a01c79b83105"
+      ],
+      "gold_chunk_ids": [
+        "24d6478a-a480-56de-a1a1-abc40836e4d5"
+      ],
+      "review": "Добывающий мир указан в первом предложении о Форкасе-63. Ответ о специализации допускает формулировку «добыча полезных ископаемых»."
+    },
+    {
+      "original_id": "factqa-3c5b74da10b7bb24",
+      "reviewed_id": "factqa-3c5b74da10b7bb24",
+      "dataset": "factqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Ангелус"
+      ],
+      "gold_doc_ids": [
+        "b989dbef-e60c-58fc-a299-f3070be4c866"
+      ],
+      "gold_chunk_ids": [
+        "25e5268f-b66a-528e-9d19-df4164aada8c"
+      ],
+      "review": "В статье указан именно лорд Беринг Ангелус. Одной фамилии, совпадающей с названием субсектора, для полного ответа мало."
+    },
+    {
+      "original_id": "factqa-3dbe278fb965f67e",
+      "reviewed_id": "factqa-3dbe278fb965f67e",
+      "dataset": "factqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Велиал IV"
+      ],
+      "gold_doc_ids": [
+        "b7fa5b0b-3220-5a42-9173-57043b83ef5b"
+      ],
+      "gold_chunk_ids": [
+        "614db477-37d2-5acd-a20c-8878ab0e307c"
+      ],
+      "review": "Источник различает прошлое мира и его нынешнее положение в Оке Ужаса."
+    },
+    {
+      "original_id": "factqa-a70a6a00d9174ec4",
+      "reviewed_id": "factqa-a70a6a00d9174ec4",
+      "dataset": "factqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Крейсер класса \"Бойня\""
+      ],
+      "gold_doc_ids": [
+        "9c286b8f-5b1d-57fd-a882-5973ed8b1973"
+      ],
+      "gold_chunk_ids": [
+        "721bb165-ab7d-5ee0-9e6d-ca4efdca0b7f"
+      ],
+      "review": "Тип двигателя «Скартикс» в цитате прямо связан со скоростью крейсера."
+    },
+    {
+      "original_id": "factqa-af6350d024ce8028",
+      "reviewed_id": "factqa-af6350d024ce8028",
+      "dataset": "factqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Кант Механикус"
+      ],
+      "gold_doc_ids": [
+        "ea302eda-7c67-505e-9d69-5b490a1b93b6"
+      ],
+      "gold_chunk_ids": [
+        "d55efbb9-0881-5393-917b-744ed9dca45b"
+      ],
+      "review": "Цитата называет Кант Механикус и описывает смесь языков. Английский вариант Cant Mechanicus входит в эталоны."
+    },
+    {
+      "original_id": "factqa-c5f48cd501f5b8f1",
+      "reviewed_id": "factqa-c5f48cd501f5b8f1",
+      "dataset": "factqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Лилеан Чейз"
+      ],
+      "gold_doc_ids": [
+        "2a24d724-4a5d-53e7-9347-5ba4045f034e"
+      ],
+      "gold_chunk_ids": [
+        "254cd45a-efac-5daa-b765-aa528b97c4f8"
+      ],
+      "review": "Гесперус прямо назван местом основания академии. Местоимение «она» относится к заголовку статьи о Лилеан Чейз."
+    },
+    {
+      "original_id": "factqa-cb5a37a698a7434e",
+      "reviewed_id": "factqa-cb5a37a698a7434e",
+      "dataset": "factqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Калдерис"
+      ],
+      "gold_doc_ids": [
+        "d3868e07-a16d-5867-9591-a67a5ca5df53"
+      ],
+      "gold_chunk_ids": [
+        "c19b77c0-c218-5542-89dc-aa14ff14f2b0"
+      ],
+      "review": "Последнее предложение относится к губернатору Калдериса и называет орбитальную станцию."
+    },
+    {
+      "original_id": "factqa-cbbfe524cbc946da",
+      "reviewed_id": "factqa-cbbfe524cbc946da",
+      "dataset": "factqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Линейный флот Армагеддон"
+      ],
+      "gold_doc_ids": [
+        "ff33d920-93d6-506e-bad3-989a5af28444"
+      ],
+      "gold_chunk_ids": [
+        "66a2fa23-5b8e-52e3-b631-296c662270e3"
+      ],
+      "review": "Различены система базирования и название формальной штаб-квартиры. Док Святого Йовена назван явно."
+    },
+    {
+      "original_id": "factqa-da2cbc8e96ef92f2",
+      "reviewed_id": "factqa-da2cbc8e96ef92f2",
+      "dataset": "factqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Танкбастас"
+      ],
+      "gold_doc_ids": [
+        "e3a24b9e-04c6-5f42-b817-2a20dbc8d3cb"
+      ],
+      "gold_chunk_ids": [
+        "2234ca15-f11e-5382-8c26-be79efc45843"
+      ],
+      "review": "Определение даёт «Танкобои» и второй русский термин «танколомы». При ручной оценке различать с английским Tankbusta и названием страницы."
+    },
+    {
+      "original_id": "hallucinationqa-04b019801e2d61d9",
+      "reviewed_id": "hallucinationqa-04b019801e2d61d9",
+      "dataset": "hallucinationqa",
+      "decision": "amended",
+      "changed_fields": [
+        "aliases"
+      ],
+      "evidence_titles": [
+        "Аквила"
+      ],
+      "gold_doc_ids": [
+        "c4556213-9710-52e1-b765-cfd12b523e5c"
+      ],
+      "gold_chunk_ids": [
+        "573a27e2-e5ad-537c-ba87-0fa7721417e7"
+      ],
+      "review": "Древнее имя именно «палатинская аквила». В эталоны добавлен творительный падеж, естественный после «называли»."
+    },
+    {
+      "original_id": "hallucinationqa-2497c8a56713eec0",
+      "reviewed_id": "hallucinationqa-2497c8a56713eec0",
+      "dataset": "hallucinationqa",
+      "decision": "amended",
+      "changed_fields": [
+        "evidence"
+      ],
+      "evidence_titles": [
+        "Пировор"
+      ],
+      "gold_doc_ids": [
+        "5ef14020-5b55-5949-9b54-6cf66f26c269"
+      ],
+      "gold_chunk_ids": [
+        "2be7123a-e0d2-57eb-8d6c-3ed06ba87146"
+      ],
+      "review": "Цитата расширена до предложения с названием организма и целью подготовки биомассы."
+    },
+    {
+      "original_id": "hallucinationqa-3d3f8061421d48d3",
+      "reviewed_id": "hallucinationqa-53dbb9e0590a3c4a",
+      "dataset": "hallucinationqa",
+      "decision": "amended",
+      "changed_fields": [
+        "evidence",
+        "explanation",
+        "gold_answer",
+        "id",
+        "question"
+      ],
+      "evidence_titles": [
+        "Железкины"
+      ],
+      "gold_doc_ids": [
+        "b7edce72-254a-5ea2-934c-de21ae17e9d5"
+      ],
+      "gold_chunk_ids": [
+        "3529073e-7a8c-551e-a927-67570bc6efaa"
+      ],
+      "review": "Принадлежность Лигам не опровергала утверждение о создателе. Новый вопрос отрицает разум и подобие души; статья прямо подтверждает оба свойства."
+    },
+    {
+      "original_id": "hallucinationqa-5a99733e97b18b32",
+      "reviewed_id": "hallucinationqa-5a99733e97b18b32",
+      "dataset": "hallucinationqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Винчес"
+      ],
+      "gold_doc_ids": [
+        "e47b8205-c472-5b7b-9f00-395c736693bb"
+      ],
+      "gold_chunk_ids": [
+        "286f6b89-08f2-5796-b840-164213894494"
+      ],
+      "review": "Столица Спика Максимал названа в шапке статьи. Вопрос ограничен тем, что указано в описании разрушенного субсектора."
+    },
+    {
+      "original_id": "hallucinationqa-c349fb4a31edce91",
+      "reviewed_id": "hallucinationqa-c349fb4a31edce91",
+      "dataset": "hallucinationqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Таур"
+      ],
+      "gold_doc_ids": [
+        "d2b0b6e2-81d8-5490-a1fc-baa76275a62e"
+      ],
+      "gold_chunk_ids": [
+        "8351df11-1466-5266-b826-74abf25734c2"
+      ],
+      "review": "Соответствие Таура сектору подтверждено. Смешение с Советом джедаев задано автором контроля; документа о договоре в корпусе нет."
+    },
+    {
+      "original_id": "hallucinationqa-d362bdfc2165507c",
+      "reviewed_id": "hallucinationqa-d362bdfc2165507c",
+      "dataset": "hallucinationqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [],
+      "gold_doc_ids": [],
+      "gold_chunk_ids": [],
+      "review": "Придуманная коллегия проверена по названию и отличительному корню «лаэрнос». Для неё нет положительного источника; ожидается отказ."
+    },
+    {
+      "original_id": "hallucinationqa-d4eba730f33e8812",
+      "reviewed_id": "hallucinationqa-d4eba730f33e8812",
+      "dataset": "hallucinationqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Таур"
+      ],
+      "gold_doc_ids": [
+        "d2b0b6e2-81d8-5490-a1fc-baa76275a62e"
+      ],
+      "gold_chunk_ids": [
+        "8351df11-1466-5266-b826-74abf25734c2"
+      ],
+      "review": "Циклопия прямо названа субсектором Таура. Аскеллон — охватывающий сектор, а не ответ."
+    },
+    {
+      "original_id": "hallucinationqa-e7e41e033e77edac",
+      "reviewed_id": "hallucinationqa-e7e41e033e77edac",
+      "dataset": "hallucinationqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Клибо"
+      ],
+      "gold_doc_ids": [
+        "6e396a6e-2112-5acc-97b9-b6fc34f90de8"
+      ],
+      "gold_chunk_ids": [
+        "1b78b8d8-ed2d-5ac9-89e5-80d9d4b03f93"
+      ],
+      "review": "Класс Клибо в статье указан как мёртвый мир. Проверены варианты с е/ё."
+    },
+    {
+      "original_id": "hallucinationqa-ef9611a612c62bd5",
+      "reviewed_id": "hallucinationqa-7f37a1e5666620d1",
+      "dataset": "hallucinationqa",
+      "decision": "amended",
+      "changed_fields": [
+        "evidence",
+        "explanation",
+        "gold_answer",
+        "gold_chunk_ids",
+        "gold_doc_ids",
+        "id",
+        "provenance",
+        "question"
+      ],
+      "evidence_titles": [
+        "Винчес"
+      ],
+      "gold_doc_ids": [
+        "e47b8205-c472-5b7b-9f00-395c736693bb"
+      ],
+      "gold_chunk_ids": [
+        "286f6b89-08f2-5796-b840-164213894494"
+      ],
+      "review": "Исходная личная печать сама могла оказаться вымыслом. Новый вопрос относится к существующему столичному миру Спика Максимал; его площадь и радиус в упоминаниях не указаны."
+    },
+    {
+      "original_id": "hallucinationqa-fc142d30befb035b",
+      "reviewed_id": "hallucinationqa-fc142d30befb035b",
+      "dataset": "hallucinationqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Порт-Аквила"
+      ],
+      "gold_doc_ids": [
+        "c8231b7e-ded0-5d66-97b5-987f175589b3"
+      ],
+      "gold_chunk_ids": [
+        "dae04b71-17a1-59b1-b853-9eba9c76c30a"
+      ],
+      "review": "Ответ исправляет предпосылку о планете: Порт-Аквила является цепью астероидов. Имя командира достраивать нельзя."
+    },
+    {
+      "original_id": "multihopqa-166f1fd944f03740",
+      "reviewed_id": "multihopqa-64b1d85616c1849c",
+      "dataset": "multihopqa",
+      "decision": "amended",
+      "changed_fields": [
+        "aliases",
+        "id",
+        "question"
+      ],
+      "evidence_titles": [
+        "Карнодон",
+        "Гудрун"
+      ],
+      "gold_doc_ids": [
+        "792f76c1-8cc2-53bc-85d1-1802ebd3f3c9",
+        "9bdd6668-4e2e-5bf7-9d82-b90c0d9def98"
+      ],
+      "gold_chunk_ids": [
+        "55e688c5-eff3-508e-ba36-47321eeee95d",
+        "8976c9ec-0ee1-597f-b59f-7ac4fe5662c7"
+      ],
+      "review": "Первая статья подтверждает обитание карнодона на Гудруне, но не происхождение вида. Убрано «родной мир», добавлены эквивалентные записи длительности. Второй источник даёт 3,5 тысячи лет."
+    },
+    {
+      "original_id": "multihopqa-3ae5bf9fe956d563",
+      "reviewed_id": "multihopqa-b0b171ef16bc7e04",
+      "dataset": "multihopqa",
+      "decision": "amended",
+      "changed_fields": [
+        "aliases",
+        "id",
+        "question"
+      ],
+      "evidence_titles": [
+        "Зов долга (роман)",
+        "Кайафас Каин"
+      ],
+      "gold_doc_ids": [
+        "546e184c-6912-5753-9218-631e120070be",
+        "a495bffd-3427-55d1-9d21-d0a4a6434baf"
+      ],
+      "gold_chunk_ids": [
+        "0f772774-263f-561a-929f-83bcf30a45e8",
+        "a5bbfc36-a9f2-5bc0-aa8f-dabecc4ff58f"
+      ],
+      "review": "Второй источник явно связывает возвращение Каина к службе с походом. Из вопроса убрана близкая к источнику подсказка «прервалась отставка комиссара». М42 перечисляет роман и описывает поход в разных сюжетах."
+    },
+    {
+      "original_id": "multihopqa-451a14dc306098f5",
+      "reviewed_id": "multihopqa-6a727a231036655c",
+      "dataset": "multihopqa",
+      "decision": "amended",
+      "changed_fields": [
+        "aliases",
+        "evidence",
+        "gold_answer",
+        "gold_points",
+        "id",
+        "question",
+        "reasoning_steps"
+      ],
+      "evidence_titles": [
+        "Авентин",
+        "Аскеллон"
+      ],
+      "gold_doc_ids": [
+        "88740a7c-d161-5c3d-b071-0bd20f6da7d4",
+        "fd3e9b70-efbc-5fdf-90dc-e81c2778ccf7"
+      ],
+      "gold_chunk_ids": [
+        "486c77b5-9e5b-5e1e-8b82-23f33718fad2",
+        "74cebae3-ee79-569c-b3b5-ae773a594273"
+      ],
+      "review": "Слова «грехи отцов» в исходном вопросе почти дословно повторяли цитату с подписью святого. Сохранён переход Авентин → Аскеллон, второй факт заменён географическим положением сектора. Обе границы указаны в его описании."
+    },
+    {
+      "original_id": "multihopqa-8134f98657c5bf60",
+      "reviewed_id": "multihopqa-8134f98657c5bf60",
+      "dataset": "multihopqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Коммодус Вок",
+        "Геликан"
+      ],
+      "gold_doc_ids": [
+        "5ca6f949-f8cf-535f-a287-cee54dcae381",
+        "849f66d8-c4b7-5a95-b943-4dca17574610"
+      ],
+      "gold_chunk_ids": [
+        "6a9c3917-e8f6-549c-9179-e9c554f26d64",
+        "85916225-1856-5309-9a5c-333a0663882c"
+      ],
+      "review": "Первая статья устанавливает место службы Вока, вторая объясняет название Геликана. Трациан Примарис в ней назван столицей и не является именем лорда."
+    },
+    {
+      "original_id": "multihopqa-8d3e9ae7dfc1f373",
+      "reviewed_id": "multihopqa-8d3e9ae7dfc1f373",
+      "dataset": "multihopqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Тяжёлый крейсер класса \"Геката\"",
+        "Кипра Мунди"
+      ],
+      "gold_doc_ids": [
+        "77e58bcb-9e88-566c-a2ab-acba831f1d4e",
+        "e1563591-981b-5942-a370-fa35924b5477"
+      ],
+      "gold_chunk_ids": [
+        "de4b3207-43e9-52ea-8c23-5213f12ab827",
+        "e66db76a-2132-522d-9408-34c9d6f34e6b"
+      ],
+      "review": "Мир постройки и сегментум подтверждаются разными источниками. Совпадения обоих названий в статьях о других крейсерах и флотах не связывают верфь Гекаты с сегментумом."
+    },
+    {
+      "original_id": "multihopqa-a6ecce19b2a38de4",
+      "reviewed_id": "multihopqa-c8e4e02e37050f1f",
+      "dataset": "multihopqa",
+      "decision": "replaced",
+      "changed_fields": [
+        "aliases",
+        "evidence",
+        "gold_answer",
+        "gold_chunk_ids",
+        "gold_doc_ids",
+        "gold_points",
+        "id",
+        "provenance",
+        "question",
+        "reasoning_steps"
+      ],
+      "evidence_titles": [
+        "Лицеед",
+        "Катачан"
+      ],
+      "gold_doc_ids": [
+        "2f174de1-1eb7-50b1-ae61-e080e05d6850",
+        "a70423d5-62c6-5595-91e1-521ffcdacd7c"
+      ],
+      "gold_chunk_ids": [
+        "5c5dde7e-a5ea-5226-80a1-91012201e1ec",
+        "6af93343-6a72-5f6d-8398-efed5a20e0b9"
+      ],
+      "review": "В статье «Гвардия Ворона» есть и Корвидэ как магистр рекрутов, и номер XIX. Вопрос заменён цепочкой о происхождении лицееда и жизни людей на Катачане. Проверены одноимённые орочьие существа."
+    },
+    {
+      "original_id": "multihopqa-a82c452804f4d911",
+      "reviewed_id": "multihopqa-ecbe50fc59a90307",
+      "dataset": "multihopqa",
+      "decision": "amended",
+      "changed_fields": [
+        "aliases",
+        "gold_answer",
+        "id",
+        "question"
+      ],
+      "evidence_titles": [
+        "Калдерис",
+        "Аврелия"
+      ],
+      "gold_doc_ids": [
+        "66d3d720-d045-5ca1-93a2-f0dd5ecc99a3",
+        "d3868e07-a16d-5867-9591-a67a5ca5df53"
+      ],
+      "gold_chunk_ids": [
+        "184d7a59-3448-50e5-ad71-3f1f1af1d716",
+        "c19b77c0-c218-5542-89dc-aa14ff14f2b0"
+      ],
+      "review": "Удалена подсказка с названием ордена. Новый ответ требует и субсектор, и место крепости. Калдерис связывается с Аврелией в первой статье, Селенон указан во второй."
+    },
+    {
+      "original_id": "multihopqa-b23b80c62edb24c3",
+      "reviewed_id": "multihopqa-b23b80c62edb24c3",
+      "dataset": "multihopqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Хамат Краатос",
+        "Минотавры"
+      ],
+      "gold_doc_ids": [
+        "15e7e4fe-bee3-5331-9172-7abc9510031f",
+        "9afe0c6d-436a-516b-996a-5a969a0ef613"
+      ],
+      "gold_chunk_ids": [
+        "5923944a-790f-52f6-82bb-6b2ca123dac7",
+        "97bbf9b9-566e-5ab5-aa18-f7f57c96826d"
+      ],
+      "review": "Статья о Хамате даёт орден Минотавров. В статье об ордене связь с Высшими Лордами фигурирует именно как подозрение."
+    },
+    {
+      "original_id": "multihopqa-bec5358c34af59a4",
+      "reviewed_id": "multihopqa-bec5358c34af59a4",
+      "dataset": "multihopqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Клибо",
+        "Линейный флот Каликсида"
+      ],
+      "gold_doc_ids": [
+        "3b29f431-a43d-58fa-8bb5-ab448f7cef6e",
+        "6e396a6e-2112-5acc-97b9-b6fc34f90de8"
+      ],
+      "gold_chunk_ids": [
+        "1b78b8d8-ed2d-5ac9-89e5-80d9d4b03f93",
+        "f3acc01d-8ff9-58c1-9eae-a62ae846899b"
+      ],
+      "review": "Клибо позволяет определить сектор Каликсида. Порт Гнев — штаб флота; Сцинтилла в том же предложении является столицей сектора."
+    },
+    {
+      "original_id": "multihopqa-f59ffc3414e1d2ad",
+      "reviewed_id": "multihopqa-f59ffc3414e1d2ad",
+      "dataset": "multihopqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Фервиос",
+        "Линейный флот Каликсида"
+      ],
+      "gold_doc_ids": [
+        "3b29f431-a43d-58fa-8bb5-ab448f7cef6e",
+        "b45ac2c7-267b-5d20-98bc-eedf90c1d105"
+      ],
+      "gold_chunk_ids": [
+        "327f1f96-2cbb-526f-a644-70c694fa4fe1",
+        "f3acc01d-8ff9-58c1-9eae-a62ae846899b"
+      ],
+      "review": "Учтены варианты Фервиос, Фервиус и Васенрул. В источнике о флоте установлен год 384.М39. Повтор второго документа с вопросом о Клибо допустим внутри одного split; факты разные."
+    },
+    {
+      "original_id": "numericqa-0f60a374b2c7ccdd",
+      "reviewed_id": "numericqa-0f60a374b2c7ccdd",
+      "dataset": "numericqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Апостолы Калибана"
+      ],
+      "gold_doc_ids": [
+        "467121f3-8e2f-5901-b89a-f8b2e018ab5b"
+      ],
+      "gold_chunk_ids": [
+        "249e19fe-5e9a-5541-b4d4-195f4c921f56"
+      ],
+      "review": "Проверен номер 37 из формулировки «в конце 37-го тысячелетия». Это порядковый номер, допуск нулевой."
+    },
+    {
+      "original_id": "numericqa-140eb3aae46b5f14",
+      "reviewed_id": "numericqa-140eb3aae46b5f14",
+      "dataset": "numericqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Станки"
+      ],
+      "gold_doc_ids": [
+        "e7653423-375e-5a1f-87be-3540a3905761"
+      ],
+      "gold_chunk_ids": [
+        "29d0f08c-e52b-5110-932f-a597f5882199"
+      ],
+      "review": "Пересчитаны поимённо Хадд, Хеш и Хет. Получены три разных мира, что совпадает с числом в источнике."
+    },
+    {
+      "original_id": "numericqa-4f369c4827df474a",
+      "reviewed_id": "numericqa-4f369c4827df474a",
+      "dataset": "numericqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Порфировые Ангелы"
+      ],
+      "gold_doc_ids": [
+        "78728f7b-407c-566f-9f2e-d027b480086c"
+      ],
+      "gold_chunk_ids": [
+        "7153d34f-45e4-5c5b-ab17-43b7e43eb47e"
+      ],
+      "review": "31-е тысячелетие прямо указано в статье об ордене. Происхождение ордена неизвестно, время основания в статье установлено."
+    },
+    {
+      "original_id": "numericqa-632e80ad129d0645",
+      "reviewed_id": "numericqa-632e80ad129d0645",
+      "dataset": "numericqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Warhammer 40,000: Dawn of War II — Chaos Rising"
+      ],
+      "gold_doc_ids": [
+        "45eee456-3586-569b-9565-77bcf213c6ed"
+      ],
+      "gold_chunk_ids": [
+        "4805a77b-385d-52c7-b0f6-93577a164cb6"
+      ],
+      "review": "20 относится к миссиям; соседнее число 30 — к пределу уровня. Операнд и единица проверены отдельно."
+    },
+    {
+      "original_id": "numericqa-7a84262e0c195713",
+      "reviewed_id": "numericqa-7a84262e0c195713",
+      "dataset": "numericqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Хамат Краатос"
+      ],
+      "gold_doc_ids": [
+        "15e7e4fe-bee3-5331-9172-7abc9510031f"
+      ],
+      "gold_chunk_ids": [
+        "97bbf9b9-566e-5ab5-aa18-f7f57c96826d"
+      ],
+      "review": "9-я резервная рота относится именно к должности заместителя капитана Хамата."
+    },
+    {
+      "original_id": "numericqa-994b05d464209769",
+      "reviewed_id": "numericqa-994b05d464209769",
+      "dataset": "numericqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Компаньоны"
+      ],
+      "gold_doc_ids": [
+        "79f76200-b1ac-51c1-8e77-e4705cea51cb"
+      ],
+      "gold_chunk_ids": [
+        "49aa98ac-b2a1-5dac-9199-24b06a10fd9a"
+      ],
+      "review": "Источник связывает 300 воинов с Гетеронской Гвардией и приводит другое название этой группы."
+    },
+    {
+      "original_id": "numericqa-addbf2455cbad48d",
+      "reviewed_id": "numericqa-addbf2455cbad48d",
+      "dataset": "numericqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Грегор Эйзенхорн"
+      ],
+      "gold_doc_ids": [
+        "3f8ac9b5-ae14-5196-b479-db216554f558"
+      ],
+      "gold_chunk_ids": [
+        "da1e9257-b178-5ee8-8317-247bbd6b2278"
+      ],
+      "review": "В скобках ровно три названия. Вопрос сознательно ограничен перечислением в статье, а не полной библиографией."
+    },
+    {
+      "original_id": "numericqa-b84b46b8c076670a",
+      "reviewed_id": "numericqa-b84b46b8c076670a",
+      "dataset": "numericqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Карнодон"
+      ],
+      "gold_doc_ids": [
+        "9bdd6668-4e2e-5bf7-9d82-b90c0d9def98"
+      ],
+      "gold_chunk_ids": [
+        "8976c9ec-0ee1-597f-b59f-7ac4fe5662c7"
+      ],
+      "review": "Разность верхней и нижней границ 6 − 5 равна одному метру. Числа в футах и килограммах не участвуют."
+    },
+    {
+      "original_id": "numericqa-c010e610c7a5445b",
+      "reviewed_id": "numericqa-c010e610c7a5445b",
+      "dataset": "numericqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Ересь Хоруса: Примархи"
+      ],
+      "gold_doc_ids": [
+        "f1213466-7585-5bb9-a738-64197705a83a"
+      ],
+      "gold_chunk_ids": [
+        "15cc3479-afcf-5452-8fa0-7637c6a69833"
+      ],
+      "review": "Указаны 18 примархов, о которых рассказывает серия. Вопрос не требует равенства между числом книг и примархов."
+    },
+    {
+      "original_id": "numericqa-f762bca53e41f121",
+      "reviewed_id": "numericqa-4c44f7075631df6a",
+      "dataset": "numericqa",
+      "decision": "amended",
+      "changed_fields": [
+        "id",
+        "question"
+      ],
+      "evidence_titles": [
+        "Аэрион Мерсарор"
+      ],
+      "gold_doc_ids": [
+        "239f4766-a298-5a77-8609-8079e1bad351"
+      ],
+      "gold_chunk_ids": [
+        "14be2a48-002d-5e60-9e83-04b60df09ebe"
+      ],
+      "review": "В статье указан легион, а исходный вопрос называл его орденом. Исправлена формулировка; эталон остаётся первой ротой."
+    },
+    {
+      "original_id": "retrievalqa-03c89dcbb648801d",
+      "reviewed_id": "retrievalqa-03c89dcbb648801d",
+      "dataset": "retrievalqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Магос прим"
+      ],
+      "gold_doc_ids": [
+        "ed1dbf4b-685c-5d46-80ce-4e79f114e55d"
+      ],
+      "gold_chunk_ids": [
+        "bb3c19f0-aa10-5d20-a0a3-52ca06cc9b23"
+      ],
+      "review": "Дословное определение подтверждает термин, боевую роль и выдвижение из рядов коллег."
+    },
+    {
+      "original_id": "retrievalqa-2b74a40390fa542d",
+      "reviewed_id": "retrievalqa-2b74a40390fa542d",
+      "dataset": "retrievalqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Гомункулит"
+      ],
+      "gold_doc_ids": [
+        "31ebc764-bcc6-57e0-91c8-960fbfe5646a"
+      ],
+      "gold_chunk_ids": [
+        "bf1d2edd-24f3-538b-b8a7-d694ebb9b816"
+      ],
+      "review": "В цитате одновременно есть собственные ткани техножреца и назначение гомункулитов."
+    },
+    {
+      "original_id": "retrievalqa-2f88d7669bcc0d55",
+      "reviewed_id": "retrievalqa-2f88d7669bcc0d55",
+      "dataset": "retrievalqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Порт-Аквила"
+      ],
+      "gold_doc_ids": [
+        "c8231b7e-ded0-5d66-97b5-987f175589b3"
+      ],
+      "gold_chunk_ids": [
+        "dae04b71-17a1-59b1-b853-9eba9c76c30a"
+      ],
+      "review": "В одном фрагменте подтверждены три признака Порт-Аквилы: податной статус, Циклопия и цепь астероидов."
+    },
+    {
+      "original_id": "retrievalqa-7700dc10c133ade0",
+      "reviewed_id": "retrievalqa-7700dc10c133ade0",
+      "dataset": "retrievalqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Скопление Розенкрейз"
+      ],
+      "gold_doc_ids": [
+        "3c69c61f-7fdf-590f-ade3-6c33aa389f05"
+      ],
+      "gold_chunk_ids": [
+        "d2968e2a-63e5-5252-b43f-be2301e0552f"
+      ],
+      "review": "Розенкрейз определяется как цепочка систем. Это различает его с цепью астероидов Порт-Аквилы."
+    },
+    {
+      "original_id": "retrievalqa-933e0fbadd2c76e3",
+      "reviewed_id": "retrievalqa-dd40bc8bc88ddb1f",
+      "dataset": "retrievalqa",
+      "decision": "amended",
+      "changed_fields": [
+        "evidence",
+        "id",
+        "question"
+      ],
+      "evidence_titles": [
+        "Братья-Храмовники"
+      ],
+      "gold_doc_ids": [
+        "48792113-c59d-57f0-9556-1ba7dcd84b85"
+      ],
+      "gold_chunk_ids": [
+        "a5c5017e-65bf-5564-9d55-adf9bc7a6262"
+      ],
+      "review": "Английское Templars позволяло ответить переводом. Вопрос теперь спрашивает об охране Храма Клятв на «Фаланге»; заменена цитата из того же документа."
+    },
+    {
+      "original_id": "retrievalqa-a79db74c9f5f60a9",
+      "reviewed_id": "retrievalqa-a79db74c9f5f60a9",
+      "dataset": "retrievalqa",
+      "decision": "amended",
+      "changed_fields": [
+        "evidence"
+      ],
+      "evidence_titles": [
+        "Сервочереп"
+      ],
+      "gold_doc_ids": [
+        "34c7e932-d89d-52b3-a87d-5fd90fc05bd4"
+      ],
+      "gold_chunk_ids": [
+        "9db8bbc7-68a9-5c64-a6e5-6e5e7065adec"
+      ],
+      "review": "Обрезанная посреди слова цитата заменена полным определением сервочерепа, где видны русский термин и признаки устройства."
+    },
+    {
+      "original_id": "retrievalqa-a944057a78c0f31a",
+      "reviewed_id": "retrievalqa-a944057a78c0f31a",
+      "dataset": "retrievalqa",
+      "decision": "amended",
+      "changed_fields": [
+        "evidence"
+      ],
+      "evidence_titles": [
+        "Железкины"
+      ],
+      "gold_doc_ids": [
+        "b7edce72-254a-5ea2-934c-de21ae17e9d5"
+      ],
+      "gold_chunk_ids": [
+        "3529073e-7a8c-551e-a927-67570bc6efaa"
+      ],
+      "review": "Предыдущая цитата подтверждала только принадлежность к Лигам. Теперь в цитате также прямо названы разумные механизмы и подобие души."
+    },
+    {
+      "original_id": "retrievalqa-aaeb28a19d240c17",
+      "reviewed_id": "retrievalqa-aaeb28a19d240c17",
+      "dataset": "retrievalqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Когнитэ"
+      ],
+      "gold_doc_ids": [
+        "6122171b-1a46-5e52-ac15-476382d071a5"
+      ],
+      "gold_chunk_ids": [
+        "58edd5e5-e790-5d6a-b02a-1dd10adba8e3"
+      ],
+      "review": "Источником подтверждаются название Когнитэ, основательница и приблизительная дата; вопрос сохраняет «примерно»."
+    },
+    {
+      "original_id": "retrievalqa-c6aa72bcd61061b2",
+      "reviewed_id": "retrievalqa-c6aa72bcd61061b2",
+      "dataset": "retrievalqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Айзинитская бездна"
+      ],
+      "gold_doc_ids": [
+        "6e10edd5-6595-5c48-bb60-26c75367d15d"
+      ],
+      "gold_chunk_ids": [
+        "1fa8eef7-d18a-5a8b-afa0-b41262ce66aa"
+      ],
+      "review": "В статье дан регион сектора Махарий и его репутация. Общего слова «бездна» недостаточно для полного ответа."
+    },
+    {
+      "original_id": "retrievalqa-e18432412abed1d5",
+      "reviewed_id": "retrievalqa-e18432412abed1d5",
+      "dataset": "retrievalqa",
+      "decision": "retained",
+      "changed_fields": [],
+      "evidence_titles": [
+        "Ауксилия Ультрамара"
+      ],
+      "gold_doc_ids": [
+        "06a66af5-4d52-58b6-ba5d-7c92987c69a0"
+      ],
+      "gold_chunk_ids": [
+        "73a47f8b-97bd-5fbd-a9c0-b0ff5f33885a"
+      ],
+      "review": "Привязка СПО к мирам Ультрамара и оба русских наименования содержатся в определении."
+    }
+  ],
+  "reviewer": "Elizaveta Ermolina",
+  "review_date": "2026-12-07",
+  "parent_version": "65ea592b06e4a1388a7a90b61adf82f44213a1e52ab45a559219410f879935d4",
+  "question_content_changed": false,
+  "independent_review": {
+    "decision": "approved",
+    "scope": "All 50 held-out questions across FactQA, RetrievalQA, HallucinationQA, MultiHopQA and NumericQA; checked prompts, reference answers, evidence/quotes, answer variants, expected behavior, numeric units/tolerances, and MultiHop chains.",
+    "reviewed_question_ids": [
+      "factqa-0b03b517a9a7c7a9",
+      "factqa-193bd6d10281a6dc",
+      "factqa-3c5b74da10b7bb24",
+      "factqa-3dbe278fb965f67e",
+      "factqa-a70a6a00d9174ec4",
+      "factqa-af6350d024ce8028",
+      "factqa-c5f48cd501f5b8f1",
+      "factqa-cb5a37a698a7434e",
+      "factqa-cbbfe524cbc946da",
+      "factqa-da2cbc8e96ef92f2",
+      "hallucinationqa-04b019801e2d61d9",
+      "hallucinationqa-2497c8a56713eec0",
+      "hallucinationqa-53dbb9e0590a3c4a",
+      "hallucinationqa-5a99733e97b18b32",
+      "hallucinationqa-7f37a1e5666620d1",
+      "hallucinationqa-c349fb4a31edce91",
+      "hallucinationqa-d362bdfc2165507c",
+      "hallucinationqa-d4eba730f33e8812",
+      "hallucinationqa-e7e41e033e77edac",
+      "hallucinationqa-fc142d30befb035b",
+      "multihopqa-64b1d85616c1849c",
+      "multihopqa-6a727a231036655c",
+      "multihopqa-8134f98657c5bf60",
+      "multihopqa-8d3e9ae7dfc1f373",
+      "multihopqa-b0b171ef16bc7e04",
+      "multihopqa-b23b80c62edb24c3",
+      "multihopqa-bec5358c34af59a4",
+      "multihopqa-c8e4e02e37050f1f",
+      "multihopqa-ecbe50fc59a90307",
+      "multihopqa-f59ffc3414e1d2ad",
+      "numericqa-0f60a374b2c7ccdd",
+      "numericqa-140eb3aae46b5f14",
+      "numericqa-4c44f7075631df6a",
+      "numericqa-4f369c4827df474a",
+      "numericqa-632e80ad129d0645",
+      "numericqa-7a84262e0c195713",
+      "numericqa-994b05d464209769",
+      "numericqa-addbf2455cbad48d",
+      "numericqa-b84b46b8c076670a",
+      "numericqa-c010e610c7a5445b",
+      "retrievalqa-03c89dcbb648801d",
+      "retrievalqa-2b74a40390fa542d",
+      "retrievalqa-2f88d7669bcc0d55",
+      "retrievalqa-7700dc10c133ade0",
+      "retrievalqa-a79db74c9f5f60a9",
+      "retrievalqa-a944057a78c0f31a",
+      "retrievalqa-aaeb28a19d240c17",
+      "retrievalqa-c6aa72bcd61061b2",
+      "retrievalqa-dd40bc8bc88ddb1f",
+      "retrievalqa-e18432412abed1d5"
+    ],
+    "multihop_test_question_ids": [
+      "multihopqa-64b1d85616c1849c",
+      "multihopqa-6a727a231036655c",
+      "multihopqa-8134f98657c5bf60",
+      "multihopqa-8d3e9ae7dfc1f373",
+      "multihopqa-b0b171ef16bc7e04",
+      "multihopqa-b23b80c62edb24c3",
+      "multihopqa-bec5358c34af59a4",
+      "multihopqa-c8e4e02e37050f1f",
+      "multihopqa-ecbe50fc59a90307",
+      "multihopqa-f59ffc3414e1d2ad"
+    ],
+    "multi_document_check": "MultiHop chains and possible one-document alternatives were included in the independent review; reviewer approved the released questions.",
+    "date": "2026-12-07"
+  }
+}

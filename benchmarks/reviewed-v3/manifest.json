@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "factqa": {
+      "dev": 5,
+      "test": 10
+    },
+    "retrievalqa": {
+      "dev": 5,
+      "test": 10
+    },
+    "hallucinationqa": {
+      "dev": 5,
+      "test": 10
+    },
+    "multihopqa": {
+      "dev": 5,
+      "test": 10
+    },
+    "numericqa": {
+      "dev": 5,
+      "test": 10
+    }
+  },
+  "version": "373a26a3db766c9edfd413093e29ed421de33d6b2721ccd3dab2b58069deb641",
+  "corpus_sha256": "37bb697ad5b671a230f626e28cfaefe29f0e52da3a99375c4d5000aa39100c39",
+  "status": "released",
+  "provenance": "Independent human review: Elizaveta Ermolina reviewed and approved all 50 held-out questions, including answer/evidence alignment, acceptable variants and MultiHop chains, on 2026-12-07. Question text and evidence are unchanged from reviewed-v2; this snapshot records review provenance.",
+  "parent_version": "65ea592b06e4a1388a7a90b61adf82f44213a1e52ab45a559219410f879935d4"
+}

@@ -41,7 +41,7 @@
 
 ## Что выполнено 5 декабря
 
-В [снимке v2](../benchmarks/candidate-v2/manifest.json) 75 вопросов. В dev перенесены 25 ранее доступных вопросов, остальные вопросы пилота доступны для диагностики. Все 50 кандидатов в test составлены заново по закреплённому корпусу. Проверены контрольные суммы, размеры каждого разбиения, цитаты, идентификаторы, арифметические эталоны и баланс HallucinationQA. Поиск пересечений источников и символьных триграмм прошёл. При сравнении 50 кандидатов с 32 ранее виденными вопросами с помощью E5 максимальная косинусная близость составила 0,853 при пороге 0,90. Среди 1 225 пар внутри нового test максимум равен 0,8995. Близкие формулировки и возможность решить MultiHopQA по одной статье требуют независимой смысловой проверки. [Проверка пересечений](../results/candidate-v2-overlap.json). До смены статуса снимка команды оценки закрывают test.
+Исторический кандидат `candidate-v2` содержал 75 вопросов; после редакторских исправлений был опубликован снимок `reviewed-v2`. На 8 декабря 2026 года независимое человеческое ревью всех 50 отложенных вопросов завершено и записано в [снимке reviewed-v3](../benchmarks/reviewed-v3/manifest.json) и [реестре ревью](../results/test-review-v3.json). Предыдущие проверки пересечений и E5-расстояний описаны в [отчёте](../results/candidate-v2-overlap.json); они не заменяют ревью содержимого.
 
 Команда `verify-index` сверила идентификаторы, тексты, метаданные и векторы всех 16 559 фрагментов E5. На этом индексе выполнен поиск по пяти dev-вопросам RetrievalQA. У каждого один размеченный документ и фрагмент. MRR рассчитан по выдаче глубиной 30; значения Recall относятся к размеченным источникам.
 
@@ -63,20 +63,20 @@
 
 ```bash
 HF_HUB_OFFLINE=1 WARHAMMER_FULL_CORPUS_TEST=1 python -m pytest -q
-python -m warhammer verify-data --dataset benchmarks/reviewed-v2 --final
-WARHAMMER_ENCODER=e5 python -m warhammer search-eval --dataset benchmarks/reviewed-v2 --split dev --out data/results/reviewed-v2-retrieval-dev-e5.json
+python -m warhammer verify-data --dataset benchmarks/reviewed-v3 --final
+WARHAMMER_ENCODER=e5 python -m warhammer search-eval --dataset benchmarks/reviewed-v3 --split dev --out data/results/reviewed-v3-retrieval-dev-e5.json
 ```
 
 Следующий облачный пилот использует пять dev-вопросов, семь ассистентов и основного судью. Для него нужны рабочие доступы Groq и Cloud.ru. При исчерпании временной квоты повтор команды с той же конфигурацией продолжит сохранённый прогон.
 
 ```bash
-WARHAMMER_ENCODER=e5 python -m warhammer benchmark --dataset benchmarks/reviewed-v2 --split dev --per-kind 1 --assistants baseline-groq baseline-cloudru naive hybrid reranking multihop corrective
+WARHAMMER_ENCODER=e5 python -m warhammer benchmark --dataset benchmarks/reviewed-v3 --split dev --per-kind 1 --assistants baseline-groq baseline-cloudru naive hybrid reranking multihop corrective
 ```
 
-После dev-пилота выполнить сравнения по одному фактору из этапов 2b–2d и зафиксировать модель и настройки. Рецензент сверяет каждый эталон с корпусом, у MultiHopQA проверяет необходимость обеих статей, у новых test-вопросов — смысловые повторы. При исправлениях пересчитать версию через ту же сериализацию, которую проверяет `load_dataset_snapshot`. Решение рецензента привязать к хешу версии в PR. После одобрения установить в манифесте `status=released`. Для FRIDA потребуется доступный и сверенный полный индекс этой модели. Для повторения описанного профиля E5 итоговая команда приведена ниже.
+Независимое ревью всех 50 test-вопросов уже проведено Элизаветой Ермолиной и записано для снимка `reviewed-v3` с хешем `373a26a3db766c9edfd413093e29ed421de33d6b2721ccd3dab2b58069deb641`. При дальнейшем исправлении вопроса создайте новую версию, пересчитайте fingerprint через ту же сериализацию, которую проверяет `load_dataset_snapshot`, и повторно согласуйте изменённую запись. Для FRIDA потребуется доступный и сверенный полный индекс этой модели. Для повторения описанного профиля E5 итоговая команда приведена ниже.
 
 ```bash
-WARHAMMER_ENCODER=e5 python -m warhammer benchmark --dataset benchmarks/reviewed-v2 --split test --final --calibration .2
+WARHAMMER_ENCODER=e5 python -m warhammer benchmark --dataset benchmarks/reviewed-v3 --split test --final --calibration .2
 ```
 
 При 350 ответах эта доля направляет 70 ответов второму судье, по два вопроса на тип для каждой системы. После запуска экспортировать слепую проверку через `human-review --per-group 2`, внести реальные оценки и разобрать разногласия. Экспорт для человека в первую очередь берёт те же ячейки, которые оценили оба судьи. Имя ассистента и вердикты ему скрыты. Критерий публикации итогов — 350 пар с ответом и основным вердиктом, отчёт о покрытии, отдельная калибровка и ручное ревью. Затем обновить [презентацию](warhammer-rag.pptx) и повторить пользовательский сценарий на итоговом прогоне.
