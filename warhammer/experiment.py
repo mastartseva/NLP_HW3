@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 import json
 import logging
@@ -120,70 +121,90 @@ async def evaluate(llm, cfg, retrieval, store, metadata, examples):
     run_id = metadata["id"]
     calibration = calibration_examples(examples, cfg.benchmark.seed, metadata["calibration_fraction"])
     blocked = set()
-    for dataset in KINDS:
-        for example in (item for item in examples if item.dataset == dataset):
-            for name in metadata["assistant_ids"]:
-                row = store.get(run_id, name, example.id)
-                if row.get("status") in {"complete", "content_filtered"}:
-                    continue
-                row.update(assistant_id=name, dataset=dataset, example=example.id,
-                           question=example.question, gold_answer=example.gold_answer, status="partial")
-                usage = Usage()
-                stage = "answer"
-                spec = (REGISTRY | OPTIONAL)[name]
-                alias = spec.model
-                try:
-                    if "response" in row:
-                        response = Response.model_validate(row["response"])
-                    else:
-                        if alias in blocked:
-                            continue
-                        response = await Assistant(name, llm, retrieval, cfg.retrieval).answer(example.question, usage=usage)
-                        row["response"] = response.model_dump(mode="json")
-                        row["metrics"] = score(example, response, has_retrieval=spec.search is not None)
-                        store.save(run_id, name, example.id, row)
-                    stage = "judge"
-                    verdict = Judgment.model_validate(row["judge"]) if "judge" in row else None
-                    if metadata["judge"] != "none" and verdict is None:
-                        alias = cfg.benchmark.judge
-                        if alias in blocked:
-                            continue
-                        usage = Usage()
-                        verdict = await judge(llm, alias, example, response, usage)
-                        row.update(judge=verdict.model_dump(mode="json"), judge_usage=vars(usage),
-                                   metrics=score(example, response, verdict, spec.search is not None))
-                        store.save(run_id, name, example.id, row)
-                    stage = "alternate_judge"
-                    if example.id in calibration and verdict and "alternate_judge" not in row:
-                        alias = cfg.benchmark.alternate_judge
-                        if alias in blocked:
-                            continue
-                        primary = llm.aliases[cfg.benchmark.judge]
-                        alternate = llm.aliases[cfg.benchmark.alternate_judge]
-                        if (primary.endpoint, primary.model) == (alternate.endpoint, alternate.model):
-                            raise ValueError("Калибровочный судья совпадает с основным")
-                        usage = Usage()
-                        second = await judge(llm, alias, example, response, usage)
-                        row.update(alternate_judge=second.model_dump(mode="json"), alternate_usage=vars(usage))
-                    row.update(status="complete", metrics=score(example, response, verdict, spec.search is not None))
-                    row.pop("error", None)
-                except LLMError as exc:
-                    failed = row.setdefault("failed_usage", {}).setdefault(stage, {})
-                    for key, value in vars(usage).items():
-                        failed[key] = failed.get(key, 0) + value
-                    row["error"] = {"stage": stage, "category": exc.category, "message": str(exc)}
-                    if isinstance(exc, ContentFiltered):
-                        row["status"] = "content_filtered"
-                    if isinstance(exc, RetryLater):
-                        if exc.retry_after is not None:
-                            row["error"]["retry_after_seconds"] = exc.retry_after
-                        blocked.add(alias)
-                        logging.warning("%s; %s пока пропущен, остальные маршруты продолжают работу", exc, alias)
-                    store.save(run_id, name, example.id, row)
-                    if not isinstance(exc, (InvalidLLMOutput, RetryLater, ContentFiltered)):
-                        raise
-                    continue
+
+    async def evaluate_cell(dataset, example, name):
+        row = store.get(run_id, name, example.id)
+        if row.get("status") in {"complete", "content_filtered"}:
+            return
+        row.update(assistant_id=name, dataset=dataset, example=example.id,
+                   question=example.question, gold_answer=example.gold_answer, status="partial")
+        usage = Usage()
+        stage = "answer"
+        spec = (REGISTRY | OPTIONAL)[name]
+        alias = spec.model
+        try:
+            if "response" in row:
+                response = Response.model_validate(row["response"])
+            else:
+                if alias in blocked or llm.is_blocked(alias):
+                    return
+                response = await Assistant(name, llm, retrieval, cfg.retrieval).answer(example.question, usage=usage)
+                row["response"] = response.model_dump(mode="json")
+                row["metrics"] = score(example, response, has_retrieval=spec.search is not None)
                 store.save(run_id, name, example.id, row)
+            stage = "judge"
+            verdict = Judgment.model_validate(row["judge"]) if "judge" in row else None
+            if metadata["judge"] != "none" and verdict is None:
+                alias = cfg.benchmark.judge
+                if alias in blocked or llm.is_blocked(alias):
+                    return
+                usage = Usage()
+                verdict = await judge(llm, alias, example, response, usage)
+                row.update(judge=verdict.model_dump(mode="json"), judge_usage=vars(usage),
+                           metrics=score(example, response, verdict, spec.search is not None))
+                store.save(run_id, name, example.id, row)
+            stage = "alternate_judge"
+            if example.id in calibration and verdict and "alternate_judge" not in row:
+                alias = cfg.benchmark.alternate_judge
+                if alias in blocked or llm.is_blocked(alias):
+                    return
+                primary = llm.aliases[cfg.benchmark.judge]
+                alternate = llm.aliases[cfg.benchmark.alternate_judge]
+                if (primary.endpoint, primary.model) == (alternate.endpoint, alternate.model):
+                    raise ValueError("Калибровочный судья совпадает с основным")
+                usage = Usage()
+                second = await judge(llm, alias, example, response, usage)
+                row.update(alternate_judge=second.model_dump(mode="json"), alternate_usage=vars(usage))
+            row.update(status="complete", metrics=score(example, response, verdict, spec.search is not None))
+            row.pop("error", None)
+        except LLMError as exc:
+            failed = row.setdefault("failed_usage", {}).setdefault(stage, {})
+            for key, value in vars(usage).items():
+                failed[key] = failed.get(key, 0) + value
+            row["error"] = {"stage": stage, "category": exc.category, "message": str(exc)}
+            if isinstance(exc, ContentFiltered):
+                row["status"] = "content_filtered"
+            if isinstance(exc, RetryLater):
+                if exc.retry_after is not None:
+                    row["error"]["retry_after_seconds"] = exc.retry_after
+                blocked.add(alias)
+                llm.block_alias(
+                    alias, exc.retry_after,
+                    persist=exc.category == "rate_limit",
+                )
+                logging.warning("%s; %s пока пропущен, остальные маршруты продолжают работу", exc, alias)
+            store.save(run_id, name, example.id, row)
+            if not isinstance(exc, (InvalidLLMOutput, RetryLater, ContentFiltered)):
+                raise
+            return
+        store.save(run_id, name, example.id, row)
+
+    cells = [(item.dataset, item, name) for item in examples
+             for name in metadata["assistant_ids"]]
+    progress_lock = asyncio.Lock()
+    processed = 0
+
+    async def tracked_cell(dataset, example, name):
+        nonlocal processed
+        try:
+            await evaluate_cell(dataset, example, name)
+        finally:
+            async with progress_lock:
+                processed += 1
+                if processed % 10 == 0 or processed == len(cells):
+                    logging.info("Обработано ячеек benchmark: %d/%d", processed, len(cells))
+
+    await asyncio.gather(*(tracked_cell(*cell) for cell in cells))
 
 
 def report(rows, metadata, out: Path):

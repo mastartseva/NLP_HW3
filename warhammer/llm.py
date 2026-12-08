@@ -39,14 +39,19 @@ class RetryLater(LLMError):
 def retry_delay(header):
     if not header:
         return 2.0
+    value = header.strip()
     try:
-        seconds = float(header)
+        seconds = float(value)
     except ValueError:
-        try:
-            deadline = parsedate_to_datetime(header)
-            seconds = (deadline - datetime.now(timezone.utc)).total_seconds()
-        except (TypeError, ValueError, OverflowError):
-            return 2.0
+        duration = re.fullmatch(r"(?:(\d+(?:\.\d+)?)m)?(?:(\d+(?:\.\d+)?)s)?", value)
+        if duration and any(duration.groups()):
+            seconds = float(duration.group(1) or 0) * 60 + float(duration.group(2) or 0)
+        else:
+            try:
+                deadline = parsedate_to_datetime(value)
+                seconds = (deadline - datetime.now(timezone.utc)).total_seconds()
+            except (TypeError, ValueError, OverflowError):
+                return 2.0
     return max(2.0, seconds) if math.isfinite(seconds) else 2.0
 
 
@@ -145,12 +150,17 @@ class LLM:
         self.aliases = models() if aliases is None else aliases
         self.namespace = namespace
         self.cache = cache
-        self.semaphore = asyncio.Semaphore(concurrency)
+        self.concurrency_per_endpoint = concurrency
+        self.endpoint_semaphores = {}
         self.retries = retries
         self.max_retry_wait = max_retry_wait
         self.clients = {}
         self.last_request = {}
         self.rate_headers = {}
+        self.blocked_aliases = set()
+        self.blocked_retry_after = {}
+        self.blocked_until = {}
+        self.cooldown_path = None
 
     async def __aenter__(self):
         return self
@@ -165,6 +175,45 @@ class LLM:
             self.clients[alias] = AsyncOpenAI(api_key=spec.credentials(), base_url=spec.endpoint,
                                               timeout=45, max_retries=0)
         return self.clients[alias]
+
+    def endpoint_semaphore(self, endpoint):
+        if endpoint not in self.endpoint_semaphores:
+            self.endpoint_semaphores[endpoint] = asyncio.Semaphore(self.concurrency_per_endpoint)
+        return self.endpoint_semaphores[endpoint]
+
+    def set_cooldown_path(self, path: Path):
+        self.cooldown_path = path
+        if path.is_file():
+            try:
+                stored = json.loads(path.read_text(encoding="utf-8"))
+                self.blocked_until = {key: float(value) for key, value in stored.items()}
+                self.blocked_aliases.update(
+                    key for key, until in self.blocked_until.items() if until > time.time()
+                )
+            except (OSError, ValueError, TypeError):
+                self.blocked_until = {}
+
+    def is_blocked(self, alias):
+        until = self.blocked_until.get(alias)
+        if until is not None:
+            if until > time.time():
+                return True
+            self.blocked_until.pop(alias, None)
+            self.blocked_aliases.discard(alias)
+        return alias in self.blocked_aliases
+
+    def block_alias(self, alias, retry_after, *, persist=False):
+        self.blocked_aliases.add(alias)
+        delay = max(2.0, float(retry_after or 60.0))
+        self.blocked_retry_after[alias] = delay
+        if persist and self.cooldown_path is not None:
+            self.blocked_until[alias] = max(
+                self.blocked_until.get(alias, 0.0), time.time() + delay
+            )
+            self.cooldown_path.parent.mkdir(parents=True, exist_ok=True)
+            self.cooldown_path.write_text(
+                canonical(self.blocked_until), encoding="utf-8"
+            )
 
     async def inspect_model(self, alias):
         spec = self.aliases[alias]
@@ -236,7 +285,7 @@ class LLM:
                 validate(value)
             return value
 
-        async with self.semaphore:
+        async with self.endpoint_semaphore(spec.endpoint):
             cached = None if force else self.cache.get(key)
             if cached:
                 try:
@@ -250,8 +299,11 @@ class LLM:
             last_error = None
             wire_request = request
             for attempt in range(1 + self.retries):
+                if self.is_blocked(alias):
+                    raise RetryLater(f"{alias}: маршрут временно пропущен после HTTP 429",
+                                     self.blocked_retry_after.get(alias, 60.0)) from None
                 retry_after = 2.0
-                delay = 2.05 if alias in {"groq", "groq120"} else 0
+                delay = 2.1 if alias != "ollama" else 0
                 if delay:
                     remaining = delay - (time.monotonic() - self.last_request.get(spec.endpoint, 0))
                     if remaining > 0:
@@ -282,8 +334,14 @@ class LLM:
                     if exc.code in {"content_filter", "content_policy_violation"}:
                         raise ContentFiltered(f"{alias}: запрос отклонён фильтром провайдера") from None
                     if exc.status_code == 429:
-                        retry_after = retry_delay(exc.response.headers.get("retry-after"))
+                        headers = exc.response.headers
+                        reset = (headers.get("retry-after")
+                                 or headers.get("x-ratelimit-reset-tokens")
+                                 or headers.get("x-ratelimit-reset-requests"))
+                        retry_after = retry_delay(reset) if reset else 60.0
+                        self.block_alias(alias, retry_after, persist=True)
                         last_error = RetryLater(f"{alias}: достигнут лимит API (HTTP 429)", retry_after)
+                        raise last_error from None
                     elif exc.status_code >= 500:
                         retry_after = retry_delay(exc.response.headers.get("retry-after"))
                         last_error = RetryLater(f"{alias}: временная ошибка API (HTTP {exc.status_code})", retry_after, "server_error")
