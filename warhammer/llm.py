@@ -355,11 +355,15 @@ class LLM:
                         retry_after = retry_delay(exc.response.headers.get("retry-after"))
                         last_error = RetryLater(f"{alias}: временная ошибка API (HTTP {exc.status_code})", retry_after, "server_error")
                     elif (exc.status_code == 400 and schema is not None
-                          and alias in {"groq", "groq120", "hf20", "hf120"}
-                          and exc.code in {"tool_use_failed", "json_validate_failed"}):
-                        last_error = InvalidLLMOutput(f"{alias}: не удалось сформировать JSON ({exc.code})")
-                        if strict_answer and allowed_ids:
+                          and alias in {"groq", "groq120", "hf20", "hf120"}):
+                        detail = f"code={exc.code}: {exc.response.text[:500]}"
+                        error = InvalidLLMOutput(f"{alias}: HTTP 400 ({detail})")
+                        strict_schema = request.get("response_format", {}).get("type") == "json_schema"
+                        if strict_answer and allowed_ids and strict_schema and wire_request is request:
+                            last_error = error
                             wire_request = {**request, "response_format": {"type": "json_object"}}
+                        else:
+                            raise error from None
                     else:
                         raise LLMError(f"{alias}: HTTP {exc.status_code}") from None
                 except APIConnectionError:
