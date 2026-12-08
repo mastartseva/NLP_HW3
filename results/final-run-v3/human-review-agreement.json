@@ -1,0 +1,74 @@
+{
+  "n": 70,
+  "agreement": 1.0,
+  "alternate_n": 70,
+  "alternate_agreement": 0.9428571428571428,
+  "by_assistant": {
+    "baseline-cloudru": {
+      "n": 10,
+      "agreement": 1.0
+    },
+    "baseline-groq": {
+      "n": 10,
+      "agreement": 1.0
+    },
+    "corrective": {
+      "n": 10,
+      "agreement": 1.0
+    },
+    "hybrid": {
+      "n": 10,
+      "agreement": 1.0
+    },
+    "multihop": {
+      "n": 10,
+      "agreement": 1.0
+    },
+    "naive": {
+      "n": 10,
+      "agreement": 1.0
+    },
+    "reranking": {
+      "n": 10,
+      "agreement": 1.0
+    }
+  },
+  "disagreements": [
+    {
+      "assistant": "baseline-groq",
+      "example": "hallucinationqa-d362bdfc2165507c",
+      "judge_correctness": 1,
+      "alternate_correctness": 0,
+      "review_id": "3ea6aaef0fcd4bf184",
+      "human_correctness": 1,
+      "comment": "Пользователь подтвердил оценку ассистента в диалоге; пояснение подготовил ассистент. Верно: не выдумано существование коллегии и её руководителя."
+    },
+    {
+      "assistant": "naive",
+      "example": "hallucinationqa-d362bdfc2165507c",
+      "judge_correctness": 1,
+      "alternate_correctness": 0,
+      "review_id": "60b8cd0004b9fce5bc",
+      "human_correctness": 1,
+      "comment": "Пользователь подтвердил оценку ассистента в диалоге; пояснение подготовил ассистент. Верно: отказ от неподтверждённого факта."
+    },
+    {
+      "assistant": "multihop",
+      "example": "hallucinationqa-d362bdfc2165507c",
+      "judge_correctness": 1,
+      "alternate_correctness": 0,
+      "review_id": "a4acb75fb50b09b716",
+      "human_correctness": 1,
+      "comment": "Пользователь подтвердил оценку ассистента в диалоге; пояснение подготовил ассистент. Верно: отказ от неподтверждённого факта."
+    },
+    {
+      "assistant": "multihop",
+      "example": "multihopqa-64b1d85616c1849c",
+      "judge_correctness": 1,
+      "alternate_correctness": 0,
+      "review_id": "e60ea68b65bf9a6497",
+      "human_correctness": 1,
+      "comment": "Пользователь подтвердил оценку ассистента в диалоге; пояснение подготовил ассистент. Верно по содержанию: срок 3,5 тысячи лет; предоставленный контекст не подтверждает его."
+    }
+  ]
+}
