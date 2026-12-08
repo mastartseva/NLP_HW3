@@ -98,8 +98,9 @@ def models():
         requested = os.getenv(item["model_env"], item["default"])
         if requested not in item["allowed"]:
             raise ValueError(f"Модель {alias} отсутствует в списке configs/models.yaml")
-        result[alias] = Model(actual, requested, f"{group}_API_KEY" if alias != "ollama" else None,
-                              f"{group}_FREE_CONFIRMED" if alias != "ollama" else None, item["json_mode"])
+        key_env = item.get("api_key_env", f"{group}_API_KEY") if alias != "ollama" else None
+        free_env = item.get("free_env", f"{group}_FREE_CONFIRMED") if alias != "ollama" else None
+        result[alias] = Model(actual, requested, key_env, free_env, item["json_mode"])
     return result
 
 
@@ -232,7 +233,7 @@ class LLM:
                        temperature=0., max_tokens=1024, top_p=1., validate=None, force=False,
                        citation_count: int | None = None):
         spec = self.aliases[alias]
-        strict_answer = (schema is Answer and alias in {"groq", "groq120", "openrouter20", "openrouter120"}
+        strict_answer = (schema is Answer and alias in {"groq", "groq120", "hf20", "hf120"}
                          and spec.model in {"openai/gpt-oss-20b", "openai/gpt-oss-120b"})
         allowed_ids = list(range(1, citation_count + 1)) if citation_count else []
         if schema is Answer and allowed_ids:
@@ -253,10 +254,6 @@ class LLM:
         else:
             request["max_tokens"] = max_tokens
             request["presence_penalty"] = 0
-            if alias in {"openrouter20", "openrouter120"}:
-                request["extra_body"] = {
-                    "provider": {"sort": "throughput", "ignore": ["groq"]}
-                }
         if strict_answer:
             definition = Answer.model_json_schema()
             definition["required"] = list(definition["properties"])
@@ -308,7 +305,7 @@ class LLM:
                     raise RetryLater(f"{alias}: маршрут временно пропущен после HTTP 429",
                                      self.blocked_retry_after.get(alias, 60.0)) from None
                 retry_after = 2.0
-                delay = (0.5 if alias in {"openrouter20", "openrouter120"} else 2.1) if alias != "ollama" else 0
+                delay = (0.5 if alias in {"hf20", "hf120"} else 2.1) if alias != "ollama" else 0
                 if delay:
                     start_lock = self.request_start_locks.setdefault(spec.endpoint, asyncio.Lock())
                     async with start_lock:
@@ -358,7 +355,7 @@ class LLM:
                         retry_after = retry_delay(exc.response.headers.get("retry-after"))
                         last_error = RetryLater(f"{alias}: временная ошибка API (HTTP {exc.status_code})", retry_after, "server_error")
                     elif (exc.status_code == 400 and schema is not None
-                          and alias in {"groq", "groq120", "openrouter20", "openrouter120"}
+                          and alias in {"groq", "groq120", "hf20", "hf120"}
                           and exc.code in {"tool_use_failed", "json_validate_failed"}):
                         last_error = InvalidLLMOutput(f"{alias}: не удалось сформировать JSON ({exc.code})")
                         if strict_answer and allowed_ids:
