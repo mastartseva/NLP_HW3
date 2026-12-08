@@ -26,17 +26,21 @@ ollama:
   default: qwen2.5:3b
   allowed: [qwen2.5:3b]
   json_mode: true
-openrouter20:
-  endpoint: https://openrouter.ai/api/v1
-  group: OPENROUTER
-  model_env: OPENROUTER_MODEL
+hf20:
+  endpoint: https://router.huggingface.co/v1
+  group: HUGGINGFACE
+  api_key_env: HF_TOKEN
+  free_env: null
+  model_env: HF_GPTOSS_MODEL
   default: openai/gpt-oss-20b
   allowed: [openai/gpt-oss-20b]
   json_mode: true
-openrouter120:
-  endpoint: https://openrouter.ai/api/v1
-  group: OPENROUTER
-  model_env: OPENROUTER_JUDGE_MODEL
+hf120:
+  endpoint: https://router.huggingface.co/v1
+  group: HUGGINGFACE
+  api_key_env: HF_TOKEN
+  free_env: null
+  model_env: HF_GPTOSS_JUDGE_MODEL
   default: openai/gpt-oss-120b
   allowed: [openai/gpt-oss-120b]
   json_mode: true
