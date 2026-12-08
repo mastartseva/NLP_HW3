@@ -177,12 +177,14 @@ async def evaluate(llm, cfg, retrieval, store, metadata, examples):
             if isinstance(exc, RetryLater):
                 if exc.retry_after is not None:
                     row["error"]["retry_after_seconds"] = exc.retry_after
+                first_block = alias not in blocked
                 blocked.add(alias)
                 llm.block_alias(
                     alias, exc.retry_after,
                     persist=exc.category == "rate_limit",
                 )
-                logging.warning("%s; %s пока пропущен, остальные маршруты продолжают работу", exc, alias)
+                if first_block:
+                    logging.warning("%s; %s пока пропущен, остальные маршруты продолжают работу", exc, alias)
             store.save(run_id, name, example.id, row)
             if not isinstance(exc, (InvalidLLMOutput, RetryLater, ContentFiltered)):
                 raise
@@ -202,7 +204,7 @@ async def evaluate(llm, cfg, retrieval, store, metadata, examples):
             async with progress_lock:
                 processed += 1
                 if processed % 10 == 0 or processed == len(cells):
-                    logging.info("Обработано ячеек benchmark: %d/%d", processed, len(cells))
+                    logging.info("Проверено ячеек benchmark (включая пропущенные): %d/%d", processed, len(cells))
 
     await asyncio.gather(*(tracked_cell(*cell) for cell in cells))
 
