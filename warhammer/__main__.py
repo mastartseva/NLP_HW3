@@ -63,7 +63,7 @@ def arguments():
     verify.add_argument("--index", type=Path, default=INDEX)
     verify.add_argument("--out", type=Path)
     api = commands.add_parser("smoke-api", help="Проверить модель и один структурированный ответ")
-    api.add_argument("provider", choices=["groq", "groq120", "cloudru", "ollama"])
+    api.add_argument("provider", choices=["groq", "groq120", "cloudru", "openrouter20", "openrouter120", "ollama"])
     qa = commands.add_parser("ask", help="Запросить ответ ассистента")
     qa.add_argument("assistant", choices=list(REGISTRY | OPTIONAL))
     qa.add_argument("question")
@@ -176,7 +176,7 @@ async def benchmark(cfg, args):
     kinds = [kind for kind in KINDS if not args.kind or kind in args.kind]
     examples = select_examples(rows, args.split, args.per_kind, kinds)
     retrieval = None
-    async with LLM(Cache(CACHE), namespace=f"benchmark/{corpus}", max_retry_wait=60) as llm:
+    async with LLM(Cache(CACHE), namespace=f"benchmark/{corpus}", concurrency=4, max_retry_wait=60) as llm:
         spec = REGISTRY | OPTIONAL
         required = {spec[name].model for name in args.assistants}
         if args.judge == "primary":
