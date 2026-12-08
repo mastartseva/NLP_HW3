@@ -134,7 +134,7 @@ async def judge(llm, alias, example, response, usage: Usage):
         if any(not 1 <= index <= len(example.gold_points) for index in result.matched_points):
             raise InvalidLLMOutput("Судья указал неизвестный номер эталонного факта")
 
-    return await llm.complete(alias, "\n".join(parts), payload, usage, Judgment, validate=check)
+    return await llm.complete(alias, "\n".join(parts), payload, usage, Judgment, max_tokens=2048, validate=check)
 
 
 def score(example, response, verdict=None, has_retrieval=False):
