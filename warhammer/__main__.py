@@ -95,6 +95,7 @@ def arguments():
     run.add_argument("--judge", choices=["primary", "none"], default="primary")
     run.add_argument("--calibration", type=fraction, help="Доля ответов для второго судьи (0.2 для --final, иначе 0)")
     run.add_argument("--out", type=Path, default=DATA / "results")
+    run.add_argument("--resume-run", help="Продолжить существующий прогон после изменений в коде, сохранив его ID")
     review = commands.add_parser("human-review", help="Экспорт слепой разметки или отчёт о согласии")
     review.add_argument("--run", required=True, type=Path)
     review.add_argument("--per-group", type=positive, default=2)
@@ -191,11 +192,29 @@ async def benchmark(cfg, args):
             info = manifest(cfg, examples, args.split, corpus, state, llm, args.assistants,
                             args.judge, args.calibration, snapshot_version=snapshot["version"])
             info["example_counts"] = dict(Counter(item.dataset for item in examples))
-            out = args.out / info["id"]
+            if args.resume_run:
+                out = args.out / args.resume_run
+                manifest_path = out / "manifest.json"
+                if not manifest_path.is_file():
+                    raise ValueError(f"Не найден манифест прогона для продолжения: {manifest_path}")
+                previous = json.loads(manifest_path.read_text(encoding="utf-8"))
+                identity_fields = (
+                    "dataset_version", "config", "split", "examples", "dataset_sha256",
+                    "corpus_sha256", "index", "assistant_ids", "models", "judge",
+                    "calibration_fraction", "example_counts",
+                )
+                mismatched = [field for field in identity_fields if previous.get(field) != info.get(field)]
+                if mismatched:
+                    raise ValueError("Нельзя продолжить этот прогон: изменились " + ", ".join(mismatched))
+                info = previous
+            else:
+                out = args.out / info["id"]
             logging.info("Run %s", out)
             out.mkdir(parents=True, exist_ok=True)
             with FileLock(out / ".benchmark.lock", timeout=0):
-                write_json(out / "manifest.json", info)
+                if not args.resume_run:
+                    write_json(out / "manifest.json", info)
+                llm.set_cooldown_path(out / "provider_cooldowns.json")
                 store = Run(out / "observations.sqlite3")
                 try:
                     await evaluate(llm, cfg, retrieval, store, info, examples)
