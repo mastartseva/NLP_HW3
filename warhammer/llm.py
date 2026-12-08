@@ -370,6 +370,11 @@ class LLM:
                     last_error = RetryLater(f"{alias}: ошибка соединения или тайм-аут", category="connection_error")
                 except InvalidLLMOutput as exc:
                     last_error = exc
+                    if "пустой или незавершённый ответ (length)" in str(exc):
+                        token_key = "max_completion_tokens" if alias in {"groq", "groq120"} else "max_tokens"
+                        current_limit = int(wire_request.get(token_key, max_tokens))
+                        if current_limit < 4096:
+                            wire_request = {**wire_request, token_key: min(current_limit * 2, 4096)}
                 else:
                     self.cache.put(key, {"text": content, "input_tokens": input_tokens,
                                          "output_tokens": output_tokens,
