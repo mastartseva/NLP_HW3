@@ -1,0 +1,50 @@
+{
+  "run_id": "e68363babd06aab4814f77cf",
+  "dataset": "benchmarks/reviewed-v3",
+  "dataset_version": "373a26a3db766c9edfd413093e29ed421de33d6b2721ccd3dab2b58069deb641",
+  "split": "test",
+  "final": true,
+  "systems": [
+    "baseline-groq",
+    "baseline-cloudru",
+    "naive",
+    "hybrid",
+    "reranking",
+    "multihop",
+    "corrective"
+  ],
+  "unique_questions": 50,
+  "question_types": {
+    "factqa": {
+      "questions": 10,
+      "pairs": 70
+    },
+    "retrievalqa": {
+      "questions": 10,
+      "pairs": 70
+    },
+    "hallucinationqa": {
+      "questions": 10,
+      "pairs": 70
+    },
+    "multihopqa": {
+      "questions": 10,
+      "pairs": 70
+    },
+    "numericqa": {
+      "questions": 10,
+      "pairs": 70
+    }
+  },
+  "expected_pairs": 350,
+  "complete": 350,
+  "pending": 0,
+  "retryable_pending": 0,
+  "content_filtered": 0,
+  "calibration_fraction": 0.2,
+  "expected_second_judgments": 70,
+  "local_result_path": "data/results/e68363babd06aab4814f77cf",
+  "reported_at": "2026-12-08",
+  "source": "User-provided final benchmark terminal output",
+  "scope_note": "Coverage status only. Accuracy, retrieval, latency, token, and judge-agreement metrics belong to the run's summary.json and CSV exports."
+}
