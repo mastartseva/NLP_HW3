@@ -300,7 +300,9 @@ class LLM:
             client = self.client(alias)
             last_error = None
             wire_request = request
-            for attempt in range(1 + self.retries):
+            max_attempts = 2 + self.retries
+            for attempt in range(max_attempts):
+                length_retry = False
                 if self.is_blocked(alias):
                     raise RetryLater(f"{alias}: маршрут временно пропущен после HTTP 429",
                                      self.blocked_retry_after.get(alias, 60.0)) from None
@@ -375,11 +377,14 @@ class LLM:
                         current_limit = int(wire_request.get(token_key, max_tokens))
                         if current_limit < 4096:
                             wire_request = {**wire_request, token_key: min(current_limit * 2, 4096)}
+                            length_retry = True
                 else:
                     self.cache.put(key, {"text": content, "input_tokens": input_tokens,
                                          "output_tokens": output_tokens,
                                          "latency": time.perf_counter() - started})
                     return value
-                if attempt == self.retries or retry_after > self.max_retry_wait:
+                if ((attempt >= self.retries and not length_retry)
+                        or attempt == max_attempts - 1
+                        or retry_after > self.max_retry_wait):
                     raise last_error from None
                 await asyncio.sleep(retry_after)
