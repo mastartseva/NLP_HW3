@@ -23,11 +23,11 @@ class AssistantSpec:
 REGISTRY = {
     "baseline-groq": AssistantSpec("GPT-OSS Baseline", "groq", None),
     "baseline-cloudru": AssistantSpec("GigaChat 4 Baseline", "cloudru", None),
-    "naive": AssistantSpec("Naive RAG", "groq", "dense"),
-    "hybrid": AssistantSpec("Hybrid RAG", "groq", "hybrid"),
-    "reranking": AssistantSpec("Reranking RAG", "groq", "reranking"),
-    "multihop": AssistantSpec("Multi-Hop Agentic RAG", "groq", "multihop"),
-    "corrective": AssistantSpec("Corrective RAG", "groq", "corrective"),
+    "naive": AssistantSpec("Naive RAG", "openrouter20", "dense"),
+    "hybrid": AssistantSpec("Hybrid RAG", "openrouter20", "hybrid"),
+    "reranking": AssistantSpec("Reranking RAG", "openrouter20", "reranking"),
+    "multihop": AssistantSpec("Multi-Hop Agentic RAG", "openrouter20", "multihop"),
+    "corrective": AssistantSpec("Corrective RAG", "openrouter20", "corrective"),
 }
 OPTIONAL = {"baseline-ollama": AssistantSpec("Qwen2.5 3B Baseline", "ollama", None)}
 
