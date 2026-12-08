@@ -45,6 +45,6 @@
   "expected_second_judgments": 70,
   "local_result_path": "data/results/e68363babd06aab4814f77cf",
   "reported_at": "2026-12-08",
-  "source": "User-provided final benchmark terminal output",
-  "scope_note": "Coverage status only. Accuracy, retrieval, latency, token, and judge-agreement metrics belong to the run's summary.json and CSV exports."
+  "source": "User-provided final benchmark archive; summary and CSV exports independently inspected",
+  "scope_note": "Full quality, retrieval, latency, judge-agreement, API-call, cache, and token metrics are published under results/final-run-v3/. Latency and token totals are cache-affected: 128 live API calls and 921 cache hits in this run."
 }
