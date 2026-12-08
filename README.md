@@ -1,5 +1,7 @@
 # Warhammer RAG Benchmark
 
+Елизавета Ермолина проверила и подтвердила оценки 70 ответов, предварительно подготовленные с помощью ИИ. Итоговые решения приняты ею.
+
 [![Tests](https://github.com/mastartseva/NLP_HW3/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/mastartseva/NLP_HW3/actions/workflows/tests.yml)
 
 Русскоязычный QA-ассистент и стенд для сравнения пяти архитектур retrieval-augmented generation на корпусе Warhammer 40,000. Учебный проект по агентским системам, магистратура ФКН НИУ ВШЭ.
