@@ -156,6 +156,7 @@ class LLM:
         self.max_retry_wait = max_retry_wait
         self.clients = {}
         self.last_request = {}
+        self.request_start_locks = {}
         self.rate_headers = {}
         self.blocked_aliases = set()
         self.blocked_retry_after = {}
@@ -309,10 +310,14 @@ class LLM:
                 retry_after = 2.0
                 delay = (0.5 if alias in {"openrouter20", "openrouter120"} else 2.1) if alias != "ollama" else 0
                 if delay:
-                    remaining = delay - (time.monotonic() - self.last_request.get(spec.endpoint, 0))
-                    if remaining > 0:
-                        await asyncio.sleep(remaining)
-                self.last_request[spec.endpoint] = time.monotonic()
+                    start_lock = self.request_start_locks.setdefault(spec.endpoint, asyncio.Lock())
+                    async with start_lock:
+                        remaining = delay - (time.monotonic() - self.last_request.get(spec.endpoint, 0))
+                        if remaining > 0:
+                            await asyncio.sleep(remaining)
+                        self.last_request[spec.endpoint] = time.monotonic()
+                else:
+                    self.last_request[spec.endpoint] = time.monotonic()
                 usage.calls += 1
                 started = time.perf_counter()
                 try:
