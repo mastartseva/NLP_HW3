@@ -335,10 +335,13 @@ class LLM:
                         raise ContentFiltered(f"{alias}: запрос отклонён фильтром провайдера") from None
                     if exc.status_code == 429:
                         headers = exc.response.headers
-                        reset = (headers.get("retry-after")
-                                 or headers.get("x-ratelimit-reset-tokens")
-                                 or headers.get("x-ratelimit-reset-requests"))
-                        retry_after = retry_delay(reset) if reset else 60.0
+                        resets = [
+                            headers.get("retry-after"),
+                            headers.get("x-ratelimit-reset-tokens"),
+                            headers.get("x-ratelimit-reset-requests"),
+                        ]
+                        waits = [retry_delay(value) for value in resets if value]
+                        retry_after = max(waits) if waits else 60.0
                         self.block_alias(alias, retry_after, persist=True)
                         last_error = RetryLater(f"{alias}: достигнут лимит API (HTTP 429)", retry_after)
                         raise last_error from None
