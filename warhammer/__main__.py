@@ -63,7 +63,7 @@ def arguments():
     verify.add_argument("--index", type=Path, default=INDEX)
     verify.add_argument("--out", type=Path)
     api = commands.add_parser("smoke-api", help="Проверить модель и один структурированный ответ")
-    api.add_argument("provider", choices=["groq", "groq120", "cloudru", "openrouter20", "openrouter120", "ollama"])
+    api.add_argument("provider", choices=["groq", "groq120", "cloudru", "hf20", "hf120", "ollama"])
     qa = commands.add_parser("ask", help="Запросить ответ ассистента")
     qa.add_argument("assistant", choices=list(REGISTRY | OPTIONAL))
     qa.add_argument("question")
