@@ -225,7 +225,8 @@ class Assistant:
             system += "\nПервый отрывок устанавливает промежуточный факт. Ответь на remaining_question по следующему отрывку."
         return await self.llm.complete(self.spec.model, system,
                                        payload,
-                                       usage, Answer, validate=citation_validator(len(context)),
+                                       usage, Answer, max_tokens=2048,
+                                       validate=citation_validator(len(context)),
                                        citation_count=len(context))
 
     async def rerank(self, question, hits, usage):
