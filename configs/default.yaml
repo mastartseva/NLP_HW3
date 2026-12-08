@@ -25,5 +25,5 @@ benchmark:
   test_fraction: 0.3
   generator: cloudru
   validator: groq120
-  judge: cloudru
-  alternate_judge: groq120
+  judge: openrouter120
+  alternate_judge: openrouter20
