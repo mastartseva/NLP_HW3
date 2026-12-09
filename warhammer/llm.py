@@ -59,6 +59,17 @@ class InvalidLLMOutput(LLMError):
     category = "invalid_output"
 
 
+def json_generation_error(exc):
+    """Recognize direct and HF-wrapped generation failures, not arbitrary 400s."""
+    detail = exc.response.text.casefold()
+    return exc.code in {"tool_use_failed", "json_validate_failed"} or any(
+        marker in detail for marker in (
+            "failed to generate json", "failed to validate json",
+            "json_validate_failed", "tool_use_failed",
+        )
+    )
+
+
 @dataclass(frozen=True)
 class Model:
     endpoint: str
@@ -239,7 +250,9 @@ class LLM:
         if schema is Answer and allowed_ids:
             ids = ", ".join(map(str, allowed_ids))
             system += f"\nВ citations разрешены только эти номера источников: {ids}. Не повторяй номера."
-        if schema and not strict_answer:
+        # Keep the schema in the prompt even when provider-side JSON constraints
+        # must be removed after a generation failure. Local validation stays on.
+        if schema:
             system += "\nВерни один JSON-объект по схеме.\n" + canonical(schema.model_json_schema())
         request = {
             "model": spec.model,
@@ -300,9 +313,11 @@ class LLM:
             client = self.client(alias)
             last_error = None
             wire_request = request
+            recovering_format = False
             max_attempts = 2 + self.retries
             for attempt in range(max_attempts):
                 length_retry = False
+                format_retry = False
                 if self.is_blocked(alias):
                     raise RetryLater(f"{alias}: маршрут временно пропущен после HTTP 429",
                                      self.blocked_retry_after.get(alias, 60.0)) from None
@@ -357,21 +372,38 @@ class LLM:
                         retry_after = retry_delay(exc.response.headers.get("retry-after"))
                         last_error = RetryLater(f"{alias}: временная ошибка API (HTTP {exc.status_code})", retry_after, "server_error")
                     elif (exc.status_code == 400 and schema is not None
-                          and alias in {"groq", "groq120", "hf20", "hf120"}):
+                          and alias in {"groq", "groq120", "hf20", "hf120"}
+                          and json_generation_error(exc)):
                         detail = f"code={exc.code}: {exc.response.text[:500]}"
-                        error = InvalidLLMOutput(f"{alias}: HTTP 400 ({detail})")
-                        strict_schema = request.get("response_format", {}).get("type") == "json_schema"
-                        if strict_answer and allowed_ids and strict_schema and wire_request is request:
-                            last_error = error
-                            wire_request = {**request, "response_format": {"type": "json_object"}}
-                        else:
-                            raise error from None
+                        last_error = InvalidLLMOutput(f"{alias}: HTTP 400 ({detail})")
+                        mode = wire_request.get("response_format", {}).get("type")
+                        if mode == "json_schema":
+                            wire_request = {**wire_request, "response_format": {"type": "json_object"}}
+                            format_retry = True
+                        elif mode == "json_object":
+                            wire_request = {k: v for k, v in wire_request.items() if k != "response_format"}
+                            format_retry = True
+                        recovering_format = recovering_format or format_retry
+                        token_key = "max_completion_tokens" if alias in {"groq", "groq120"} else "max_tokens"
+                        current_limit = int(wire_request.get(token_key, max_tokens))
+                        wire_request = {**wire_request, token_key: max(current_limit, min(current_limit * 2, 4096))}
                     else:
-                        raise LLMError(f"{alias}: HTTP {exc.status_code}") from None
+                        detail = f"code={exc.code}: {exc.response.text[:500]}"
+                        raise LLMError(f"{alias}: HTTP {exc.status_code} ({detail})") from None
                 except APIConnectionError:
                     last_error = RetryLater(f"{alias}: ошибка соединения или тайм-аут", category="connection_error")
                 except InvalidLLMOutput as exc:
                     last_error = exc
+                    if schema and (attempt < self.retries or recovering_format):
+                        format_retry = recovering_format
+                        wire_request = {**wire_request, "messages": [
+                            *request["messages"],
+                            {"role": "user", "content": (
+                                "Предыдущий ответ не прошёл проверку формата. Верни один полный JSON-объект "
+                                "по схеме из системной инструкции. Без пояснений и Markdown. "
+                                "Используй только данные исходного запроса и допустимые ID источников."
+                            )},
+                        ]}
                     if "пустой или незавершённый ответ (length)" in str(exc):
                         token_key = "max_completion_tokens" if alias in {"groq", "groq120"} else "max_tokens"
                         current_limit = int(wire_request.get(token_key, max_tokens))
@@ -383,7 +415,7 @@ class LLM:
                                          "output_tokens": output_tokens,
                                          "latency": time.perf_counter() - started})
                     return value
-                if ((attempt >= self.retries and not length_retry)
+                if ((attempt >= self.retries and not length_retry and not format_retry)
                         or attempt == max_attempts - 1
                         or retry_after > self.max_retry_wait):
                     raise last_error from None
